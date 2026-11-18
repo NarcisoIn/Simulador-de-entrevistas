@@ -1,0 +1,104 @@
+# Base de conocimientos de competencias (red semántica + rúbricas).
+# Fase 1: esquema con 3 entradas completas. El agente sistema-experto la amplía a ≥ 35.
+# Validación al cargar (Pydantic): ids únicos, `implica`/`relacionadas` apuntan a ids existentes,
+# sin ciclos en `implica`, 3 a 6 conceptos clave por competencia.
+# NOTA Fase 1: `python`, `pruebas`, `unittest`, `jest`, `apis_rest`, `linux`, `docker_compose`,
+# `kubernetes`, `pydantic`, `flask`, `django` y `sql` se referencian pero aún no existen; la Fase 2 los agrega.
+version: 1
+
+areas:
+  apis:       {nombre: "Diseño de APIs REST",          descripcion: "Enrutamiento, tipado y validación"}
+  bd:         {nombre: "Bases de datos relacionales",  descripcion: "SQL, transacciones ACID y bloqueos"}
+  pruebas:    {nombre: "Pruebas automatizadas",        descripcion: "pytest, fixtures, simulación y aislamiento"}
+  despliegue: {nombre: "Contenerización y despliegue", descripcion: "Docker, imágenes y servicios en la nube"}
+  redes:      {nombre: "Redes e infraestructura",      descripcion: "Enrutamiento, servicios y Linux"}
+  seguridad:  {nombre: "Seguridad",                    descripcion: "OWASP, hardening y control de acceso"}
+  lenguajes:  {nombre: "Lenguajes de programación",    descripcion: "Sintaxis, tipos y biblioteca estándar"}
+  frontend:   {nombre: "Frontend",                     descripcion: "HTML, CSS y frameworks de interfaz"}
+  transversales: {nombre: "Competencias transversales", descripcion: "Inglés técnico, metodologías y formación"}
+  # "comunicacion" (Comunicación técnica) NO va aquí: se calcula con métricas de habla (§3.9).
+
+competencias:
+  - id: pytest
+    nombre: "Pruebas automatizadas con pytest"
+    area: pruebas
+    peso_base: 1.0
+    aliases: ["pytest", "py.test", "pruebas unitarias", "unit tests", "unit testing", "tests unitarios"]
+    alias_estrictos: []
+    implica: ["python", "pruebas"]
+    relacionadas: ["unittest", "jest"]
+    conceptos_clave:
+      - {id: fixtures,        texto: "Fixtures y conftest.py",                    aliases: ["fixture", "conftest"]}
+      - {id: mocking,         texto: "Simulación de dependencias externas",       aliases: ["mock", "monkeypatch", "patch", "stub"]}
+      - {id: casos_limite,    texto: "Casos límite y códigos de error (400/401)", aliases: ["caso límite", "400", "401", "422", "error"]}
+      - {id: unit_vs_integ,   texto: "Diferencia entre unitarias e integración",  aliases: ["integración", "unitaria", "aislad"]}
+      - {id: cliente_pruebas, texto: "TestClient de FastAPI/Starlette",           aliases: ["testclient", "cliente de pruebas"]}
+    preguntas_semilla:
+      - "¿Cómo estructurarías las pruebas para un endpoint crítico de autenticación y qué diferencias ves entre pruebas unitarias e integrales?"
+    guia: "Menciona fixtures de pytest, simulación de la base de datos o servicios externos y cobertura de casos límite (códigos 400 y 401)."
+    consejo_entrevista:
+      titulo: "Fundamentos de calidad"
+      texto: "Aunque no tengas pytest en tu CV, explica cómo validas entradas y menciona la pirámide de pruebas (unitarias, integración, E2E)."
+    plan_brecha:
+      accion: "Aprende fixtures, monkeypatching y cobertura con pytest-cov."
+      mini_proyecto: "Añade una suite de 25 o más pruebas a tu API escolar con pytest-cov y publica el reporte en el README."
+
+  - id: fastapi
+    nombre: "FastAPI"
+    area: apis
+    peso_base: 1.0
+    aliases: ["fastapi", "fast api"]
+    alias_estrictos: []
+    implica: ["python", "apis_rest", "pydantic"]
+    relacionadas: ["flask", "django"]
+    conceptos_clave:
+      - {id: validacion,   texto: "Validación de entrada con modelos Pydantic", aliases: ["pydantic", "basemodel", "validación", "esquema"]}
+      - {id: dependencias, texto: "Inyección de dependencias con Depends",       aliases: ["depends", "dependencia", "inyección"]}
+      - {id: async,        texto: "Endpoints async y E/S no bloqueante",          aliases: ["async", "await", "asíncron", "no bloquea"]}
+      - {id: codigos,      texto: "Códigos de estado y manejo de errores",        aliases: ["httpexception", "404", "422", "código de estado", "status code"]}
+      - {id: openapi,      texto: "Documentación automática OpenAPI",             aliases: ["openapi", "swagger", "/docs"]}
+    preguntas_semilla:
+      - "En tu proyecto con FastAPI, ¿cómo validabas los datos de entrada y cómo manejabas los errores de un endpoint?"
+    guia: "Explica los modelos Pydantic para validar, el uso de Depends para la sesión de base de datos o la autenticación y qué códigos de estado devuelves en cada error."
+    consejo_entrevista:
+      titulo: "APIs con tipado"
+      texto: "Relaciona lo que sepas de Flask o Express con FastAPI: rutas, validación de entrada y respuestas con códigos de estado correctos."
+    plan_brecha:
+      accion: "Construye un CRUD con FastAPI, Pydantic v2 y Depends para la sesión de base de datos."
+      mini_proyecto: "API de inventario con FastAPI, PostgreSQL y autenticación JWT, documentada en /docs y con pruebas."
+
+  - id: docker
+    nombre: "Docker"
+    area: despliegue
+    peso_base: 0.9
+    aliases: ["docker", "dockerfile", "contenedores", "contenedor", "containers"]
+    alias_estrictos: []
+    implica: ["linux"]
+    relacionadas: ["docker_compose", "kubernetes"]
+    conceptos_clave:
+      - {id: imagen_vs_contenedor, texto: "Diferencia entre imagen y contenedor",    aliases: ["imagen", "contenedor", "instancia"]}
+      - {id: capas,                texto: "Capas y caché del Dockerfile",            aliases: ["capa", "caché", "cache", "layer"]}
+      - {id: multietapa,           texto: "Construcción multietapa y tamaño de imagen", aliases: ["multietapa", "multi-stage", "slim", "alpine"]}
+      - {id: volumenes,            texto: "Volúmenes y persistencia",                aliases: ["volumen", "volume", "persistencia"]}
+      - {id: redes_puertos,        texto: "Puertos y redes entre contenedores",      aliases: ["puerto", "-p", "network", "red"]}
+    preguntas_semilla:
+      - "¿Cómo escribirías un Dockerfile para una API en Python y qué harías para que la imagen sea pequeña y se construya rápido?"
+    guia: "Habla del orden de las instrucciones para aprovechar la caché, de imágenes base slim o construcción multietapa y de cómo expones el puerto y persistes datos con volúmenes."
+    consejo_entrevista:
+      titulo: "Despliegue reproducible"
+      texto: "Si no has usado Docker, explica cómo instalas tu proyecto en otra máquina paso a paso y por qué un contenedor resuelve el «en mi máquina sí funciona»."
+    plan_brecha:
+      accion: "Practica Dockerfiles con construcción multietapa y Docker Compose con una base de datos."
+      mini_proyecto: "Conteneriza tu API escolar con Docker Compose (API + PostgreSQL) y documenta en el README cómo levantarla con un solo comando."
+
+# Entrada especial para la pregunta abierta final (no es competencia catalogada para R01–R03).
+proyecto:
+  nombre: "Proyecto más relevante"
+  conceptos_clave:
+    - {id: contexto,   texto: "Contexto y problema que resolvía",        aliases: ["problema", "objetivo", "necesidad"]}
+    - {id: decisiones, texto: "Decisiones técnicas y por qué",           aliases: ["decidí", "elegí", "porque", "en lugar de"]}
+    - {id: rol,        texto: "Tu papel concreto en el equipo",          aliases: ["yo hice", "me encargué", "mi parte", "responsable"]}
+    - {id: resultado,  texto: "Resultado medible o aprendizaje",         aliases: ["resultado", "logramos", "redujo", "aprendí"]}
+  preguntas_semilla:
+    - "Cuéntame del proyecto de tu CV del que te sientas más orgulloso: qué problema resolvía, qué decisiones técnicas tomaste y cuál fue tu parte."
+  guia: "Usa la estructura situación, tarea, acción y resultado; menciona una decisión técnica y por qué la tomaste."
