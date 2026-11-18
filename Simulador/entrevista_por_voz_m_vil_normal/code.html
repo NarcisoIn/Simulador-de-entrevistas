@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Lexend:wght@500;600;700&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#f5fbf7;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-container": "#e9efec", "inverse-on-surface": "#ecf2ee", "surface-container-low": "#eff5f1", "outline-variant": "#c0c8cb", "surface-variant": "#dee4e0", "outline": "#71787b", "inverse-primary": "#9ecedf", "tertiary-fixed": "#b6f0c6", "surface-bright": "#f5fbf7", "on-tertiary": "#ffffff", "on-primary": "#ffffff", "surface-dim": "#d5dbd8", "secondary-fixed": "#dbe5de", "on-primary-fixed-variant": "#1a4d5b", "on-secondary-fixed": "#151d1a", "on-surface-variant": "#40484b", "on-tertiary-fixed": "#00210f", "on-primary-container": "#a5d4e6", "primary": "#104554", "on-tertiary-container": "#a1dab2", "background": "#f5fbf7", "on-primary-fixed": "#001f27", "on-background": "#171d1b", "secondary-container": "#dbe5de", "error": "#ba1a1a", "inverse-surface": "#2c3230", "on-surface": "#171d1b", "surface-container-lowest": "#ffffff", "surface-tint": "#356574", "on-secondary": "#ffffff", "primary-fixed-dim": "#9ecedf", "tertiary": "#11492b", "primary-fixed": "#baeafc", "secondary": "#57605b", "tertiary-container": "#2c6141", "primary-container": "#2d5d6c", "on-error-container": "#93000a", "on-secondary-container": "#5d6661", "on-tertiary-fixed-variant": "#1a5032", "tertiary-fixed-dim": "#9bd3ac", "surface": "#f5fbf7", "surface-container-highest": "#dee4e0", "error-container": "#ffdad6", "secondary-fixed-dim": "#bfc9c2", "surface-container-high": "#e4eae6", "on-error": "#ffffff", "on-secondary-fixed-variant": "#404944" }, borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, spacing: { "gutter": "1.5rem", "margin-mobile": "1rem", "margin": "2rem", "space-md": "1rem", "gutter-mobile": "1rem", "space-sm": "0.5rem", "space-2xl": "3rem", "space-xl": "2rem", "space-lg": "1.5rem", "space-xs": "0.25rem" }, fontFamily: { "body-md": ["\"Source Sans 3\""], "headline-md": ["Lexend"], "body-sm": ["\"Source Sans 3\""], "headline-sm": ["Lexend"], "headline-xl": ["Lexend"], "label-code-md": ["JetBrains Mono"], "body-lg": ["\"Source Sans 3\""], "headline-lg": ["Lexend"], "label-code-sm": ["JetBrains Mono"], "headline-xl-mobile": ["Lexend"] }, fontSize: { "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "600" }], "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }], "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "label-code-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-code-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }], "headline-xl-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen antialiased selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-20 px-gutter-mobile flex flex-col justify-center"><div class="flex items-center justify-between w-full"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm text-primary font-semibold tracking-tight">Simulador de Entrevistas</span></div><div class="flex items-center gap-space-sm"><div class="flex items-center gap-1 px-2 py-1 bg-surface-container rounded-lg"><span class="material-symbols-outlined text-secondary text-[16px]">timer</span><span class="font-label-code-sm text-label-code-sm text-on-surface font-medium">04:12</span></div><button aria-label="Menú de opciones" class="w-11 h-11 flex items-center justify-center text-on-surface hover:bg-surface-container rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">more_vert</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div><div class="flex items-center justify-between mt-space-xs"><span class="font-label-code-sm text-label-code-sm text-secondary font-medium">Pregunta 3 de 8</span><span class="font-label-code-sm text-label-code-sm text-primary font-medium">Simulación En Vivo</span></div></div><div class="w-full grid grid-cols-8 gap-[2px] px-gutter-mobile pb-1"><div class="h-1 rounded-full bg-primary"></div><div class="h-1 rounded-full bg-primary"></div><div class="h-1 rounded-full bg-primary-container"></div><div class="h-1 rounded-full bg-surface-variant"></div><div class="h-1 rounded-full bg-surface-variant"></div><div class="h-1 rounded-full bg-surface-variant"></div><div class="h-1 rounded-full bg-surface-variant"></div><div class="h-1 rounded-full bg-surface-variant"></div></div></header><main class="flex-1 flex flex-col relative w-full pt-20 pb-safe bg-surface px-margin-mobile"><div class="flex flex-col w-full pb-36">
+<!-- Contextual Menu Dropdown (Initially Hidden, controllable via header/internal hooks) -->
+<div class="hidden fixed top-20 right-4 z-50 w-56 bg-surface-container-lowest rounded-xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150" id="context-menu">
+<div class="py-1">
+<button class="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-surface-container transition-colors text-on-surface" onclick="toggleContextMenu()">
+<span class="material-symbols-outlined text-[18px] text-secondary">replay</span>
+<span class="font-body-sm text-body-sm font-medium">Repetir audio</span>
+</button>
+<button class="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-surface-container transition-colors text-on-surface" onclick="toggleContextMenu()">
+<span class="material-symbols-outlined text-[18px] text-secondary">subtitles_off</span>
+<span class="font-body-sm text-body-sm font-medium">Ocultar transcripción</span>
+</button>
+<div class="h-[1px] bg-surface-variant my-1"></div>
+<button class="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-error-container/30 transition-colors text-error" onclick="toggleContextMenu()">
+<span class="material-symbols-outlined text-[18px] text-error">logout</span>
+<span class="font-body-sm text-body-sm font-medium">Terminar entrevista</span>
+</button>
+</div>
+</div>
+<!-- Main Question Content Card -->
+<section class="w-full mt-3">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<!-- Status Badge & Exercise ID -->
+<div class="flex items-center justify-between gap-2 mb-space-md">
+<div class="flex items-center gap-2 px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-code-sm text-label-code-sm uppercase tracking-wide font-semibold text-primary">Reclutador hablando</span>
+</div>
+<span class="font-label-code-sm text-label-code-sm text-secondary bg-surface-container px-2 py-0.5 rounded">ID: MX-BE-PY-03</span>
+</div>
+<!-- Question Text with Typography & Inline Code Tags -->
+<div class="text-on-surface space-y-space-sm">
+<p class="font-headline-sm text-headline-sm leading-relaxed text-on-surface">
+          En la vacante se menciona <code class="font-label-code-sm text-label-code-sm bg-surface-container text-primary font-semibold px-1.5 py-0.5 rounded mx-0.5">pytest</code> para pruebas unitarias. Notamos que tu proyecto escolar con <code class="font-label-code-sm text-label-code-sm bg-surface-container text-primary font-semibold px-1.5 py-0.5 rounded mx-0.5">FastAPI</code> no incluye suites automatizadas.
+        </p>
+<p class="font-headline-sm text-headline-sm leading-relaxed text-on-surface">
+          ¿Cómo estructurarías las pruebas para un endpoint crítico de autenticación o pagos, y qué diferencias clave consideras entre pruebas unitarias e integrales?
+        </p>
+</div>
+<!-- Live Speaking Waveform Simulation in Card -->
+<div class="mt-space-lg pt-space-md bg-surface-container-low rounded-lg p-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">volume_up</span>
+<span class="font-label-code-sm text-label-code-sm text-secondary font-medium">Audio de la pregunta</span>
+</div>
+<div class="flex items-end gap-1 h-5 px-2">
+<div class="w-1 bg-primary rounded-full animate-[pulse_1.2s_infinite] h-2"></div>
+<div class="w-1 bg-primary rounded-full animate-[pulse_0.8s_infinite] h-4"></div>
+<div class="w-1 bg-primary rounded-full animate-[pulse_1.5s_infinite] h-5"></div>
+<div class="w-1 bg-primary rounded-full animate-[pulse_0.7s_infinite] h-3"></div>
+<div class="w-1 bg-primary rounded-full animate-[pulse_1.1s_infinite] h-4"></div>
+<div class="w-1 bg-primary rounded-full animate-[pulse_0.9s_infinite] h-2"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Accordion: Technical Recommendation Guide -->
+<section class="w-full mt-3">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden transition-all duration-200">
+<button class="w-full flex items-center justify-between p-4 text-left hover:bg-surface-container-low transition-colors" id="guide-toggle-btn" onclick="toggleTechnicalGuide()">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">lightbulb</span>
+</div>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Guía técnica recomendada (opcional)</span>
+</div>
+<span class="material-symbols-outlined text-secondary transition-transform duration-200 text-[20px]" id="guide-chevron">expand_more</span>
+</button>
+<div class="hidden px-4 pb-4 pt-1 space-y-3" id="guide-content">
+<div class="p-3 bg-surface-container-low rounded-lg space-y-2">
+<span class="font-label-code-sm text-label-code-sm font-semibold uppercase tracking-wider text-secondary block">Estructura sugerida de respuesta</span>
+<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-1.5 list-disc list-inside">
+<li><strong class="font-semibold text-on-surface">Unitarias:</strong> Aislamiento de lógica pura de dominio (<code class="font-label-code-sm text-label-code-sm bg-surface-container px-1 rounded">Mocking</code> de DB, gateways de pago y hashes con <code class="font-label-code-sm text-label-code-sm bg-surface-container px-1 rounded">unittest.mock</code>).</li>
+<li><strong class="font-semibold text-on-surface">Integración:</strong> Uso de <code class="font-label-code-sm text-label-code-sm bg-surface-container px-1 rounded">TestClient</code> de Starlette/FastAPI, base de datos de prueba en memoria o Docker efímero.</li>
+<li><strong class="font-semibold text-on-surface">Fixtures:</strong> Inicialización de estados repetibles con <code class="font-label-code-sm text-label-code-sm bg-surface-container px-1 rounded">@pytest.fixture</code>.</li>
+</ul>
+</div>
+<div class="flex items-center gap-2 text-secondary font-label-code-sm text-label-code-sm px-1">
+<span class="material-symbols-outlined text-[15px]">info</span>
+<span>Responde con fluidez; no es obligatorio cubrir todos los puntos.</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Transcript Preview Drawer -->
+<section class="w-full mt-3">
+<div class="hidden bg-surface-container-lowest rounded-xl p-4 shadow-sm mb-3" id="transcript-container">
+<div class="flex items-center justify-between pb-2 mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">format_quote</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Transcripción en tiempo real</span>
+</div>
+<span class="font-label-code-sm text-label-code-sm text-secondary">6 intervenciones</span>
+</div>
+<div class="space-y-2 max-h-40 overflow-y-auto pr-1">
+<div class="p-2.5 rounded-lg bg-surface-container-low">
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-code-sm text-label-code-sm font-semibold text-primary">Entrevistador</span>
+<span class="font-label-code-sm text-label-code-sm text-secondary">03:45</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">En la vacante se menciona pytest para pruebas unitarias. Notamos que tu proyecto escolar con FastAPI no incluye suites automatizadas...</p>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container">
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-code-sm text-label-code-sm font-semibold text-secondary">Tú (Candidato)</span>
+<span class="font-label-code-sm text-label-code-sm text-secondary">02:10</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Correcto, en esa entrega priorizamos la definición del esquema relacional y endpoints OpenAPI.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Fixed Bottom Voice Interaction Area -->
+<div class="fixed bottom-0 left-0 right-0 z-40 bg-surface/95 backdrop-blur-md px-margin-mobile pt-3 pb-8 shadow-[0_-4px_16px_rgba(0,0,0,0.03)] flex flex-col items-center">
+<!-- Auxiliary Pill Button: Ver Transcripción -->
+<div class="w-full flex justify-center mb-2.5">
+<button class="flex items-center gap-2 px-3.5 py-1.5 bg-surface-container-highest hover:bg-surface-container active:scale-95 text-on-surface rounded-full transition-all" id="transcript-toggle-btn" onclick="toggleTranscript()">
+<span class="material-symbols-outlined text-[16px] text-secondary">chat</span>
+<span class="font-label-code-sm text-label-code-sm font-medium">Ver transcripción (6)</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary" id="transcript-pill-badge"></span>
+</button>
+</div>
+<!-- Idle Audio Meter (Subtle vertical bars) -->
+<div aria-label="Nivel de audio del micrófono" class="flex items-center justify-center gap-1.5 h-4 mb-3" id="audio-visualizer">
+<span class="w-1 h-1.5 rounded-full bg-outline-variant transition-all duration-100"></span>
+<span class="w-1 h-2 rounded-full bg-outline-variant transition-all duration-100"></span>
+<span class="w-1 h-3 rounded-full bg-outline-variant transition-all duration-100"></span>
+<span class="w-1 h-1.5 rounded-full bg-outline-variant transition-all duration-100"></span>
+<span class="w-1 h-2.5 rounded-full bg-outline-variant transition-all duration-100"></span>
+<span class="w-1 h-1 rounded-full bg-outline-variant transition-all duration-100"></span>
+<span class="w-1 h-3 rounded-full bg-outline-variant transition-all duration-100"></span>
+<span class="w-1 h-1.5 rounded-full bg-outline-variant transition-all duration-100"></span>
+<span class="w-1 h-2 rounded-full bg-outline-variant transition-all duration-100"></span>
+</div>
+<!-- Prominent PTT Button (92px diameter) -->
+<div class="relative flex items-center justify-center">
+<!-- Active pulse ring placeholder -->
+<div class="absolute w-[92px] h-[92px] rounded-full bg-primary-container/20 scale-100 transition-transform duration-300 pointer-events-none" id="ptt-pulse"></div>
+<button aria-label="Mantener presionado para responder" class="relative w-[92px] h-[92px] rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-md active:scale-95 active:bg-primary transition-all duration-150 select-none touch-none focus:outline-none" id="ptt-button" type="button">
+<span class="material-symbols-outlined text-[42px] select-none pointer-events-none">mic</span>
+</button>
+</div>
+<!-- Instructional Caption -->
+<span class="font-body-sm text-body-sm text-secondary mt-2.5 select-none font-medium" id="ptt-caption">
+      Mantén presionado para responder
+    </span>
+</div>
+<script>
+    // Technical Guide Accordion Toggle
+    function toggleTechnicalGuide() {
+      const content = document.getElementById('guide-content');
+      const chevron = document.getElementById('guide-chevron');
+      if (content.classList.contains('hidden')) {
+        content.classList.remove('hidden');
+        chevron.style.transform = 'rotate(180deg)';
+      } else {
+        content.classList.add('hidden');
+        chevron.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    // Transcript Toggle
+    function toggleTranscript() {
+      const drawer = document.getElementById('transcript-container');
+      const btn = document.getElementById('transcript-toggle-btn');
+      if (drawer.classList.contains('hidden')) {
+        drawer.classList.remove('hidden');
+        btn.classList.add('bg-surface-container');
+      } else {
+        drawer.classList.add('hidden');
+        btn.classList.remove('bg-surface-container');
+      }
+    }
+
+    // Context Menu Handler
+    function toggleContextMenu() {
+      const menu = document.getElementById('context-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Hook up shell's vertical more button to open the local context menu
+    const shellMoreBtn = document.querySelector('header button[aria-label="Menú de opciones"]');
+    if (shellMoreBtn) {
+      shellMoreBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleContextMenu();
+      });
+    }
+
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('context-menu');
+      if (menu && !menu.classList.contains('hidden') && !e.target.closest('#context-menu') && !e.target.closest('header button[aria-label="Menú de opciones"]')) {
+        menu.classList.add('hidden');
+      }
+    });
+
+    // Push-To-Talk (PTT) Simulation for mobile touch & desktop pointer
+    const pttBtn = document.getElementById('ptt-button');
+    const pttPulse = document.getElementById('ptt-pulse');
+    const pttCaption = document.getElementById('ptt-caption');
+    const visualizerBars = document.querySelectorAll('#audio-visualizer span');
+
+    let audioInterval = null;
+
+    function startSpeakingState() {
+      pttBtn.classList.remove('bg-primary-container');
+      pttBtn.classList.add('bg-primary');
+      pttPulse.classList.add('scale-125', 'bg-primary-container/40');
+      pttCaption.innerText = 'Escuchando tu respuesta...';
+      pttCaption.classList.remove('text-secondary');
+      pttCaption.classList.add('text-primary', 'font-semibold');
+
+      // Animate visualizer bars
+      audioInterval = setInterval(() => {
+        visualizerBars.forEach(bar => {
+          const randomH = Math.floor(Math.random() * 14) + 4;
+          bar.style.height = `${randomH}px`;
+          bar.classList.remove('bg-outline-variant');
+          bar.classList.add('bg-primary');
+        });
+      }, 100);
+    }
+
+    function stopSpeakingState() {
+      pttBtn.classList.add('bg-primary-container');
+      pttBtn.classList.remove('bg-primary');
+      pttPulse.classList.remove('scale-125', 'bg-primary-container/40');
+      pttCaption.innerText = 'Mantén presionado para responder';
+      pttCaption.classList.add('text-secondary');
+      pttCaption.classList.remove('text-primary', 'font-semibold');
+
+      if (audioInterval) {
+        clearInterval(audioInterval);
+        audioInterval = null;
+      }
+      visualizerBars.forEach((bar, idx) => {
+        bar.style.height = '';
+        bar.classList.add('bg-outline-variant');
+        bar.classList.remove('bg-primary');
+      });
+    }
+
+    // Touch events for mobile screens
+    pttBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      startSpeakingState();
+    });
+    pttBtn.addEventListener('touchend', (e) => {
+      e.preventDefault();
+      stopSpeakingState();
+    });
+    pttBtn.addEventListener('touchcancel', (e) => {
+      e.preventDefault();
+      stopSpeakingState();
+    });
+
+    // Pointer events for desktop testing preview
+    pttBtn.addEventListener('mousedown', startSpeakingState);
+    window.addEventListener('mouseup', () => {
+      if (audioInterval) stopSpeakingState();
+    });
+  </script>
+</div></main></body></html>

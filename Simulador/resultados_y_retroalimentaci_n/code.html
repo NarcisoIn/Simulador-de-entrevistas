@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Lexend:wght@400;600&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-primary":"#ffffff","on-tertiary-fixed":"#00210f","on-tertiary-fixed-variant":"#1a5032","on-primary-container":"#a5d4e6","tertiary":"#11492b","outline":"#71787b","on-primary-fixed-variant":"#1a4d5b","primary":"#104554","on-tertiary":"#ffffff","secondary-container":"#dbe5de","on-error":"#ffffff","surface-container-lowest":"#ffffff","on-error-container":"#93000a","on-secondary-fixed":"#151d1a","surface":"#f5fbf7","on-primary-fixed":"#001f27","inverse-primary":"#9ecedf","tertiary-fixed-dim":"#9bd3ac","surface-container":"#e9efec","error":"#ba1a1a","surface-container-high":"#e4eae6","background":"#f5fbf7","on-tertiary-container":"#a1dab2","secondary":"#57605b","on-secondary-fixed-variant":"#404944","primary-fixed":"#baeafc","primary-fixed-dim":"#9ecedf","surface-tint":"#356574","secondary-fixed":"#dbe5de","error-container":"#ffdad6","secondary-fixed-dim":"#bfc9c2","surface-dim":"#d5dbd8","surface-container-low":"#eff5f1","tertiary-container":"#2c6141","inverse-surface":"#2c3230","on-surface-variant":"#40484b","on-secondary-container":"#5d6661","inverse-on-surface":"#ecf2ee","outline-variant":"#c0c8cb","on-surface":"#171d1b","tertiary-fixed":"#b6f0c6","surface-variant":"#dee4e0","primary-container":"#2d5d6c","on-secondary":"#ffffff","surface-container-highest":"#dee4e0","on-background":"#171d1b","surface-bright":"#f5fbf7"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"space-sm":"0.5rem","margin-mobile":"1rem","gutter-mobile":"1rem","space-xs":"0.25rem","space-2xl":"3rem","space-md":"1rem","gutter":"1.5rem","space-lg":"1.5rem","space-xl":"2rem","margin":"2rem"},fontFamily:{"headline-xl-mobile":["Lexend"],"headline-lg":["Lexend"],"headline-xl":["Lexend"],"body-md":["\"Source Sans 3\""],"body-lg":["\"Source Sans 3\""],"headline-md":["Lexend"],"label-code-sm":["JetBrains Mono"],"headline-sm":["Lexend"],"label-code-md":["JetBrains Mono"],"body-sm":["\"Source Sans 3\""]},fontSize:{"headline-xl-mobile":["26px",{lineHeight:"34px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-xl":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"600"}],"body-md":["16px",{lineHeight:"24px",fontWeight:"400"}],"body-lg":["18px",{lineHeight:"28px",fontWeight:"400"}],"headline-md":["20px",{lineHeight:"28px",letterSpacing:"0em",fontWeight:"600"}],"label-code-sm":["12px",{lineHeight:"16px",fontWeight:"500"}],"headline-sm":["16px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"600"}],"label-code-md":["14px",{lineHeight:"20px",fontWeight:"500"}],"body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface-container-lowest border-b border-outline-variant"><div class="h-16 max-w-7xl mx-auto px-margin flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-primary text-[22px]">terminal</span><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface">Simulador de Entrevistas</span><span class="font-label-code-sm text-label-code-sm text-secondary">Herramienta de preparación técnica</span></div></div><nav class="hidden md:flex items-center gap-space-lg" data-active-classes="text-primary-container font-semibold border-b-2 border-primary-container pb-0.5"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="analizar" href="#">1. Analizar</a><span class="text-outline-variant font-label-code-sm text-label-code-sm">/</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="entrevista" href="#">2. Entrevista</a><span class="text-outline-variant font-label-code-sm text-label-code-sm">/</span><a aria-current="page" class="transition-colors text-primary-container font-semibold border-b-2 border-primary-container pb-0.5" data-path="resultados" href="#">3. Resultados</a></nav><div class="flex items-center gap-space-md"><a class="hidden sm:inline-block font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="acerca-de" href="#">Acerca de</a><button aria-label="Modo oscuro" class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface p-space-xs rounded transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">dark_mode</span><span class="hidden lg:inline">Modo oscuro</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-[calc(100vh-10rem)] max-w-7xl mx-auto px-margin py-space-xl"><div class="flex flex-col w-full">
+<!-- Layout Wrapper -->
+<div class="max-w-6xl mx-auto w-full space-y-10 pb-16">
+<!-- 1. Encabezado superior -->
+<header class="flex flex-col md:flex-row md:items-start md:justify-between gap-6 pb-6 border-b border-outline-variant">
+<div class="space-y-1.5 max-w-3xl">
+<span class="font-label-code-sm text-label-code-sm text-secondary uppercase tracking-wider">
+          Paso 3 · Resultados y retroalimentación
+        </span>
+<h1 class="font-headline-xl text-headline-xl text-on-surface">
+          Así te fue en la entrevista
+        </h1>
+<p class="font-body-sm text-body-sm text-secondary">
+          Junior Backend Developer · Fintech Soluciones MX · 24 de mayo de 2024 · Duración: 18 min · Candidato: Rodrigo Mendoza Ramos
+        </p>
+</div>
+<div class="shrink-0 pt-1">
+<button class="inline-flex items-center gap-2 px-4 py-2 bg-surface-container-lowest text-on-surface border border-outline hover:bg-surface-container transition-colors rounded text-body-sm font-semibold" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+          Descargar reporte (PDF)
+        </button>
+</div>
+</header>
+<!-- 2. Resumen en dos bloques lado a lado -->
+<section class="space-y-4">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Bloque 1: Compatibilidad del CV -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 space-y-4">
+<div class="flex items-center justify-between">
+<span class="font-label-code-sm text-label-code-sm text-secondary uppercase tracking-wide">
+              Compatibilidad del currículum
+            </span>
+<span class="font-label-code-sm text-label-code-sm bg-surface-container px-2 py-0.5 rounded text-on-surface">
+              CV vs Vacante
+            </span>
+</div>
+<div class="space-y-1">
+<div class="flex items-baseline gap-3">
+<span class="font-headline-xl text-headline-xl text-on-surface font-semibold">68 %</span>
+<span class="font-body-sm text-body-sm text-secondary">Alineación curricular estimada</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full h-2.5 bg-surface-container rounded-sm overflow-hidden mt-2">
+<div class="h-full bg-primary-container" style="width: 68%;"></div>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant pt-1 border-t border-outline-variant">
+            Cumples 4 de 7 requisitos del perfil inicial (FastAPI, PostgreSQL, Linux, formación universitaria).
+          </p>
+</div>
+<!-- Bloque 2: Desempeño en la entrevista -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 space-y-4">
+<div class="flex items-center justify-between">
+<span class="font-label-code-sm text-label-code-sm text-secondary uppercase tracking-wide">
+              Desempeño técnico evaluado
+            </span>
+<span class="font-label-code-sm text-label-code-sm bg-surface-container px-2 py-0.5 rounded text-on-surface">
+              8 reactivos
+            </span>
+</div>
+<div class="space-y-1">
+<div class="flex items-baseline gap-3">
+<span class="font-headline-xl text-headline-xl text-on-surface font-semibold">72 <span class="text-headline-md text-secondary font-normal">/ 100</span></span>
+<span class="font-body-sm text-body-sm text-secondary">Puntaje técnico global</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full h-2.5 bg-surface-container rounded-sm overflow-hidden mt-2">
+<div class="h-full bg-primary-container" style="width: 72%;"></div>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant pt-1 border-t border-outline-variant">
+            Dominas los fundamentos de APIs con FastAPI; tus respuestas sobre pruebas y despliegue fueron generales.
+          </p>
+</div>
+</div>
+<!-- Nota al pie discreta -->
+<div class="flex items-center gap-2 text-secondary px-1">
+<span class="material-symbols-outlined text-[18px]">info</span>
+<p class="font-body-sm text-body-sm">
+          Evaluación generada por un modelo de IA local. Úsala como referencia para practicar, no como calificación definitiva.
+        </p>
+</div>
+</section>
+<!-- 3. Sección "Desempeño por competencia" -->
+<section class="space-y-4">
+<div class="space-y-1">
+<h2 class="font-headline-md text-headline-md text-on-surface">
+          Desempeño por competencia
+        </h2>
+<p class="font-body-sm text-body-sm text-secondary">
+          Distribución de reactivos conforme al perfil técnico de arquitectura e infraestructura solicitado.
+        </p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg divide-y divide-outline-variant">
+<!-- Fila 1 -->
+<div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="w-full sm:w-1/3">
+<span class="font-body-md text-body-md font-semibold text-on-surface block">Diseño de APIs REST</span>
+<span class="font-label-code-sm text-label-code-sm text-secondary">Enrutamiento, tipado y validación Pydantic</span>
+</div>
+<div class="flex-1 flex items-center gap-4">
+<div class="w-full h-2 bg-surface-container rounded-sm overflow-hidden">
+<div class="h-full bg-tertiary" style="width: 90%;"></div>
+</div>
+<span class="font-label-code-sm text-label-code-sm text-secondary w-10 text-right">90%</span>
+</div>
+<div class="sm:w-36 text-right">
+<span class="inline-block px-2.5 py-1 text-label-code-sm font-label-code-sm rounded border bg-[#EBF3EE] border-[#3A6F4E] text-[#3A6F4E]">
+              Sólido
+            </span>
+</div>
+</div>
+<!-- Fila 2 -->
+<div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="w-full sm:w-1/3">
+<span class="font-body-md text-body-md font-semibold text-on-surface block">Bases de datos relacionales</span>
+<span class="font-label-code-sm text-label-code-sm text-secondary">SQLAlchemy, transacciones ACID y bloqueos</span>
+</div>
+<div class="flex-1 flex items-center gap-4">
+<div class="w-full h-2 bg-surface-container rounded-sm overflow-hidden">
+<div class="h-full bg-tertiary" style="width: 85%;"></div>
+</div>
+<span class="font-label-code-sm text-label-code-sm text-secondary w-10 text-right">85%</span>
+</div>
+<div class="sm:w-36 text-right">
+<span class="inline-block px-2.5 py-1 text-label-code-sm font-label-code-sm rounded border bg-[#EBF3EE] border-[#3A6F4E] text-[#3A6F4E]">
+              Sólido
+            </span>
+</div>
+</div>
+<!-- Fila 3 -->
+<div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="w-full sm:w-1/3">
+<span class="font-body-md text-body-md font-semibold text-on-surface block">Pruebas automatizadas</span>
+<span class="font-label-code-sm text-label-code-sm text-secondary">pytest, fixtures, simulación y aislamiento</span>
+</div>
+<div class="flex-1 flex items-center gap-4">
+<div class="w-full h-2 bg-surface-container rounded-sm overflow-hidden">
+<div class="h-full bg-[#A13A32]" style="width: 50%;"></div>
+</div>
+<span class="font-label-code-sm text-label-code-sm text-secondary w-10 text-right">50%</span>
+</div>
+<div class="sm:w-36 text-right">
+<span class="inline-block px-2.5 py-1 text-label-code-sm font-label-code-sm rounded border bg-[#F9ECEB] border-[#A13A32] text-[#A13A32]">
+              Por reforzar
+            </span>
+</div>
+</div>
+<!-- Fila 4 -->
+<div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="w-full sm:w-1/3">
+<span class="font-body-md text-body-md font-semibold text-on-surface block">Contenerización y despliegue</span>
+<span class="font-label-code-sm text-label-code-sm text-secondary">Docker, multi-stage builds y servicios AWS</span>
+</div>
+<div class="flex-1 flex items-center gap-4">
+<div class="w-full h-2 bg-surface-container rounded-sm overflow-hidden">
+<div class="h-full bg-[#A13A32]" style="width: 45%;"></div>
+</div>
+<span class="font-label-code-sm text-label-code-sm text-secondary w-10 text-right">45%</span>
+</div>
+<div class="sm:w-36 text-right">
+<span class="inline-block px-2.5 py-1 text-label-code-sm font-label-code-sm rounded border bg-[#F9ECEB] border-[#A13A32] text-[#A13A32]">
+              Por reforzar
+            </span>
+</div>
+</div>
+<!-- Fila 5 -->
+<div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="w-full sm:w-1/3">
+<span class="font-body-md text-body-md font-semibold text-on-surface block">Comunicación técnica</span>
+<span class="font-label-code-sm text-label-code-sm text-secondary">Precisión conceptual y síntesis verbal</span>
+</div>
+<div class="flex-1 flex items-center gap-4">
+<div class="w-full h-2 bg-surface-container rounded-sm overflow-hidden">
+<div class="h-full bg-[#8A5E14]" style="width: 78%;"></div>
+</div>
+<span class="font-label-code-sm text-label-code-sm text-secondary w-10 text-right">78%</span>
+</div>
+<div class="sm:w-36 text-right">
+<span class="inline-block px-2.5 py-1 text-label-code-sm font-label-code-sm rounded border bg-[#F9F4EB] border-[#8A5E14] text-[#8A5E14]">
+              En desarrollo
+            </span>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Sección "Revisión pregunta por pregunta" -->
+<section class="space-y-4">
+<div class="space-y-1">
+<h2 class="font-headline-md text-headline-md text-on-surface">
+          Revisión pregunta por pregunta (8 preguntas)
+        </h2>
+<p class="font-body-sm text-body-sm text-secondary">
+          Análisis pormenorizado de las respuestas proporcionadas frente a las rúbricas esperadas.
+        </p>
+</div>
+<div class="space-y-3">
+<!-- Pregunta 1 (Colapsada) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<span class="font-label-code-sm text-label-code-sm text-secondary">01</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Arquitectura y enrutamiento modular en FastAPI</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-2 py-0.5 text-label-code-sm font-label-code-sm rounded border bg-[#EBF3EE] border-[#3A6F4E] text-[#3A6F4E]">
+              Sólida
+            </span>
+<button aria-label="Expandir" class="text-secondary hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Pregunta 2 (Colapsada) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<span class="font-label-code-sm text-label-code-sm text-secondary">02</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Concurrencia y aislamiento transaccional en PostgreSQL</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-2 py-0.5 text-label-code-sm font-label-code-sm rounded border bg-[#EBF3EE] border-[#3A6F4E] text-[#3A6F4E]">
+              Sólida
+            </span>
+<button aria-label="Expandir" class="text-secondary hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Pregunta 3 (EXPANDIDA) -->
+<div class="bg-surface-container-lowest border border-primary-container rounded-lg overflow-hidden">
+<!-- Cabecera de la tarjeta abierta -->
+<div class="p-4 sm:px-6 bg-surface-container-low border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="font-label-code-sm text-label-code-sm text-secondary">03</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Pregunta 3 · Pruebas unitarias e integración en FastAPI</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-2 py-0.5 text-label-code-sm font-label-code-sm rounded border bg-[#F9F4EB] border-[#8A5E14] text-[#8A5E14]">
+                Parcial
+              </span>
+<button aria-label="Colapsar" class="text-secondary hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[20px]">expand_less</span>
+</button>
+</div>
+</div>
+<div class="p-6 space-y-6">
+<!-- Planteamiento del evaluador -->
+<div class="space-y-1.5">
+<span class="font-label-code-sm text-label-code-sm text-secondary uppercase">Pregunta del entrevistador</span>
+<p class="font-body-md text-body-md text-on-surface font-semibold">
+                "En la vacante se menciona pytest para pruebas unitarias. Notamos que tu proyecto escolar con FastAPI no incluye suites automatizadas. ¿Cómo estructurarías las pruebas para un endpoint crítico de autenticación o pagos, y qué diferencias clave consideras entre pruebas unitarias e integrales?"
+              </p>
+</div>
+<!-- Extracto transcrito -->
+<div class="space-y-1.5">
+<span class="font-label-code-sm text-label-code-sm text-secondary uppercase">Extracto de tu respuesta (transcripción)</span>
+<blockquote class="p-3 bg-surface border-l-2 border-primary-container font-body-sm text-body-sm text-on-surface-variant italic">
+                Rodrigo: "Separé la aplicación en módulos por dominio... utilicé Depends de FastAPI para inyectar sesiones de SQLAlchemy... implementé bloqueos pesimistas..."
+              </blockquote>
+</div>
+<!-- Grid: Qué estuvo bien / Qué faltó -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="p-4 border border-outline-variant rounded bg-surface space-y-2">
+<div class="flex items-center gap-2 text-[#3A6F4E]">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="font-body-sm text-body-sm font-semibold">Qué estuvo bien</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Explicaste claramente la inyección de dependencias para aislar la base de datos y el manejo de concurrencia con bloqueos.
+                </p>
+</div>
+<div class="p-4 border border-outline-variant rounded bg-surface space-y-2">
+<div class="flex items-center gap-2 text-[#A13A32]">
+<span class="material-symbols-outlined text-[18px]">error</span>
+<span class="font-body-sm text-body-sm font-semibold">Qué faltó</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Omitiste mencionar fixtures de pytest, mocking de pasarelas de pago o servicios externos, y pruebas parametrizadas para casos límite de autenticación (tokens expirados, firmas inválidas).
+                </p>
+</div>
+</div>
+<!-- Respuesta modelo sugerida -->
+<div class="space-y-3 pt-2">
+<div class="space-y-1">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Respuesta modelo sugerida</span>
+<p class="font-body-sm text-body-sm text-secondary">
+                  Uso de <code class="font-label-code-sm text-label-code-sm bg-surface-container px-1 py-0.5 rounded">TestClient</code> de Starlette/FastAPI, definición de fixtures en <code class="font-label-code-sm text-label-code-sm bg-surface-container px-1 py-0.5 rounded">conftest.py</code> con SQLite en memoria y mockeo explícito de dependencias externas.
+                </p>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded p-4 font-label-code-sm text-label-code-sm text-on-surface overflow-x-auto leading-relaxed">
+<pre class="text-[#104554]"><span class="text-[#71787b]"># tests/test_auth.py</span>
+<span class="text-[#11492b]">def</span> <span class="text-[#2d5d6c] font-semibold">test_login_invalid_credentials</span>(client):
+    response = client.post(<span class="text-[#11492b]">"/auth/token"</span>, data={<span class="text-[#11492b]">"username"</span>: <span class="text-[#11492b]">"user"</span>, <span class="text-[#11492b]">"password"</span>: <span class="text-[#11492b]">"bad"</span>})
+    <span class="text-[#11492b]">assert</span> response.status_code == <span class="text-[#2d5d6c]">401</span>
+    <span class="text-[#11492b]">assert</span> response.json()[<span class="text-[#11492b]">"detail"</span>] == <span class="text-[#11492b]">"Credenciales incorrectas"</span></pre>
+</div>
+</div>
+</div>
+</div>
+<!-- Pregunta 4 (Colapsada) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<span class="font-label-code-sm text-label-code-sm text-secondary">04</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Creación de imágenes Docker y multi-stage builds</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-2 py-0.5 text-label-code-sm font-label-code-sm rounded border bg-[#F9ECEB] border-[#A13A32] text-[#A13A32]">
+              Insuficiente
+            </span>
+<button aria-label="Expandir" class="text-secondary hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Pregunta 5 (Colapsada) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<span class="font-label-code-sm text-label-code-sm text-secondary">05</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Estrategia de indexación en PostgreSQL</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-2 py-0.5 text-label-code-sm font-label-code-sm rounded border bg-[#EBF3EE] border-[#3A6F4E] text-[#3A6F4E]">
+              Sólida
+            </span>
+<button aria-label="Expandir" class="text-secondary hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Pregunta 6 (Colapsada) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<span class="font-label-code-sm text-label-code-sm text-secondary">06</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Conceptos básicos de AWS EC2 y almacenamiento S3</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-2 py-0.5 text-label-code-sm font-label-code-sm rounded border bg-[#F9ECEB] border-[#A13A32] text-[#A13A32]">
+              Insuficiente
+            </span>
+<button aria-label="Expandir" class="text-secondary hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Pregunta 7 (Colapsada) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<span class="font-label-code-sm text-label-code-sm text-secondary">07</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Manejo de errores y middlewares en producción</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-2 py-0.5 text-label-code-sm font-label-code-sm rounded border bg-[#F9F4EB] border-[#8A5E14] text-[#8A5E14]">
+              Parcial
+            </span>
+<button aria-label="Expandir" class="text-secondary hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Pregunta 8 (Colapsada) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<span class="font-label-code-sm text-label-code-sm text-secondary">08</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Metodología de depuración ante fallas en producción</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-2 py-0.5 text-label-code-sm font-label-code-sm rounded border bg-[#EBF3EE] border-[#3A6F4E] text-[#3A6F4E]">
+              Sólida
+            </span>
+<button aria-label="Expandir" class="text-secondary hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Sección "Cómo hablaste" -->
+<section class="space-y-4">
+<div class="space-y-1">
+<h2 class="font-headline-md text-headline-md text-on-surface">
+          Cómo hablaste
+        </h2>
+<p class="font-body-sm text-body-sm text-secondary">
+          Métricas objetivas de cadencia, fluidez y patrones verbales analizados en el flujo de audio.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Tarjeta 1: Ritmo -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 space-y-2">
+<span class="font-label-code-sm text-label-code-sm text-secondary uppercase">Cadencia verbal</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg font-semibold text-on-surface">138 ppm</span>
+<span class="font-label-code-sm text-label-code-sm text-secondary">(Palabras / min)</span>
+</div>
+<span class="inline-block text-label-code-sm font-label-code-sm text-tertiary">Rango ideal: 130 - 160 ppm</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant">
+            Ritmo pausado y claro durante explicaciones técnicas.
+          </p>
+</div>
+<!-- Tarjeta 2: Muletillas -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 space-y-2">
+<span class="font-label-code-sm text-label-code-sm text-secondary uppercase">Muletillas detectadas</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg font-semibold text-on-surface">14</span>
+<span class="font-label-code-sm text-label-code-sm text-secondary">(0.8 por minuto)</span>
+</div>
+<span class="inline-block text-label-code-sm font-label-code-sm text-[#8A5E14]">Frecuencia moderada</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant">
+            Las más frecuentes fueron "este" (8 veces) y "o sea" (6 veces).
+          </p>
+</div>
+<!-- Tarjeta 3: Pausas largas -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 space-y-2">
+<span class="font-label-code-sm text-label-code-sm text-secondary uppercase">Pausas prolongadas</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg font-semibold text-on-surface">3 pausas</span>
+<span class="font-label-code-sm text-label-code-sm text-secondary">(Superiores a 4 s)</span>
+</div>
+<span class="inline-block text-label-code-sm font-label-code-sm text-secondary">Estructuración técnica</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant">
+            Ocurrieron antes de responder a las preguntas 3 y 4 al formular la respuesta.
+          </p>
+</div>
+</div>
+<!-- Línea de recomendación -->
+<div class="p-4 bg-surface-container-low border border-outline-variant rounded flex items-start gap-3">
+<span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5">tips_and_updates</span>
+<p class="font-body-sm text-body-sm text-on-surface">
+<strong class="font-semibold text-on-surface">Recomendación:</strong> En lugar de usar "este" mientras estructuras una respuesta compleja, utiliza pausas silenciosas de 1 a 2 segundos o apóyate en frases puente como <em class="not-italic font-semibold text-primary">"Analizando el flujo de datos..."</em>.
+        </p>
+</div>
+</section>
+<!-- 6. Sección "Plan para cerrar brechas" -->
+<section class="space-y-4">
+<div class="space-y-1">
+<h2 class="font-headline-md text-headline-md text-on-surface">
+          Plan para cerrar brechas
+        </h2>
+<p class="font-body-sm text-body-sm text-secondary">
+          Acciones priorizadas basadas en los requisitos obligatorios y deseables que omitiste en tu CV y entrevista.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Tarjeta 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col justify-between space-y-4">
+<div class="space-y-3">
+<div class="flex items-start justify-between gap-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Pruebas con pytest</h3>
+<span class="px-2 py-0.5 text-label-code-sm font-label-code-sm rounded border bg-[#F9ECEB] border-[#A13A32] text-[#A13A32] shrink-0">
+                Obligatorio
+              </span>
+</div>
+<div class="space-y-1.5">
+<span class="font-label-code-sm text-label-code-sm text-secondary uppercase block">Acción técnica</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Aprende fixtures, monkeypatching y cobertura con pytest-cov. Agrega tests de integración con SQLite o Testcontainers.
+              </p>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant space-y-1.5 bg-surface-container-low -mx-6 -mb-6 p-4 rounded-b-lg">
+<span class="font-label-code-sm text-label-code-sm text-secondary uppercase block">Mini-proyecto para CV</span>
+<p class="font-body-sm text-body-sm text-on-surface">
+              Añadir suite de 25+ pruebas unitarias e integrales con 85% de cobertura a tu API escolar de FastAPI existente y subir el reporte al README.
+            </p>
+</div>
+</div>
+<!-- Tarjeta 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col justify-between space-y-4">
+<div class="space-y-3">
+<div class="flex items-start justify-between gap-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Contenerización con Docker</h3>
+<span class="px-2 py-0.5 text-label-code-sm font-label-code-sm rounded border bg-[#F9F4EB] border-[#8A5E14] text-[#8A5E14] shrink-0">
+                Deseable
+              </span>
+</div>
+<div class="space-y-1.5">
+<span class="font-label-code-sm text-label-code-sm text-secondary uppercase block">Acción técnica</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Construye un Dockerfile multi-etapa para una app FastAPI y configura docker-compose con PostgreSQL local.
+              </p>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant space-y-1.5 bg-surface-container-low -mx-6 -mb-6 p-4 rounded-b-lg">
+<span class="font-label-code-sm text-label-code-sm text-secondary uppercase block">Mini-proyecto para CV</span>
+<p class="font-body-sm text-body-sm text-on-surface">
+              Dockerizar tu proyecto escolar: crear <code class="font-label-code-sm text-label-code-sm bg-surface-container px-1 py-0.5 rounded">Dockerfile</code> optimizado (&lt;150 MB) y archivo <code class="font-label-code-sm text-label-code-sm bg-surface-container px-1 py-0.5 rounded">docker-compose.yml</code> ejecutable en un solo comando.
+            </p>
+</div>
+</div>
+<!-- Tarjeta 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col justify-between space-y-4">
+<div class="space-y-3">
+<div class="flex items-start justify-between gap-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Despliegue y AWS (EC2 / S3)</h3>
+<span class="px-2 py-0.5 text-label-code-sm font-label-code-sm rounded border bg-[#F9F4EB] border-[#8A5E14] text-[#8A5E14] shrink-0">
+                Deseable
+              </span>
+</div>
+<div class="space-y-1.5">
+<span class="font-label-code-sm text-label-code-sm text-secondary uppercase block">Acción técnica</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Configura una instancia EC2 t4g.nano en capa gratuita y un bucket S3 con credenciales IAM con mínimo privilegio.
+              </p>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant space-y-1.5 bg-surface-container-low -mx-6 -mb-6 p-4 rounded-b-lg">
+<span class="font-label-code-sm text-label-code-sm text-secondary uppercase block">Mini-proyecto para CV</span>
+<p class="font-body-sm text-body-sm text-on-surface">
+              Desplegar el contenedor de FastAPI en una instancia EC2 con Nginx como proxy inverso y configurar subida de comprobantes a S3.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. Barra de acciones al pie -->
+<footer class="pt-8 border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-4">
+<div>
+<button class="w-full sm:w-auto px-4 py-2 bg-surface-container-lowest text-on-surface border border-outline hover:bg-surface-container transition-colors rounded text-body-sm font-semibold" type="button">
+          Analizar otra vacante
+        </button>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+<button class="w-full sm:w-auto px-4 py-2 bg-surface-container-lowest text-on-surface border border-outline hover:bg-surface-container transition-colors rounded text-body-sm font-semibold" type="button">
+          Repetir entrevista
+        </button>
+<button class="w-full sm:w-auto px-5 py-2 bg-primary-container text-on-primary hover:bg-[#234955] transition-colors rounded text-body-sm font-semibold" type="button">
+          Practicar solo las preguntas débiles
+        </button>
+</div>
+</footer>
+</div>
+</div></main><footer class="w-full bg-surface-container-lowest border-t border-outline-variant py-space-lg"><div class="max-w-7xl mx-auto px-margin flex flex-col md:flex-row items-center justify-between gap-space-md text-left"><p class="font-body-sm text-body-sm text-on-surface-variant max-w-2xl">Herramienta académica de código abierto para egresados de computación e informática en México. Sin recopilación de datos personales.</p><div class="flex items-center gap-space-lg shrink-0"><a class="font-body-sm text-body-sm text-secondary hover:text-on-surface underline underline-offset-4 transition-colors" data-path="guia-de-preparacion" href="#">Guía de preparación</a><a class="font-body-sm text-body-sm text-secondary hover:text-on-surface underline underline-offset-4 transition-colors" data-path="privacidad-local" href="#">Privacidad local</a></div></div></footer></body></html>

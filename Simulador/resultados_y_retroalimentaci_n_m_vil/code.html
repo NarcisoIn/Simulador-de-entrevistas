@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Lexend:wght@400;600&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-container-lowest": "#ffffff", "primary": "#104554", "on-secondary": "#ffffff", "surface-bright": "#f5fbf7", "on-background": "#171d1b", "on-primary-container": "#a5d4e6", "secondary": "#57605b", "tertiary": "#11492b", "surface-variant": "#dee4e0", "surface-tint": "#356574", "tertiary-fixed": "#b6f0c6", "on-tertiary-container": "#a1dab2", "on-surface-variant": "#40484b", "on-primary": "#ffffff", "background": "#f5fbf7", "surface-container": "#e9efec", "on-tertiary-fixed-variant": "#1a5032", "on-secondary-fixed-variant": "#404944", "on-tertiary-fixed": "#00210f", "error": "#ba1a1a", "primary-fixed": "#baeafc", "on-error-container": "#93000a", "error-container": "#ffdad6", "on-primary-fixed-variant": "#1a4d5b", "on-secondary-container": "#5d6661", "inverse-primary": "#9ecedf", "tertiary-container": "#2c6141", "surface": "#f5fbf7", "inverse-surface": "#2c3230", "on-primary-fixed": "#001f27", "surface-container-low": "#eff5f1", "primary-fixed-dim": "#9ecedf", "outline": "#71787b", "secondary-fixed": "#dbe5de", "primary-container": "#2d5d6c", "secondary-container": "#dbe5de", "surface-container-high": "#e4eae6", "inverse-on-surface": "#ecf2ee", "secondary-fixed-dim": "#bfc9c2", "surface-dim": "#d5dbd8", "outline-variant": "#c0c8cb", "on-error": "#ffffff", "on-secondary-fixed": "#151d1a", "surface-container-highest": "#dee4e0", "tertiary-fixed-dim": "#9bd3ac", "on-tertiary": "#ffffff", "on-surface": "#171d1b" }, borderRadius: { DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem" }, spacing: { "space-lg": "1.5rem", "space-md": "1rem", "space-xs": "0.25rem", margin: "2rem", "margin-mobile": "1rem", "space-xl": "2rem", gutter: "1.5rem", "gutter-mobile": "1rem", "space-2xl": "3rem", "space-sm": "0.5rem" }, fontFamily: { "headline-xl-mobile": ["Lexend"], "body-lg": ["\"Source Sans 3\""], "headline-md": ["Lexend"], "body-sm": ["\"Source Sans 3\""], "body-md": ["\"Source Sans 3\""], "label-code-sm": ["JetBrains Mono"], "headline-sm": ["Lexend"], "headline-xl": ["Lexend"], "headline-lg": ["Lexend"], "label-code-md": ["JetBrains Mono"] }, fontSize: { "headline-xl-mobile": ["26px", { lineHeight: "34px", letterSpacing: "-0.01em", fontWeight: "600" }], "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }], "headline-md": ["20px", { lineHeight: "28px", letterSpacing: "0em", fontWeight: "600" }], "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }], "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }], "label-code-sm": ["12px", { lineHeight: "16px", fontWeight: "500" }], "headline-sm": ["16px", { lineHeight: "24px", letterSpacing: "0em", fontWeight: "600" }], "headline-xl": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "600" }], "headline-lg": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "600" }], "label-code-md": ["14px", { lineHeight: "20px", fontWeight: "500" }] } } } }</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-space-md flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs"><button aria-label="Volver" class="w-11 h-11 flex items-center justify-center text-on-surface hover:text-primary" onclick="history.back()"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button><div class="flex flex-col text-left"><span class="font-label-code-sm text-[10px] text-secondary tracking-wider uppercase">Simulación Activa</span><h1 class="font-headline-sm text-headline-sm text-on-surface truncate max-w-[190px]">Informe Desempeno</h1></div></div><div class="flex items-center gap-space-xs"><button aria-label="Acciones de sesión" class="w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">more_vert</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full px-margin-mobile pb-space-2xl gap-space-lg text-on-surface">
+<!-- Header Overview & Context -->
+<section class="flex flex-col gap-space-sm pt-space-sm">
+<div class="flex items-center justify-between gap-space-xs">
+<span class="font-label-code-sm text-label-code-sm uppercase tracking-wider text-secondary">
+        Paso 3 de 3 · Resultados
+      </span>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-container-high text-on-surface font-body-sm text-body-sm hover:bg-surface-container-highest transition-colors active:scale-95" id="btn-download" onclick="downloadFeedbackReport()" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">download</span>
+<span>Descargar PDF</span>
+</button>
+</div>
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-xl-mobile text-headline-xl-mobile tracking-tight text-on-surface">
+        Así te fue en la entrevista
+      </h2>
+<p class="font-body-sm text-body-sm text-secondary leading-snug">
+        Junior Backend Developer · Fintech Soluciones MX · 18 min · Rodrigo Mendoza
+      </p>
+</div>
+</section>
+<!-- Summary Scores & Synthesis Card -->
+<section class="flex flex-col gap-space-md">
+<div class="grid grid-cols-2 gap-space-sm">
+<!-- Card 1: Compatibilidad -->
+<div class="flex flex-col p-space-md rounded-xl bg-surface-container-lowest shadow-sm gap-2">
+<span class="font-body-sm text-body-sm text-secondary">Compatibilidad CV</span>
+<div class="flex items-baseline gap-1.5">
+<span class="font-headline-lg text-headline-lg font-semibold text-primary">68%</span>
+<span class="font-label-code-sm text-label-code-sm text-tertiary">Medio</span>
+</div>
+<!-- Mini meter -->
+<div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 68%;"></div>
+</div>
+</div>
+<!-- Card 2: Desempeño General -->
+<div class="flex flex-col p-space-md rounded-xl bg-surface-container-lowest shadow-sm gap-2">
+<span class="font-body-sm text-body-sm text-secondary">Desempeño técnico</span>
+<div class="flex items-baseline gap-1.5">
+<span class="font-headline-lg text-headline-lg font-semibold text-primary">72</span>
+<span class="font-label-code-sm text-label-code-sm text-secondary">/ 100</span>
+</div>
+<!-- Mini meter -->
+<div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 72%;"></div>
+</div>
+</div>
+</div>
+<!-- Synthesis statement box -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary" style="font-variation-settings: 'FILL' 1;">insights</span>
+<span class="font-label-code-sm text-label-code-sm uppercase tracking-wide text-primary">Diagnóstico clave</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">
+        Dominas los fundamentos de APIs con <span class="font-label-code-md text-label-code-md bg-surface-container-highest px-1 py-0.5 rounded text-on-surface">FastAPI</span>; tus respuestas sobre pruebas y despliegue fueron generales.
+      </p>
+<div class="flex items-center gap-1.5 pt-1 text-secondary">
+<span class="material-symbols-outlined text-[14px]">format_image_left</span>
+<span class="font-body-sm text-[12px] leading-tight">Evaluación generada por modelo de IA local para práctica.</span>
+</div>
+</div>
+</section>
+<!-- Competency Performance Bars -->
+<section class="flex flex-col p-space-md rounded-xl bg-surface-container-lowest shadow-sm gap-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+        Desempeño por competencia
+      </h3>
+<span class="font-label-code-sm text-label-code-sm text-secondary">5 áreas</span>
+</div>
+<div class="flex flex-col gap-space-md">
+<!-- Item 1 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="font-medium text-on-surface">Diseño de APIs REST</span>
+<div class="flex items-center gap-2">
+<span class="text-tertiary font-label-code-sm font-medium">90%</span>
+<span class="px-2 py-0.5 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-code-sm text-[11px]">Sólido</span>
+</div>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-tertiary rounded-full transition-all duration-700" style="width: 90%;"></div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="font-medium text-on-surface">Bases de datos relacionales</span>
+<div class="flex items-center gap-2">
+<span class="text-tertiary font-label-code-sm font-medium">85%</span>
+<span class="px-2 py-0.5 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-code-sm text-[11px]">Sólido</span>
+</div>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-tertiary rounded-full transition-all duration-700" style="width: 85%;"></div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="font-medium text-on-surface">Pruebas automatizadas</span>
+<div class="flex items-center gap-2">
+<span class="text-secondary font-label-code-sm font-medium">50%</span>
+<span class="px-2 py-0.5 rounded-lg bg-surface-variant text-on-surface-variant font-label-code-sm text-[11px]">Por reforzar</span>
+</div>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary-container rounded-full transition-all duration-700" style="width: 50%;"></div>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="font-medium text-on-surface">Contenerización y despliegue</span>
+<div class="flex items-center gap-2">
+<span class="text-error font-label-code-sm font-medium">45%</span>
+<span class="px-2 py-0.5 rounded-lg bg-error-container text-on-error-container font-label-code-sm text-[11px]">Por reforzar</span>
+</div>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-error rounded-full transition-all duration-700" style="width: 45%;"></div>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="font-medium text-on-surface">Comunicación técnica</span>
+<div class="flex items-center gap-2">
+<span class="text-secondary font-label-code-sm font-medium">78%</span>
+<span class="px-2 py-0.5 rounded-lg bg-secondary-fixed text-on-secondary-fixed-variant font-label-code-sm text-[11px]">En desarrollo</span>
+</div>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-700" style="width: 78%;"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Question-by-Question Accordion Review -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-baseline justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+        Revisión de reactivos
+      </h3>
+<span class="font-label-code-sm text-label-code-sm text-secondary">8 preguntas</span>
+</div>
+<div class="flex flex-col gap-space-sm" id="accordion-container">
+<!-- Item 1 (Collapsed) -->
+<div class="rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden">
+<button class="w-full flex items-center justify-between p-space-md text-left gap-2 active:bg-surface-container-low transition-colors" onclick="toggleAccordion('acc-1')" type="button">
+<div class="flex flex-col gap-1 min-w-0">
+<span class="font-label-code-sm text-[11px] text-secondary">Pregunta 1 · Arquitectura</span>
+<h4 class="font-body-md font-semibold text-on-surface truncate">Estructura modular y router en FastAPI</h4>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="px-2 py-0.5 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-code-sm text-[11px]">Sólida</span>
+<span class="material-symbols-outlined text-[18px] text-secondary transition-transform duration-200" id="icon-acc-1">expand_more</span>
+</div>
+</button>
+<div class="hidden px-space-md pb-space-md text-body-sm text-secondary" id="content-acc-1">
+          Respuesta consistente sobre organización de `APIRouter`, inyección de dependencias `Depends()` y separación de capas de servicio vs acceso a datos.
+        </div>
+</div>
+<!-- Item 2 (Collapsed) -->
+<div class="rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden">
+<button class="w-full flex items-center justify-between p-space-md text-left gap-2 active:bg-surface-container-low transition-colors" onclick="toggleAccordion('acc-2')" type="button">
+<div class="flex flex-col gap-1 min-w-0">
+<span class="font-label-code-sm text-[11px] text-secondary">Pregunta 2 · SQL &amp; ORM</span>
+<h4 class="font-body-md font-semibold text-on-surface truncate">Manejo de transacciones ACID en PostgreSQL</h4>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="px-2 py-0.5 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-code-sm text-[11px]">Sólida</span>
+<span class="material-symbols-outlined text-[18px] text-secondary transition-transform duration-200" id="icon-acc-2">expand_more</span>
+</div>
+</button>
+<div class="hidden px-space-md pb-space-md text-body-sm text-secondary" id="content-acc-2">
+          Explicación correcta de sesiones `SessionLocal`, bloques de control con `rollback` ante excepciones y niveles de aislamiento estándar para ledger fintech.
+        </div>
+</div>
+<!-- Item 3 (EXPANDED BY DEFAULT) -->
+<div class="rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden">
+<button class="w-full flex items-center justify-between p-space-md text-left gap-2 active:bg-surface-container-low transition-colors" onclick="toggleAccordion('acc-3')" type="button">
+<div class="flex flex-col gap-1 min-w-0">
+<span class="font-label-code-sm text-[11px] text-secondary">Pregunta 3 · Calidad de software</span>
+<h4 class="font-body-md font-semibold text-on-surface">Pruebas unitarias e integración en FastAPI</h4>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="px-2 py-0.5 rounded-lg bg-secondary-fixed text-on-secondary-fixed-variant font-label-code-sm text-[11px]">Parcial</span>
+<span class="material-symbols-outlined text-[18px] text-secondary rotate-180 transition-transform duration-200" id="icon-acc-3">expand_more</span>
+</div>
+</button>
+<div class="flex flex-col px-space-md pb-space-md gap-space-md" id="content-acc-3">
+<!-- Prompt statement -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-1">
+<span class="font-label-code-sm text-[11px] text-secondary">Pregunta del evaluador</span>
+<p class="font-body-sm text-body-sm text-on-surface italic">
+              "¿Cómo estructurarías las pruebas de un endpoint autenticado que registra transferencias interbancarias para asegurar que no se dupliquen cobros?"
+            </p>
+</div>
+<!-- Transcript quote -->
+<div class="p-space-sm rounded-lg bg-surface-variant/40 flex flex-col gap-1">
+<span class="font-label-code-sm text-[11px] text-on-surface-variant font-medium">Transcripción de tu respuesta</span>
+<p class="font-body-sm text-body-sm text-on-surface">
+              "Pues usaría pytest para pegarle al endpoint con un client de fastapi... y comprobar que devuelva 200 si todo sale bien o un error 400 si le mando los datos incompletos."
+            </p>
+</div>
+<!-- Pros vs Cons analysis -->
+<div class="grid grid-cols-1 gap-space-sm">
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center gap-1.5 text-tertiary">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span class="font-label-code-sm font-semibold">Qué estuvo bien</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary">
+                Mencionaste <code class="font-label-code-sm text-[12px] bg-surface-container px-1 py-0.5 rounded text-on-surface">pytest</code> y el testing client de Starlette de forma natural, asociando el código de respuesta HTTP.
+              </p>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center gap-1.5 text-error">
+<span class="material-symbols-outlined text-[16px]">error</span>
+<span class="font-label-code-sm font-semibold">Qué faltó precisar</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary">
+                Omitiste cómo mockear la pasarela bancaria externa, la prueba de concurrencia e idempotencia mediante llaves únicas (<code class="font-label-code-sm text-[12px] bg-surface-container px-1 rounded text-on-surface">Idempotency-Key</code>), y fixtures de base de datos aislada con SQLite o Testcontainers.
+              </p>
+</div>
+</div>
+<!-- Suggested Model Answer & Code -->
+<div class="flex flex-col gap-2">
+<span class="font-label-code-sm text-[11px] text-primary uppercase tracking-wider font-semibold">
+              Respuesta modelo sugerida (FastAPI TestClient)
+            </span>
+<div class="rounded-xl bg-surface-container-highest p-space-sm overflow-x-auto text-on-surface">
+<pre class="font-label-code-sm text-[12px] leading-relaxed select-text"><code><span class="text-secondary"># tests/test_transfers.py</span>
+<span class="font-bold text-primary">import</span> pytest
+<span class="font-bold text-primary">from</span> fastapi.testclient <span class="font-bold text-primary">import</span> TestClient
+
+<span class="font-bold text-primary">def</span> <span class="text-tertiary font-semibold">test_transfer_idempotency_prevents_duplicate</span>(client: TestClient):
+    payload = {
+        <span class="text-secondary">"amount"</span>: 500.00,
+        <span class="text-secondary">"currency"</span>: <span class="text-secondary">"MXN"</span>,
+        <span class="text-secondary">"idempotency_key"</span>: <span class="text-secondary">"txn-uuid-8910"</span>
+    }
+    <span class="text-secondary"># Primer intento</span>
+    res_1 = client.post(<span class="text-secondary">"/api/v1/transfers"</span>, json=payload)
+    <span class="font-bold text-primary">assert</span> res_1.status_code == 201
+
+    <span class="text-secondary"># Reintento idéntico</span>
+    res_2 = client.post(<span class="text-secondary">"/api/v1/transfers"</span>, json=payload)
+    <span class="font-bold text-primary">assert</span> res_2.status_code == 200
+    <span class="font-bold text-primary">assert</span> res_2.json()[<span class="text-secondary">"status"</span>] == <span class="text-secondary">"already_processed"</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 4 (Collapsed) -->
+<div class="rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden">
+<button class="w-full flex items-center justify-between p-space-md text-left gap-2 active:bg-surface-container-low transition-colors" onclick="toggleAccordion('acc-4')" type="button">
+<div class="flex flex-col gap-1 min-w-0">
+<span class="font-label-code-sm text-[11px] text-secondary">Pregunta 4 · Docker</span>
+<h4 class="font-body-md font-semibold text-on-surface truncate">Multi-stage builds y seguridad en contenedores</h4>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="px-2 py-0.5 rounded-lg bg-error-container text-on-error-container font-label-code-sm text-[11px]">Insuficiente</span>
+<span class="material-symbols-outlined text-[18px] text-secondary transition-transform duration-200" id="icon-acc-4">expand_more</span>
+</div>
+</button>
+<div class="hidden px-space-md pb-space-md text-body-sm text-secondary" id="content-acc-4">
+          No se especificó la separación entre build-dependencies (wheels compilados con gcc) y la imagen productiva no-root mínima (`python:3.11-slim`).
+        </div>
+</div>
+<!-- Item 5 (Collapsed) -->
+<div class="rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden">
+<button class="w-full flex items-center justify-between p-space-md text-left gap-2 active:bg-surface-container-low transition-colors" onclick="toggleAccordion('acc-5')" type="button">
+<div class="flex flex-col gap-1 min-w-0">
+<span class="font-label-code-sm text-[11px] text-secondary">Pregunta 5 · Autenticación</span>
+<h4 class="font-body-md font-semibold text-on-surface truncate">Implementación segura de JWT y Refresh Tokens</h4>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="px-2 py-0.5 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-code-sm text-[11px]">Sólida</span>
+<span class="material-symbols-outlined text-[18px] text-secondary transition-transform duration-200" id="icon-acc-5">expand_more</span>
+</div>
+</button>
+<div class="hidden px-space-md pb-space-md text-body-sm text-secondary" id="content-acc-5">
+          Excelente diferenciación entre tokens de acceso efímeros (15m) en memoria y rotación de tokens de refresco en cookies seguras HTTP-only.
+        </div>
+</div>
+<!-- Item 6 (Collapsed) -->
+<div class="rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden">
+<button class="w-full flex items-center justify-between p-space-md text-left gap-2 active:bg-surface-container-low transition-colors" onclick="toggleAccordion('acc-6')" type="button">
+<div class="flex flex-col gap-1 min-w-0">
+<span class="font-label-code-sm text-[11px] text-secondary">Pregunta 6 · Asincronía</span>
+<h4 class="font-body-md font-semibold text-on-surface truncate">Event Loop y uso de Celery vs BackgroundTasks</h4>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="px-2 py-0.5 rounded-lg bg-secondary-fixed text-on-secondary-fixed-variant font-label-code-sm text-[11px]">Parcial</span>
+<span class="material-symbols-outlined text-[18px] text-secondary transition-transform duration-200" id="icon-acc-6">expand_more</span>
+</div>
+</button>
+<div class="hidden px-space-md pb-space-md text-body-sm text-secondary" id="content-acc-6">
+          Identificaste la utilidad de `BackgroundTasks` para correos rápidos, pero faltó argumentar la pérdida de tareas ante reinicio del servidor y cuándo migrar a Redis/Celery.
+        </div>
+</div>
+<!-- Item 7 (Collapsed) -->
+<div class="rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden">
+<button class="w-full flex items-center justify-between p-space-md text-left gap-2 active:bg-surface-container-low transition-colors" onclick="toggleAccordion('acc-7')" type="button">
+<div class="flex flex-col gap-1 min-w-0">
+<span class="font-label-code-sm text-[11px] text-secondary">Pregunta 7 · Cloud &amp; Despliegue</span>
+<h4 class="font-body-md font-semibold text-on-surface truncate">Variables de entorno y secretos en AWS ECS</h4>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="px-2 py-0.5 rounded-lg bg-error-container text-on-error-container font-label-code-sm text-[11px]">Insuficiente</span>
+<span class="material-symbols-outlined text-[18px] text-secondary transition-transform duration-200" id="icon-acc-7">expand_more</span>
+</div>
+</button>
+<div class="hidden px-space-md pb-space-md text-body-sm text-secondary" id="content-acc-7">
+          No se articuló el uso de AWS Secrets Manager ni cómo inyectar variables de ambiente sin versionarlas en Git.
+        </div>
+</div>
+<!-- Item 8 (Collapsed) -->
+<div class="rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden">
+<button class="w-full flex items-center justify-between p-space-md text-left gap-2 active:bg-surface-container-low transition-colors" onclick="toggleAccordion('acc-8')" type="button">
+<div class="flex flex-col gap-1 min-w-0">
+<span class="font-label-code-sm text-[11px] text-secondary">Pregunta 8 · Comunicación</span>
+<h4 class="font-body-md font-semibold text-on-surface truncate">Negociación técnica ante un cambio de requerimiento</h4>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="px-2 py-0.5 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-code-sm text-[11px]">Sólida</span>
+<span class="material-symbols-outlined text-[18px] text-secondary transition-transform duration-200" id="icon-acc-8">expand_more</span>
+</div>
+</button>
+<div class="hidden px-space-md pb-space-md text-body-sm text-secondary" id="content-acc-8">
+          Actitud asertiva, enfocada en evaluar el impacto en plazos y proponer soluciones incrementales sin fricción innecesaria.
+        </div>
+</div>
+</div>
+</section>
+<!-- Section "Cómo hablaste" (Voice & Delivery metrics) -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+        Cómo hablaste
+      </h3>
+<span class="font-body-sm text-body-sm text-secondary">Análisis de audio</span>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<!-- Métrica 1 -->
+<div class="flex flex-col p-space-sm rounded-xl bg-surface-container-lowest shadow-sm gap-1">
+<span class="font-label-code-sm text-[11px] text-secondary">Cadencia</span>
+<span class="font-headline-sm text-headline-sm text-primary">138 <span class="text-[12px] font-normal">ppm</span></span>
+<span class="font-body-sm text-[11px] text-tertiary font-medium">Ritmo ideal</span>
+</div>
+<!-- Métrica 2 -->
+<div class="flex flex-col p-space-sm rounded-xl bg-surface-container-lowest shadow-sm gap-1">
+<span class="font-label-code-sm text-[11px] text-secondary">Muletillas</span>
+<span class="font-headline-sm text-headline-sm text-primary">14 <span class="text-[12px] font-normal">veces</span></span>
+<span class="font-body-sm text-[11px] text-secondary">"este", "o sea"</span>
+</div>
+<!-- Métrica 3 -->
+<div class="flex flex-col p-space-sm rounded-xl bg-surface-container-lowest shadow-sm gap-1">
+<span class="font-label-code-sm text-[11px] text-secondary">Pausas &gt;4s</span>
+<span class="font-headline-sm text-headline-sm text-primary">3</span>
+<span class="font-body-sm text-[11px] text-secondary">Normal para pensar</span>
+</div>
+</div>
+</section>
+<!-- Plan para cerrar brechas -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+        Plan para cerrar brechas
+      </h3>
+<span class="font-label-code-sm text-label-code-sm text-primary font-medium">3 módulos</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- Action card 1 -->
+<div class="flex items-start gap-3 p-space-md rounded-xl bg-surface-container-lowest shadow-sm">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[20px]">science</span>
+</div>
+<div class="flex flex-col flex-1 min-w-0 gap-1">
+<div class="flex items-center justify-between">
+<h4 class="font-body-md font-semibold text-on-surface">Pruebas con pytest</h4>
+<span class="px-2 py-0.5 rounded-lg bg-error-container text-on-error-container font-label-code-sm text-[10px]">Obligatorio</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary">
+            Aprende a mockear dependencias externas y simular fixtures de BD transaccional.
+          </p>
+<div class="flex items-center gap-1 mt-1 text-primary text-body-sm font-medium">
+<span class="text-[13px]">2 ejercicios prácticos disponibles</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Action card 2 -->
+<div class="flex items-start gap-3 p-space-md rounded-xl bg-surface-container-lowest shadow-sm">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+</div>
+<div class="flex flex-col flex-1 min-w-0 gap-1">
+<div class="flex items-center justify-between">
+<h4 class="font-body-md font-semibold text-on-surface">Contenerización Docker</h4>
+<span class="px-2 py-0.5 rounded-lg bg-secondary-fixed text-on-secondary-fixed-variant font-label-code-sm text-[10px]">Deseable</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary">
+            Reduce el peso de imágenes con multi-stage y configura usuarios no privilegiados.
+          </p>
+</div>
+</div>
+<!-- Action card 3 -->
+<div class="flex items-start gap-3 p-space-md rounded-xl bg-surface-container-lowest shadow-sm">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[20px]">cloud_upload</span>
+</div>
+<div class="flex flex-col flex-1 min-w-0 gap-1">
+<div class="flex items-center justify-between">
+<h4 class="font-body-md font-semibold text-on-surface">Despliegue y AWS</h4>
+<span class="px-2 py-0.5 rounded-lg bg-secondary-fixed text-on-secondary-fixed-variant font-label-code-sm text-[10px]">Deseable</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary">
+            Fundamentos de ECS Fargate, inyección de Secrets Manager y logs en CloudWatch.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Sticky Bottom Actions Bar -->
+<div class="sticky bottom-0 -mx-margin-mobile px-margin-mobile py-space-md bg-surface/95 backdrop-blur-md shadow-[0_-4px_16px_rgba(0,0,0,0.06)] flex flex-col gap-space-sm z-40">
+<button class="w-full py-3.5 px-space-md rounded-xl bg-primary text-on-primary font-headline-sm text-headline-sm flex items-center justify-center gap-2 shadow-md hover:bg-primary-container active:scale-[0.98] transition-all" onclick="startTargetedDrill()" type="button">
+<span class="material-symbols-outlined text-[20px]">target</span>
+<span>Practicar solo las preguntas débiles</span>
+</button>
+<div class="grid grid-cols-2 gap-2">
+<button class="py-2.5 px-space-sm rounded-xl bg-surface-container text-on-surface font-body-sm font-semibold flex items-center justify-center gap-1.5 hover:bg-surface-container-high active:scale-95 transition-all text-center" onclick="repeatSimulation()" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">replay</span>
+<span class="truncate">Repetir entrevista</span>
+</button>
+<button class="py-2.5 px-space-sm rounded-xl bg-surface-container text-on-surface font-body-sm font-semibold flex items-center justify-center gap-1.5 hover:bg-surface-container-high active:scale-95 transition-all text-center" onclick="analyzeAnotherJob()" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">search</span>
+<span class="truncate">Analizar otra vacante</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  function toggleAccordion(id) {
+    const content = document.getElementById('content-' + id);
+    const icon = document.getElementById('icon-' + id);
+    if (!content || !icon) return;
+
+    const isHidden = content.classList.contains('hidden');
+    if (isHidden) {
+      content.classList.remove('hidden');
+      icon.classList.add('rotate-180');
+    } else {
+      content.classList.add('hidden');
+      icon.classList.remove('rotate-180');
+    }
+  }
+
+  function downloadFeedbackReport() {
+    const btn = document.getElementById('btn-download');
+    if (!btn) return;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = `<span class="material-symbols-outlined text-[16px] animate-spin">progress_activity</span><span>Generando...</span>`;
+    setTimeout(() => {
+      btn.innerHTML = `<span class="material-symbols-outlined text-[16px] text-tertiary">check</span><span>Descargado</span>`;
+      setTimeout(() => {
+        btn.innerHTML = originalText;
+      }, 2500);
+    }, 1200);
+  }
+
+  function startTargetedDrill() {
+    alert("Iniciando sesión rápida de refuerzo para Preguntas 3, 4 y 7.");
+  }
+
+  function repeatSimulation() {
+    if (confirm("¿Deseas reiniciar la simulación completa de 18 min para esta vacante?")) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  function analyzeAnotherJob() {
+    window.location.hash = "#vacantes";
+  }
+</script></main></body></html>

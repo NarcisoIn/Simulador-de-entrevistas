@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Lexend:wght@500;600;700&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#f5fbf7;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-container": "#e9efec", "inverse-on-surface": "#ecf2ee", "surface-container-low": "#eff5f1", "outline-variant": "#c0c8cb", "surface-variant": "#dee4e0", "outline": "#71787b", "inverse-primary": "#9ecedf", "tertiary-fixed": "#b6f0c6", "surface-bright": "#f5fbf7", "on-tertiary": "#ffffff", "on-primary": "#ffffff", "surface-dim": "#d5dbd8", "secondary-fixed": "#dbe5de", "on-primary-fixed-variant": "#1a4d5b", "on-secondary-fixed": "#151d1a", "on-surface-variant": "#40484b", "on-tertiary-fixed": "#00210f", "on-primary-container": "#a5d4e6", "primary": "#104554", "on-tertiary-container": "#a1dab2", "background": "#f5fbf7", "on-primary-fixed": "#001f27", "on-background": "#171d1b", "secondary-container": "#dbe5de", "error": "#ba1a1a", "inverse-surface": "#2c3230", "on-surface": "#171d1b", "surface-container-lowest": "#ffffff", "surface-tint": "#356574", "on-secondary": "#ffffff", "primary-fixed-dim": "#9ecedf", "tertiary": "#11492b", "primary-fixed": "#baeafc", "secondary": "#57605b", "tertiary-container": "#2c6141", "primary-container": "#2d5d6c", "on-error-container": "#93000a", "on-secondary-container": "#5d6661", "on-tertiary-fixed-variant": "#1a5032", "tertiary-fixed-dim": "#9bd3ac", "surface": "#f5fbf7", "surface-container-highest": "#dee4e0", "error-container": "#ffdad6", "secondary-fixed-dim": "#bfc9c2", "surface-container-high": "#e4eae6", "on-error": "#ffffff", "on-secondary-fixed-variant": "#404944" }, borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, spacing: { "gutter": "1.5rem", "margin-mobile": "1rem", "margin": "2rem", "space-md": "1rem", "gutter-mobile": "1rem", "space-sm": "0.5rem", "space-2xl": "3rem", "space-xl": "2rem", "space-lg": "1.5rem", "space-xs": "0.25rem" }, fontFamily: { "body-md": ["\"Source Sans 3\""], "headline-md": ["Lexend"], "body-sm": ["\"Source Sans 3\""], "headline-sm": ["Lexend"], "headline-xl": ["Lexend"], "label-code-md": ["JetBrains Mono"], "body-lg": ["\"Source Sans 3\""], "headline-lg": ["Lexend"], "label-code-sm": ["JetBrains Mono"], "headline-xl-mobile": ["Lexend"] }, fontSize: { "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "600" }], "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }], "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "label-code-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-code-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }], "headline-xl-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen antialiased selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-20 px-gutter-mobile flex flex-col justify-center"><div class="flex items-center justify-between w-full"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm text-primary font-semibold tracking-tight">Simulador de Entrevistas</span></div><div class="flex items-center gap-space-sm"><div class="flex items-center gap-1 px-2 py-1 bg-surface-container rounded-lg"><span class="material-symbols-outlined text-secondary text-[16px]">timer</span><span class="font-label-code-sm text-label-code-sm text-on-surface font-medium">04:12</span></div><button aria-label="Menú de opciones" class="w-11 h-11 flex items-center justify-center text-on-surface hover:bg-surface-container rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">more_vert</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div><div class="flex items-center justify-between mt-space-xs"><span class="font-label-code-sm text-label-code-sm text-secondary font-medium">Pregunta 3 de 8</span><span class="font-label-code-sm text-label-code-sm text-primary font-medium">Simulación En Vivo</span></div></div><div class="w-full grid grid-cols-8 gap-[2px] px-gutter-mobile pb-1"><div class="h-1 rounded-full bg-primary"></div><div class="h-1 rounded-full bg-primary"></div><div class="h-1 rounded-full bg-primary-container"></div><div class="h-1 rounded-full bg-surface-variant"></div><div class="h-1 rounded-full bg-surface-variant"></div><div class="h-1 rounded-full bg-surface-variant"></div><div class="h-1 rounded-full bg-surface-variant"></div><div class="h-1 rounded-full bg-surface-variant"></div></div></header><main class="flex-1 flex flex-col relative w-full pt-20 pb-safe bg-surface px-margin-mobile"><div class="flex flex-col w-full relative -mx-margin-mobile">
+<!-- Fondo subyacente de la sesión de entrevista (atenuado) -->
+<div aria-hidden="true" class="px-margin-mobile pt-space-xs pb-space-lg flex flex-col gap-space-md opacity-40 select-none pointer-events-none">
+<div class="flex items-center justify-between bg-surface-container-low p-space-sm rounded-lg">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+<span class="font-label-code-sm text-label-code-sm text-tertiary font-semibold">CANAL DE AUDIO ACTIVO</span>
+</div>
+<span class="font-label-code-sm text-label-code-sm text-secondary">Códec Opus 48kHz</span>
+</div>
+<!-- Pregunta activa en la pantalla base -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">record_voice_over</span>
+<span class="font-label-code-sm text-label-code-sm text-primary font-semibold">PREGUNTA ACTUAL (3/8)</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-surface">
+        Estrategia de testing con pytest y aislamiento transaccional
+      </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        Analiza cómo estructurarías suites automatizadas para endpoints de autenticación y transacciones concurrentes en FastAPI.
+      </p>
+</div>
+<!-- Indicador de forma de onda sintetizada de voz en fondo -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl flex items-center justify-between gap-1 h-16">
+<div class="w-1.5 h-6 bg-primary-container rounded-full"></div>
+<div class="w-1.5 h-10 bg-primary rounded-full"></div>
+<div class="w-1.5 h-4 bg-primary-container rounded-full"></div>
+<div class="w-1.5 h-8 bg-primary rounded-full"></div>
+<div class="w-1.5 h-12 bg-primary rounded-full"></div>
+<div class="w-1.5 h-5 bg-primary-container rounded-full"></div>
+<div class="w-1.5 h-9 bg-primary rounded-full"></div>
+<div class="w-1.5 h-3 bg-secondary rounded-full"></div>
+<div class="w-1.5 h-7 bg-primary rounded-full"></div>
+<div class="w-1.5 h-11 bg-primary rounded-full"></div>
+<div class="w-1.5 h-6 bg-primary-container rounded-full"></div>
+<div class="w-1.5 h-2 bg-secondary rounded-full"></div>
+</div>
+</div>
+<!-- Capa de oscurecimiento (Modal Backdrop: #1C2220 al 40%) -->
+<div class="fixed inset-0 bg-[#1C2220]/40 z-40 transition-opacity duration-300 backdrop-blur-[0.5px]"></div>
+<!-- Hoja Inferior (Bottom Sheet - 70% de la pantalla) -->
+<aside aria-label="Transcripción en vivo de la entrevista" class="fixed inset-x-0 bottom-0 z-50 h-[618px] bg-surface-container-lowest rounded-t-[1.25rem] shadow-2xl flex flex-col overflow-hidden" role="dialog">
+<!-- Asa superior de arrastre (Pill Drag Handle 36x4px) -->
+<div class="w-full flex flex-col items-center pt-2.5 pb-1 flex-shrink-0 cursor-grab active:cursor-grabbing">
+<div class="w-9 h-1 rounded-full bg-outline-variant"></div>
+</div>
+<!-- Cabecera del Bottom Sheet -->
+<header class="px-gutter-mobile py-2.5 flex items-center justify-between bg-surface-container-lowest flex-shrink-0 shadow-[0_1px_0_0_#dee4e0]">
+<div class="flex items-center gap-space-xs min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Transcripción en vivo</h2>
+</div>
+<span class="px-1.5 py-0.5 rounded-lg bg-surface-container text-on-surface-variant font-label-code-sm text-label-code-sm font-medium">
+          6 turnos
+        </span>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="Minimizar panel" class="w-9 h-9 flex items-center justify-center text-secondary hover:text-on-surface hover:bg-surface-container rounded-lg transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</button>
+<button aria-label="Cerrar panel de transcripción" class="w-9 h-9 flex items-center justify-center text-secondary hover:text-error hover:bg-surface-container rounded-lg transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+</header>
+<!-- Historial de conversación con Scroll Vertical -->
+<div class="flex-1 overflow-y-auto px-gutter-mobile py-space-md flex flex-col gap-space-md overscroll-contain">
+<!-- Turno 1: Reclutador Técnico -->
+<article class="flex flex-col gap-1 items-start max-w-[92%]">
+<div class="flex items-center gap-2">
+<div class="w-5 h-5 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[13px]">psychology</span>
+</div>
+<span class="font-label-code-sm text-label-code-sm text-on-surface font-semibold">Reclutador técnico</span>
+<time class="font-label-code-sm text-label-code-sm text-secondary">01:05</time>
+</div>
+<div class="bg-surface-container-low text-on-surface p-space-sm rounded-xl rounded-tl-sm shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+<p class="font-body-md text-body-md leading-relaxed">
+            Hola Rodrigo, bienvenido a la fase técnica. Revisamos tu portafolio y vemos un servicio REST en FastAPI. Para comenzar, ¿cuál fue la lógica para estructurar tus routers y dependencias?
+          </p>
+</div>
+</article>
+<!-- Turno 2: Rodrigo Mendoza (Tú) -->
+<article class="flex flex-col gap-1 items-end self-end max-w-[92%]">
+<div class="flex items-center gap-2 flex-row-reverse">
+<div class="w-5 h-5 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[13px]">person</span>
+</div>
+<span class="font-label-code-sm text-label-code-sm text-primary font-semibold">Rodrigo Mendoza (Tú)</span>
+<time class="font-label-code-sm text-label-code-sm text-secondary">01:42</time>
+</div>
+<div class="bg-primary text-on-primary p-space-sm rounded-xl rounded-tr-sm shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+<p class="font-body-md text-body-md leading-relaxed text-on-primary">
+            Separé la aplicación en módulos por dominio: usuarios, catálogos y transacciones. Utilicé el sistema de Depends de FastAPI para inyectar las sesiones de SQLAlchemy y centralizar el manejo de tokens JWT.
+          </p>
+</div>
+</article>
+<!-- Turno 3: Reclutador Técnico -->
+<article class="flex flex-col gap-1 items-start max-w-[92%]">
+<div class="flex items-center gap-2">
+<div class="w-5 h-5 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[13px]">psychology</span>
+</div>
+<span class="font-label-code-sm text-label-code-sm text-on-surface font-semibold">Reclutador técnico</span>
+<time class="font-label-code-sm text-label-code-sm text-secondary">02:40</time>
+</div>
+<div class="bg-surface-container-low text-on-surface p-space-sm rounded-xl rounded-tl-sm shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+<p class="font-body-md text-body-md leading-relaxed">
+            De acuerdo. Respecto al aislamiento de transacciones en PostgreSQL, ¿cómo preveniste condiciones de carrera en balances concurrentes?
+          </p>
+</div>
+</article>
+<!-- Turno 4: Rodrigo Mendoza (Tú) -->
+<article class="flex flex-col gap-1 items-end self-end max-w-[92%]">
+<div class="flex items-center gap-2 flex-row-reverse">
+<div class="w-5 h-5 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[13px]">person</span>
+</div>
+<span class="font-label-code-sm text-label-code-sm text-primary font-semibold">Rodrigo Mendoza (Tú)</span>
+<time class="font-label-code-sm text-label-code-sm text-secondary">03:15</time>
+</div>
+<div class="bg-primary text-on-primary p-space-sm rounded-xl rounded-tr-sm shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+<p class="font-body-md text-body-md leading-relaxed text-on-primary">
+            Implementé bloqueos pesimistas con <code class="font-label-code-sm bg-primary-container px-1 py-0.5 rounded text-white">with_for_update()</code> directamente en el query de cuenta antes de debitar el balance para asegurar atomicidad.
+          </p>
+</div>
+</article>
+<!-- Turno 5: Reclutador Técnico (Intervención actual en vivo) -->
+<article class="flex flex-col gap-1 items-start max-w-[95%]">
+<div class="flex items-center justify-between w-full">
+<div class="flex items-center gap-2">
+<div class="w-5 h-5 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[13px]">psychology</span>
+</div>
+<span class="font-label-code-sm text-label-code-sm text-on-surface font-semibold">Reclutador técnico</span>
+<time class="font-label-code-sm text-label-code-sm text-secondary">04:08</time>
+</div>
+<span class="inline-flex items-center gap-1 font-label-code-sm text-label-code-sm text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-ping"></span>
+            Hablando
+          </span>
+</div>
+<div class="bg-surface-container-high text-on-surface p-space-sm rounded-xl rounded-tl-sm shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+<p class="font-body-md text-body-md leading-relaxed">
+            En la vacante se menciona pytest para pruebas unitarias. Notamos que tu proyecto escolar con FastAPI no incluye suites automatizadas. ¿Cómo estructurarías las pruebas para un endpoint crítico de autenticación o pagos, y qué diferencias clave consideras entre pruebas unitarias e integrales?
+          </p>
+</div>
+</article>
+<!-- Indicador visual sutil de transcripción continua -->
+<div class="flex items-center gap-2 py-1 px-2 text-secondary self-start">
+<span class="font-label-code-sm text-label-code-sm">Reconocimiento fonético en curso</span>
+<span class="inline-flex gap-1">
+<span class="w-1 h-1 rounded-full bg-secondary animate-bounce"></span>
+<span class="w-1 h-1 rounded-full bg-secondary animate-bounce [animation-delay:0.2s]"></span>
+<span class="w-1 h-1 rounded-full bg-secondary animate-bounce [animation-delay:0.4s]"></span>
+</span>
+</div>
+</div>
+<!-- Pie Técnico Fijo del Bottom Sheet -->
+<footer class="px-gutter-mobile py-2.5 bg-surface-container-low flex items-center justify-between flex-shrink-0 pb-safe shadow-[0_-1px_0_0_#dee4e0]">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[14px]">speed</span>
+<span class="font-label-code-sm text-label-code-sm text-secondary font-medium">Latencia STT: ~180ms</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-[14px]">lock</span>
+<span class="font-label-code-sm text-label-code-sm text-secondary font-medium">Cifrado local AES-256</span>
+</div>
+</footer>
+</aside>
+</div></main></body></html>

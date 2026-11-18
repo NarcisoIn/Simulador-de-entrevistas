@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Lexend:wght@600&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-surface-variant":"#40484b","outline":"#71787b","primary-fixed-dim":"#9ecedf","primary-container":"#2d5d6c","on-tertiary":"#ffffff","on-primary":"#ffffff","tertiary-fixed":"#b6f0c6","on-primary-fixed":"#001f27","on-primary-container":"#a5d4e6","surface-container-high":"#e4eae6","primary":"#104554","on-tertiary-fixed":"#00210f","on-background":"#171d1b","on-surface":"#171d1b","primary-fixed":"#baeafc","on-tertiary-container":"#a1dab2","tertiary":"#11492b","outline-variant":"#c0c8cb","surface-bright":"#f5fbf7","on-error":"#ffffff","background":"#f5fbf7","error-container":"#ffdad6","surface-dim":"#d5dbd8","on-error-container":"#93000a","on-secondary":"#ffffff","on-secondary-container":"#5d6661","surface-tint":"#356574","tertiary-fixed-dim":"#9bd3ac","secondary":"#57605b","secondary-fixed":"#dbe5de","surface-container-highest":"#dee4e0","on-primary-fixed-variant":"#1a4d5b","inverse-surface":"#2c3230","surface-container":"#e9efec","on-tertiary-fixed-variant":"#1a5032","error":"#ba1a1a","on-secondary-fixed":"#151d1a","on-secondary-fixed-variant":"#404944","secondary-fixed-dim":"#bfc9c2","surface":"#f5fbf7","inverse-on-surface":"#ecf2ee","inverse-primary":"#9ecedf","surface-container-low":"#eff5f1","tertiary-container":"#2c6141","surface-container-lowest":"#ffffff","surface-variant":"#dee4e0","secondary-container":"#dbe5de"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{"space-xs":"0.25rem","space-sm":"0.5rem","space-xl":"2rem","gutter":"1.5rem","space-2xl":"3rem","margin-mobile":"1rem","space-md":"1rem","gutter-mobile":"1rem","margin":"2rem","space-lg":"1.5rem"},fontFamily:{"headline-lg":["Lexend"],"body-sm":["\"Source Sans 3\""],"body-md":["\"Source Sans 3\""],"body-lg":["\"Source Sans 3\""],"headline-md":["Lexend"],"headline-sm":["Lexend"],"headline-xl-mobile":["Lexend"],"label-code-sm":["JetBrains Mono"],"label-code-md":["JetBrains Mono"],"headline-xl":["Lexend"]},fontSize:{"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"600"}],"body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],"body-md":["16px",{lineHeight:"24px",fontWeight:"400"}],"body-lg":["18px",{lineHeight:"28px",fontWeight:"400"}],"headline-md":["20px",{lineHeight:"28px",letterSpacing:"0em",fontWeight:"600"}],"headline-sm":["16px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"600"}],"headline-xl-mobile":["26px",{lineHeight:"34px",letterSpacing:"-0.01em",fontWeight:"600"}],"label-code-sm":["12px",{lineHeight:"16px",fontWeight:"500"}],"label-code-md":["14px",{lineHeight:"20px",fontWeight:"500"}],"headline-xl":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"600"}]}}}};</script></head><body class="bg-surface text-on-surface font-body-md text-body-md"><header class="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest border-b border-outline-variant"><div class="h-16 max-w-6xl mx-auto px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Simulador de Entrevistas</span><span class="hidden sm:inline-block font-label-code-sm text-label-code-sm px-space-xs py-0.5 bg-surface-container text-on-surface-variant border border-outline-variant rounded">Herramienta de preparación técnica</span></div><nav class="hidden md:flex items-center gap-space-md" data-active-classes="text-primary font-semibold border-b-2 border-primary-container pb-0.5"><a aria-current="page" class="transition-colors text-primary font-semibold border-b-2 border-primary-container pb-0.5" data-path="analizar" href="#">1. Analizar</a><span class="text-outline text-body-sm font-body-sm">/</span><a class="text-on-surface-variant hover:text-on-surface text-body-sm font-body-sm transition-colors" data-path="entrevista" href="#">2. Entrevista</a><span class="text-outline text-body-sm font-body-sm">/</span><a class="text-on-surface-variant hover:text-on-surface text-body-sm font-body-sm transition-colors" data-path="resultados" href="#">3. Resultados</a></nav><div class="flex items-center gap-space-md"><a class="hidden sm:inline-block text-on-surface-variant hover:text-on-surface text-body-sm font-body-sm transition-colors" data-path="guia-de-preparacion" href="#">Acerca de</a><button class="flex items-center gap-space-xs text-on-surface-variant hover:text-on-surface text-body-sm font-body-sm transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">light_mode</span><span class="hidden lg:inline">Modo oscuro</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-[calc(100vh-64px)]"><div class="max-w-6xl mx-auto px-gutter py-space-lg"><div class="flex flex-col w-full">
+<!-- Status & Intro Section -->
+<div class="mb-space-xl flex flex-col md:flex-row md:items-end justify-between gap-space-md border-b border-outline-variant pb-space-lg">
+<div class="max-w-3xl">
+<div class="flex items-center gap-space-xs mb-space-xs text-secondary text-body-sm font-body-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">analytics</span>
+<span class="uppercase tracking-wider font-label-code-sm text-label-code-sm">Fase 1 · Extracción y coincidencia de perfil</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Compara tu perfil con una vacante real</h1>
+<p class="font-body-lg text-body-lg text-secondary mt-space-xs leading-relaxed">
+        Analiza la compatibilidad técnica de tu currículum frente a los requisitos del puesto antes de iniciar la simulación de entrevista hablada.
+      </p>
+</div>
+<!-- Quick Stats Metric Indicator -->
+<div class="flex items-center gap-space-md shrink-0 bg-surface-container-lowest border border-outline-variant px-space-md py-space-sm rounded">
+<div class="flex flex-col">
+<span class="font-label-code-sm text-label-code-sm text-secondary">Puesto objetivo</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Junior Backend Developer</span>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div class="flex flex-col">
+<span class="font-label-code-sm text-label-code-sm text-secondary">Mercado</span>
+<span class="font-body-sm text-body-sm text-on-surface">CDMX / Remoto México</span>
+</div>
+</div>
+</div>
+<!-- Main Work Area Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg mb-space-xl">
+<!-- Left Column: CV Upload & Parsed Summary (5 cols) -->
+<section aria-labelledby="cv-section-title" class="lg:col-span-5 flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-6 h-6 rounded bg-primary-container text-on-primary flex items-center justify-center font-label-code-sm text-label-code-sm">1</span>
+<h2 class="font-headline-md text-headline-md text-on-surface font-semibold" id="cv-section-title">Sube tu CV</h2>
+</div>
+<span class="font-label-code-sm text-label-code-sm text-secondary">Formato PDF (máx. 5 MB)</span>
+</div>
+<!-- Active Loaded File Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-space-md flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center shrink-0 border border-outline-variant text-primary">
+<span class="material-symbols-outlined text-[24px]">description</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md text-on-surface font-semibold truncate" title="CV_Rodrigo_Mendoza_Backend_Junior.pdf">
+                CV_Rodrigo_Mendoza_Backend_Junior.pdf
+              </span>
+<span class="font-label-code-sm text-label-code-sm text-secondary">184 KB · 1 página</span>
+</div>
+</div>
+<button class="text-primary hover:text-primary-container text-body-sm font-body-sm underline font-semibold transition-colors shrink-0" type="button">
+            Cambiar archivo
+          </button>
+</div>
+<div class="flex items-center justify-between pt-space-xs border-t border-outline-variant">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-[#3A6F4E]"></span>
+<span class="font-label-code-sm text-label-code-sm text-[#3A6F4E] font-medium">Cargado correctamente</span>
+</div>
+<span class="font-label-code-sm text-label-code-sm text-secondary">Texto extraído 100%</span>
+</div>
+</div>
+<!-- Extracted CV Data Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-space-md flex flex-col gap-space-md">
+<div class="border-b border-outline-variant pb-space-xs flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Resumen detectado del candidato</span>
+<span class="font-label-code-sm text-label-code-sm text-secondary">UNAM</span>
+</div>
+<!-- Identity Snippet -->
+<div class="flex flex-col gap-0.5">
+<span class="font-label-code-sm text-label-code-sm text-secondary uppercase tracking-wider">Candidato</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold">Rodrigo Mendoza Ramos</span>
+<span class="font-body-sm text-body-sm text-secondary">Lic. en Ciencias de la Computación (Egresado 2024 · Fac. de Ciencias / FES Aragón)</span>
+</div>
+<!-- Skills Cloud -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-code-sm text-label-code-sm text-secondary uppercase tracking-wider">Habilidades detectadas en el documento</span>
+<div class="flex flex-wrap gap-1.5">
+<span class="font-label-code-sm text-label-code-sm px-2 py-0.5 bg-surface-container border border-outline-variant rounded text-on-surface">Python</span>
+<span class="font-label-code-sm text-label-code-sm px-2 py-0.5 bg-surface-container border border-outline-variant rounded text-on-surface">FastAPI</span>
+<span class="font-label-code-sm text-label-code-sm px-2 py-0.5 bg-surface-container border border-outline-variant rounded text-on-surface">PostgreSQL</span>
+<span class="font-label-code-sm text-label-code-sm px-2 py-0.5 bg-surface-container border border-outline-variant rounded text-on-surface">Git</span>
+<span class="font-label-code-sm text-label-code-sm px-2 py-0.5 bg-surface-container border border-outline-variant rounded text-on-surface">Linux</span>
+<span class="font-label-code-sm text-label-code-sm px-2 py-0.5 bg-surface-container border border-outline-variant rounded text-on-surface">REST APIs</span>
+<span class="font-label-code-sm text-label-code-sm px-2 py-0.5 bg-surface-container border border-outline-variant rounded text-on-surface">SQLAlchemy</span>
+</div>
+</div>
+<!-- Missing / Noted Area Info -->
+<div class="bg-surface-container-low border border-outline-variant p-space-sm rounded flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-[#8A5E14] shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-secondary leading-snug">
+            No se detectaron menciones explícitas de <span class="text-on-surface font-medium">Docker</span> ni <span class="text-on-surface font-medium">AWS</span> en tu documento. El simulador enfatizará estas preguntas en caso de continuar.
+          </p>
+</div>
+</div>
+<!-- Minimal Dropzone Alternate / Reposition area -->
+<div class="border border-dashed border-outline hover:border-primary bg-surface-container-low hover:bg-surface-container transition-colors rounded p-space-md flex flex-col items-center justify-center text-center cursor-pointer min-h-[96px]">
+<div class="flex items-center gap-space-xs text-secondary">
+<span class="material-symbols-outlined text-[20px]">upload_file</span>
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Arrastra una nueva versión aquí</span>
+</div>
+<span class="font-label-code-sm text-label-code-sm text-secondary mt-0.5">Soporta archivos .pdf o .txt (límite 5 MB)</span>
+</div>
+</section>
+<!-- Right Column: Job Posting Input (7 cols) -->
+<section aria-labelledby="job-section-title" class="lg:col-span-7 flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-6 h-6 rounded bg-primary-container text-on-primary flex items-center justify-center font-label-code-sm text-label-code-sm">2</span>
+<h2 class="font-headline-md text-headline-md text-on-surface font-semibold" id="job-section-title">Requisitos de la vacante</h2>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-container-high p-0.5 rounded border border-outline-variant">
+<button class="px-space-sm py-1 bg-surface-container-lowest text-on-surface text-body-sm font-body-sm font-semibold rounded shadow-none border-b-2 border-primary-container" id="tab-text" type="button">
+            Pegar texto
+          </button>
+<button class="px-space-sm py-1 text-secondary hover:text-on-surface text-body-sm font-body-sm transition-colors" id="tab-link" type="button">
+            Usar enlace
+          </button>
+</div>
+</div>
+<!-- Job Posting Container -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<label class="font-body-sm text-body-sm font-semibold text-on-surface" for="job-description-input">
+            Descripción de la posición o publicación de LinkedIn / OCC / Computrabajo
+          </label>
+<span class="font-label-code-sm text-label-code-sm text-secondary">Detección automática de requisitos</span>
+</div>
+<!-- Textarea -->
+<textarea aria-describedby="char-count-helper" class="w-full bg-surface-container-lowest border border-outline text-on-surface font-label-code-md text-label-code-md p-space-sm rounded leading-relaxed focus:outline-none focus:ring-2 focus:ring-primary-container resize-y transition-shadow" id="job-description-input" rows="11">Buscamos Junior Backend Developer (Remoto - México)
+Responsabilidades:
+- Desarrollo y mantenimiento de microservicios y endpoints REST en Python utilizando FastAPI.
+- Modelado y consultas en bases de datos relacionales PostgreSQL.
+- Pruebas unitarias automatizadas con pytest.
+- Contenerización de servicios mediante Docker y despliegue básico en AWS (EC2 / S3).
+
+Requisitos:
+- Licenciatura o Ingeniería en Computación, Sistemas o afín (pasante o titulado).
+- Experiencia demostrable con Python, Git y entornos Linux.
+- Deseable: Docker, pytest y nociones de computación en la nube.</textarea>
+<!-- Count & Quality Metric -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs pt-space-xs border-t border-outline-variant font-label-code-sm text-label-code-sm" id="char-count-helper">
+<div class="flex items-center gap-space-sm text-secondary">
+<span>842 caracteres</span>
+<span>•</span>
+<span class="text-[#3A6F4E] font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-[#3A6F4E]"></span>
+              Información suficiente para un análisis confiable
+            </span>
+</div>
+<button class="text-secondary hover:text-on-surface text-left sm:text-right underline transition-colors" id="btn-clear-job" type="button">
+            Limpiar texto
+          </button>
+</div>
+</div>
+<!-- Quick Extracted Job Checklist -->
+<div class="bg-surface-container-low border border-outline-variant rounded p-space-md flex flex-col gap-space-sm">
+<span class="font-label-code-sm text-label-code-sm text-secondary uppercase tracking-wider">Criterios técnicos identificados en la vacante</span>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-space-xs">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-[#3A6F4E]">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">Python (FastAPI)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-[#3A6F4E]">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">PostgreSQL</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-[#8A5E14]">warning</span>
+<span class="font-body-sm text-body-sm text-on-surface">Docker (Deseable)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-[#8A5E14]">warning</span>
+<span class="font-body-sm text-body-sm text-on-surface">pytest (Deseable)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-[#8A5E14]">warning</span>
+<span class="font-body-sm text-body-sm text-on-surface">AWS EC2 / S3</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-[#3A6F4E]">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">Lic. / Ing. Computación</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Privacy Reassurance Callout -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-space-md mb-space-lg flex items-start gap-space-md">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center shrink-0 border border-outline-variant text-secondary">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-body-md text-body-md text-on-surface font-semibold">Privacidad garantizada en el navegador</span>
+<p class="font-body-sm text-body-sm text-secondary leading-normal">
+        Tu currículum se procesa en este equipo y se elimina de forma inmediata al finalizar el análisis. No almacenamos datos personales ni enviamos el PDF a servidores externos para entrenamiento.
+      </p>
+</div>
+</div>
+<!-- Bottom Action Bar & States Demonstration -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-space-md flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<!-- Action Controls -->
+<div class="flex flex-wrap items-center gap-space-md">
+<!-- Main Trigger Button -->
+<button class="h-12 px-space-xl bg-primary-container hover:bg-primary text-on-primary font-body-md text-body-md font-semibold rounded flex items-center justify-center gap-space-xs transition-colors cursor-pointer" id="btn-analyze" type="button">
+<span>Analizar compatibilidad</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<!-- Simulated Loading State (Interactive preview) -->
+<div class="hidden items-center gap-space-sm h-12 px-space-md bg-surface-container border border-outline-variant rounded text-secondary font-body-sm text-body-sm" id="loading-preview">
+<svg class="animate-spin h-4 w-4 text-primary" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+<path class="opacity-75" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" fill="currentColor"></path>
+</svg>
+<span>Analizando requisitos frente al CV...</span>
+</div>
+<!-- Secondary Reset Button -->
+<button class="h-12 px-space-md bg-surface-container-lowest hover:bg-surface-container border border-outline text-secondary hover:text-on-surface font-body-md text-body-md rounded transition-colors" id="btn-reset" type="button">
+        Restablecer formulario
+      </button>
+</div>
+<!-- Step Progress Indicator -->
+<div class="flex items-center gap-space-sm text-secondary font-label-code-sm text-label-code-sm">
+<span class="text-on-surface font-semibold">Paso 1 de 3</span>
+<span class="w-12 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<span class="block w-1/3 h-full bg-primary-container"></span>
+</span>
+<span>Siguiente: Entrevista hablada</span>
+</div>
+</div>
+<!-- Interactive script for client-side feedback -->
+<script>
+    (function() {
+      const btnAnalyze = document.getElementById('btn-analyze');
+      const loadingPreview = document.getElementById('loading-preview');
+      const btnReset = document.getElementById('btn-reset');
+      const textarea = document.getElementById('job-description-input');
+      const btnClearJob = document.getElementById('btn-clear-job');
+
+      if (btnAnalyze && loadingPreview) {
+        btnAnalyze.addEventListener('click', function() {
+          btnAnalyze.classList.add('opacity-75', 'pointer-events-none');
+          loadingPreview.classList.remove('hidden');
+          loadingPreview.classList.add('flex');
+
+          setTimeout(function() {
+            btnAnalyze.classList.remove('opacity-75', 'pointer-events-none');
+            loadingPreview.classList.add('hidden');
+            loadingPreview.classList.remove('flex');
+            
+            // Seamless mock transition toward interview stage
+            const navLink = document.querySelector('nav a[data-path="entrevista"]');
+            if (navLink) {
+              navLink.click();
+            } else {
+              alert('Análisis completado: Coincidencia del 78%. Redirigiendo a la sala de entrevista técnica...');
+            }
+          }, 1400);
+        });
+      }
+
+      if (btnClearJob && textarea) {
+        btnClearJob.addEventListener('click', function() {
+          textarea.value = '';
+          textarea.focus();
+        });
+      }
+
+      if (btnReset && textarea) {
+        btnReset.addEventListener('click', function() {
+          textarea.value = `Buscamos Junior Backend Developer (Remoto - México)\nResponsabilidades:\n- Desarrollo y mantenimiento de microservicios y endpoints REST en Python utilizando FastAPI.\n- Modelado y consultas en bases de datos relacionales PostgreSQL.\n- Pruebas unitarias automatizadas con pytest.\n- Contenerización de servicios mediante Docker y despliegue básico en AWS (EC2 / S3).\n\nRequisitos:\n- Licenciatura o Ingeniería en Computación, Sistemas o afín (pasante o titulado).\n- Experiencia demostrable con Python, Git y entornos Linux.\n- Deseable: Docker, pytest y nociones de computación en la nube.`;
+        });
+      }
+    })();
+  </script>
+</div></div></main><footer class="w-full bg-surface-container-lowest border-t border-outline-variant py-space-lg"><div class="max-w-6xl mx-auto px-gutter flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md"><p class="text-on-surface-variant text-body-sm font-body-sm max-w-2xl leading-normal">Herramienta académica de código abierto para egresados de computación e informática en México. Sin recopilación de datos personales.</p><nav class="flex items-center gap-space-lg shrink-0" data-active-classes="text-primary font-semibold"><a class="text-on-surface-variant hover:text-on-surface text-body-sm font-body-sm transition-colors" data-path="guia-de-preparacion" href="#">Guía de preparación</a><a class="text-on-surface-variant hover:text-on-surface text-body-sm font-body-sm transition-colors" data-path="privacidad-local" href="#">Privacidad local</a></nav></div></footer></body></html>

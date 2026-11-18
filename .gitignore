@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+frontend/dist/
+frontend/.astro/
+backend/voces/
+*.pdf
+*.wav
+*.webm
+*.ogg
+!backend/tests/fixtures/*.wav
+e2e/test-results/
+e2e/playwright-report/
