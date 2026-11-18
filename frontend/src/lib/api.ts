@@ -61,6 +61,12 @@ async function leerError(r: Response): Promise<ErrorApi> {
   } catch {
     /* cuerpo no JSON */
   }
+  // El backend siempre responde ErrorApi en JSON; un 5xx sin ese cuerpo viene del proxy de `astro dev`
+  // con el backend apagado.
+  if (r.status >= 500 && codigo.startsWith("http_")) {
+    codigo = "sin_conexion";
+    mensaje = MENSAJE_RED;
+  }
   if (r.status === 413 && codigo.startsWith("http_")) {
     codigo = "archivo_grande";
     mensaje = "El archivo supera el límite de 5 MB.";
