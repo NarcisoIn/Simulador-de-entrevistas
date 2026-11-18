@@ -894,3 +894,17 @@
     animation: none;
   }
 }
+
+.enlace-atajos {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.atajo[data-apagado] {
+  opacity: 0.5;
+  text-decoration: line-through;
+}

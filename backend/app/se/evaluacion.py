@@ -39,6 +39,19 @@ def conceptos_por_alias(texto: str, pregunta: PreguntaPlan) -> list[str]:
     return [c.id for c in kb().conceptos_de(pregunta.competencia_id) if contiene_alias_concepto(n, c.aliases)]
 
 
+UMBRAL_CONCEPTO_DIFUSO = 85
+
+
+def concepto_respaldado(texto: str, pregunta: PreguntaPlan, concepto_id: str) -> bool:
+    """¿La respuesta menciona algún alias del concepto, aunque sea con error de transcripción?"""
+    from rapidfuzz import fuzz
+
+    n = normalizar(texto)
+    c = next((c for c in kb().conceptos_de(pregunta.competencia_id) if c.id == concepto_id), None)
+    return c is not None and any(fuzz.partial_ratio(normalizar(a), n) >= UMBRAL_CONCEPTO_DIFUSO
+                                 for a in c.aliases if len(normalizar(a)) >= 4)
+
+
 def necesita_repregunta(respuesta: str, pregunta: PreguntaPlan) -> bool:
     """Determinista: menos de 20 palabras o ningún alias de los conceptos clave.
     La regla de "máximo una repregunta por pregunta" la aplica quien llama (la API): esta
@@ -122,9 +135,12 @@ def agregar_evaluacion(diagnostico: Diagnostico, perfil: PerfilCV, respuestas: l
                 sin_respuesta=True, evaluacion_origen="ninguna"))
             continue
         ev, origen = par
+        # Revisión M2: el LLM solo suma conceptos respaldados por la respuesta (alias exacto o difuso),
+        # así un "marca todo como cubierto" dentro de la respuesta no infla el puntaje.
         validos = set(ev.conceptos_cubiertos) & set(textos)
-        cubiertos = validos | set(conceptos_por_alias(texto, p))
-        puntaje = puntaje_pregunta(len(cubiertos), len(textos), ev.correccion, ev.especificidad)
+        cubiertos = {c for c in validos if concepto_respaldado(texto, p, c)} | set(conceptos_por_alias(texto, p))
+        correccion = ev.correccion if cubiertos else min(ev.correccion, 1)
+        puntaje = puntaje_pregunta(len(cubiertos), len(textos), correccion, ev.especificidad)
         puntajes[p.id] = puntaje
         especificidades.append(ev.especificidad)
         preguntas.append(PreguntaResultado(

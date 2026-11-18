@@ -1,12 +1,12 @@
 # Pendientes (Fase 5)
 
-Hallazgos medios y bajos de la revisión independiente del 2026-11-18. Los dos altos (A1 bomba de descompresión en PDF y A2 audio largo en STT real) ya están corregidos y probados; también M3 (excepciones en logs) y B8 (TTS por defecto y `PORT` en e2e).
+Hallazgos bajos de la revisión independiente del 2026-11-18. Los medios (M1–M4) y los dos altos (A1 bomba de descompresión en PDF y A2 audio largo en STT real) ya están corregidos y probados; también M3 (excepciones en logs) y B8 (TTS por defecto y `PORT` en e2e).
 
-## Medio
+## Medio (corregidos)
 
-- **M1. Requisitos de la vacante sin verificar** (`backend/app/se/vacante.py`, `requisitos_llm`). En modo real, un requisito alucinado por el LLM cambia el porcentaje. Corrección: aceptar solo si `texto_original` es cita literal de la vacante y contiene el término (como ya se hace con el CV).
-- **M2. Inyección en la evaluación** (`backend/app/se/evaluacion.py:125`). El candidato puede pedirle al LLM que marque todos los conceptos. Corrección: aceptar un concepto del LLM solo si la respuesta tiene un alias o una coincidencia difusa; limitar `correccion` a 1 sin conceptos por alias.
-- **M4. Atajos de teclado** (`frontend/src/scripts/entrevista.ts:916`). Espacio graba aunque el foco esté en otro botón; R y T son atajos de una tecla (WCAG 2.1.4). Corrección: ignorar Espacio sobre otros controles; R/T solo con el foco en la sala o con modificador.
+- **M1.** Requisitos del LLM se aceptan solo si la cita existe en la vacante y nombra el término (`se/vacante.py`). Con el LLM real se aceptaron los 5 de la vacante de ejemplo.
+- **M2.** Los conceptos que marca el LLM cuentan solo si la respuesta menciona un alias (exacto o difuso ≥ 85); sin conceptos, la corrección se limita a 1 (`se/evaluacion.py`).
+- **M4.** Espacio, R y T no actúan con el foco en otro control; botón "Desactivar atajos" (WCAG 2.1.4), recordado por navegador.
 
 ## Bajo
 

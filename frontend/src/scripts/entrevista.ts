@@ -909,12 +909,40 @@ el.respuestaTexto.addEventListener("keydown", (e) => {
 // Atajos: Espacio (mantener), R y T. No actúan con el foco en un campo de texto o con un modal abierto.
 function escribiendo(): boolean {
   const a = document.activeElement;
-  return a instanceof HTMLTextAreaElement || a instanceof HTMLInputElement || (a instanceof HTMLElement && a.isContentEditable);
+  if (a instanceof HTMLTextAreaElement || a instanceof HTMLInputElement || a instanceof HTMLSelectElement) return true;
+  if (a instanceof HTMLElement && a.isContentEditable) return true;
+  // Con el foco en otro control, Espacio y las letras son de ese control (revisión M4).
+  return a instanceof HTMLElement && a !== el.mic && a.closest("button, a[href], summary, [role=button]") !== null;
 }
+
+// WCAG 2.1.4: los atajos de una tecla se pueden desactivar; la preferencia es por navegador.
+const CLAVE_ATAJOS = "simulador.atajos";
+let atajosActivos = true;
+try {
+  atajosActivos = localStorage.getItem(CLAVE_ATAJOS) !== "0";
+} catch {
+  /* sin almacenamiento: quedan activos */
+}
+const botonAtajos = document.getElementById("alternar-atajos") as HTMLButtonElement;
+function pintarAtajos(): void {
+  botonAtajos.textContent = atajosActivos ? "Desactivar atajos" : "Activar atajos";
+  botonAtajos.setAttribute("aria-pressed", String(!atajosActivos));
+  document.querySelectorAll<HTMLElement>("#atajos .atajo").forEach((a) => a.toggleAttribute("data-apagado", !atajosActivos));
+}
+botonAtajos.addEventListener("click", () => {
+  atajosActivos = !atajosActivos;
+  try {
+    localStorage.setItem(CLAVE_ATAJOS, atajosActivos ? "1" : "0");
+  } catch {
+    /* sin almacenamiento */
+  }
+  pintarAtajos();
+});
+pintarAtajos();
 const modalAbierto = () => document.querySelector("dialog[open]") !== null;
 
 document.addEventListener("keydown", (e) => {
-  if (!enSala || escribiendo() || modalAbierto() || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (!enSala || !atajosActivos || escribiendo() || modalAbierto() || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.code === "Space") {
     e.preventDefault();
     if (!e.repeat && !tactil) empezarGrabacion();
@@ -931,7 +959,7 @@ document.addEventListener("keydown", (e) => {
   }
 });
 document.addEventListener("keyup", (e) => {
-  if (!enSala || e.code !== "Space" || escribiendo() || modalAbierto()) return;
+  if (!enSala || !atajosActivos || e.code !== "Space" || escribiendo() || modalAbierto()) return;
   e.preventDefault();
   if (!tactil) terminarGrabacion();
 });

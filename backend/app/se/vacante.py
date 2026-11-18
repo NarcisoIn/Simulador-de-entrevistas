@@ -26,6 +26,7 @@ from datetime import date
 
 from app.modelos import ExtraccionVacante, PerfilCV, RequisitoVacante, VacanteResumen
 
+from .evidencia import cita_en_texto, cita_menciona
 from .base_conocimiento import kb
 from .explicacion import lista_natural
 from .hechos import MemoriaTrabajo
@@ -230,6 +231,11 @@ def requisitos_llm(ext: ExtraccionVacante, texto: str) -> list[RequisitoVacante]
     for r in ext.requisitos:
         cid = ID_FORMACION if r.categoria == "formacion" and ID_FORMACION in base.competencias \
             else mapear_termino(r.termino)
+        # Antialucinación (revisión M1): la cita debe existir en la vacante y, si es técnica, nombrar
+        # el término. Un requisito inventado o inyectado no llega al motor ni cambia el porcentaje.
+        if not cita_en_texto(r.texto_original, texto) or (
+                r.categoria == "tecnico" and not cita_menciona(r.texto_original, r.termino, cid)):
+            continue
         clave = cid or normalizar(r.termino)
         if not clave:
             continue
