@@ -123,12 +123,54 @@ class FakeTTS:
         return None
 
 
+class KokoroTTS:
+    """Kokoro-82M con ONNX Runtime en CPU (kokoro-onnx). Más natural que Piper, ~5× más lento."""
+
+    def __init__(self, model_path, voices_path, voice: str, speed: float = 1.0):
+        self.model_path, self.voices_path, self.voice, self.speed = model_path, voices_path, voice, speed
+        self.etiqueta = f"kokoro {voice}"
+        self._k = None
+        self._lock = threading.Lock()  # ponytail: una síntesis a la vez; la CPU ya la comparte Whisper
+
+    def _synth(self, text: str) -> bytes:
+        import numpy as np
+
+        with self._lock:
+            if self._k is None:
+                from kokoro_onnx import Kokoro
+
+                log.info("Cargando Kokoro: %s", self.etiqueta)
+                self._k = Kokoro(str(self.model_path), str(self.voices_path))
+            if not text:
+                return b""
+            audio, sr = self._k.create(text, voice=self.voice, speed=self.speed, lang="es")
+        buf = io.BytesIO()
+        with wave.open(buf, "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(sr)
+            w.writeframes((np.clip(audio, -1, 1) * 32767).astype("<i2").tobytes())
+        return buf.getvalue()
+
+    async def synthesize(self, text: str) -> bytes:
+        return await asyncio.to_thread(self._synth, text)
+
+    async def precalentar(self) -> None:
+        await asyncio.to_thread(self._synth, "")
+
+    async def aclose(self) -> None:
+        return None
+
+
 def build_tts(s: Settings) -> TTSProvider:
     if s.mock:
         return FakeTTS()
     if s.tts_provider == "voicestudio":
         return OpenAICompatibleTTS(s.voicestudio_base_url, s.voicestudio_model, s.voicestudio_voice,
                                    s.voicestudio_api_key)
+    if s.tts_provider == "kokoro":
+        d = s.piper_model_path.parent / "kokoro"
+        return KokoroTTS(d / "kokoro-v1.0.onnx", d / "voices-v1.0.bin", s.kokoro_voice, s.kokoro_speed)
     if s.tts_provider == "piper":
         return PiperTTS(s.piper_model_path, s.piper_length_scale)
     raise ValueError(f"TTS_PROVIDER desconocido: {s.tts_provider}")

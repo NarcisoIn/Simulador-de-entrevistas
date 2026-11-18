@@ -7,6 +7,7 @@ SHELL := bash
 
 VOZ := es_MX-claude-high
 WS_MAX := 10485760
+KOKORO_URL := https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
 
 .PHONY: help setup dev test e2e smoke run ollama bench
 
@@ -27,6 +28,8 @@ setup:
 	test -f .env || cp .env.example .env
 	cd backend && uv sync
 	if [ ! -f voces/$(VOZ).onnx ]; then uv run python -m piper.download_voices --download-dir voces $(VOZ); fi
+	mkdir -p voces/kokoro
+	for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -f voces/kokoro/$$f ] || curl -fL -o voces/kokoro/$$f $(KOKORO_URL)/$$f; done
 	uv run python ../scripts/generar_cv_ejemplo.py || echo "Aviso: falta tests/fixtures/cv_ejemplo.txt"
 	uv run python ../scripts/generar_audio_prueba.py
 	cd ..

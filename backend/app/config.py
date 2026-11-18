@@ -64,6 +64,8 @@ class Settings:
     piper_model_path: Path = field(
         default_factory=lambda: _ruta(_env("PIPER_MODEL_PATH", "voces/es_MX-claude-high.onnx")))
     piper_length_scale: float = field(default_factory=lambda: float(_env("PIPER_LENGTH_SCALE", "1.0")))
+    kokoro_voice: str = field(default_factory=lambda: _env("KOKORO_VOICE", "em_alex"))
+    kokoro_speed: float = field(default_factory=lambda: float(_env("KOKORO_SPEED", "1.0")))
     voicestudio_base_url: str = field(default_factory=lambda: _env("VOICESTUDIO_BASE_URL", ""))
     voicestudio_model: str = field(default_factory=lambda: _env("VOICESTUDIO_MODEL", ""))
     voicestudio_voice: str = field(default_factory=lambda: _env("VOICESTUDIO_VOICE", ""))
