@@ -11,7 +11,7 @@
 | 2. Construcción en paralelo (3 agentes) | Terminada | ver `git log` |
 | 3. Integración y e2e en modo simulado | Terminada | ver `git log` |
 | 4. Prueba real con GPU | `make smoke` hecho; falta la prueba del micrófono con el usuario | ver `git log` |
-| 5. Revisión independiente | Pendiente | — |
+| 5. Revisión independiente | Terminada (altos corregidos) | ver `git log` |
 | 6. Documentación y demo | Pendiente | — |
 
 ## Fase 0. Reconocimiento y entorno
@@ -142,6 +142,16 @@ Mismo CV de prueba contra 5 vacantes: backend 91 % y 89 %, frontend 63 %, Java 2
 - Micrófono: el "Digital Microphone" interno (predeterminado en Fedora) entrega señal plana; se resolvió del lado del sistema cambiando de entrada. No era bug de la app.
 - Voz: Piper sonaba robótico. Ahora el TTS por defecto es Kokoro-82M (`kokoro-onnx`, CPU, voz `em_alex`); ~0.6–1.4 s por oración. Piper queda de respaldo con `TTS_PROVIDER=piper`.
 - Micrófono y flujo funcionando.
+
+## Fase 5. Revisión independiente (2026-11-18)
+
+Agente `revisor` con contexto limpio. Sin críticos. Corregidos y con prueba:
+- **A1:** un PDF de 500 KB podía inflarse a cientos de MB y agotar la RAM. `documentos._sin_bomba` descomprime con tope de 5 MB por página antes de extraer texto.
+- **A2:** en modo real, faster-whisper decodificaba todo el audio antes de revisar la duración (6.5 GB de RAM con un webm de 5 MB y 2 h). Ahora se mide antes con PyAV, hasta el tope.
+- **M3:** las excepciones no capturadas imprimían su mensaje en el log de uvicorn. Un filtro deja solo el tipo.
+- **B8:** `TTS_PROVIDER` por defecto ahora es `kokoro`; `scripts/e2e.sh` exporta `PORT` y falla si el puerto está ocupado.
+
+Verificado bien por el revisor: subidas, ausencia de escrituras a disco y de datos en logs, XSS (cero `innerHTML`), CORS, `Origin` del WS, `TrustedHost`, candado de GPU, honestidad del texto, explicabilidad y contraste AA. El resto (3 medios, 8 bajos) está en `docs/pendientes.md`.
 
 ## Siguientes pasos
 

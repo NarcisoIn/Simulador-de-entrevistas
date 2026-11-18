@@ -24,6 +24,23 @@ for _ruidoso in ("httpx", "httpx2", "httpcore"):
     logging.getLogger(_ruidoso).setLevel(logging.WARNING)
 
 
+class _SinDetalleExcepcion(logging.Filter):
+    """Privacidad: el mensaje de una excepción puede traer texto del CV o de la respuesta (p. ej. el
+    `input_value` de Pydantic). En logs solo queda el tipo, nunca el mensaje ni el traceback."""
+
+    def filter(self, r: logging.LogRecord) -> bool:
+        if r.exc_info and r.exc_info[0]:
+            r.msg, r.args = f"{r.getMessage()} ({r.exc_info[0].__name__})", ()
+            r.exc_info, r.exc_text = None, None
+        return True
+
+
+for _nombre in ("uvicorn.error", "uvicorn", "fastapi", "starlette", ""):
+    for _h in logging.getLogger(_nombre).handlers:
+        _h.addFilter(_SinDetalleExcepcion())
+    logging.getLogger(_nombre).addFilter(_SinDetalleExcepcion())
+
+
 async def _precargar(app: FastAPI) -> None:
     """Carga Whisper, Piper y el LLM sin bloquear el arranque. Los fallos solo se registran."""
     v = app.state.srv

@@ -3,6 +3,10 @@
 set -euo pipefail
 RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
 PUERTO="${E2E_PORT:-8000}"
+export PORT="$PUERTO"  # origenes_ws usa PORT para aceptar el WebSocket
+if curl -s -o /dev/null "http://127.0.0.1:$PUERTO/"; then
+  echo "El puerto $PUERTO ya está en uso (¿make run abierto?). Ciérralo o usa E2E_PORT=8765 make e2e"; exit 1
+fi
 if [ -f "$RAIZ/frontend/package.json" ]; then
   (cd "$RAIZ/frontend" && npm run build)
 fi

@@ -57,6 +57,13 @@ class SpeechToText:
 
     def transcribir(self, audio: bytes, initial_prompt: str | None = None) -> ResultadoSTT:
         """Bloqueante: llamar con asyncio.to_thread. Acepta webm/ogg/wav."""
+        # faster-whisper decodifica TODO el audio antes de reportar la duración: un webm de pocos MB y
+        # horas de duración agota la RAM. Se mide antes, decodificando como máximo hasta el tope.
+        dur = duracion_audio(audio, tope_s=self.s.max_audio_s)
+        if dur is None:
+            raise AudioIlegible()
+        if dur > self.s.max_audio_s:
+            raise AudioLargo(dur)
         model = self.cargar()
         segments, info = model.transcribe(
             io.BytesIO(audio), language="es", beam_size=self.s.whisper_beam_size, vad_filter=True,

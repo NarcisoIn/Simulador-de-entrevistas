@@ -138,6 +138,33 @@ def extraer_texto(nombre: str, datos: bytes, max_paginas: int) -> Documento:
     raise _tipo()
 
 
+MAX_CONTENIDO_PAGINA = 5 * 1024 * 1024  # bytes descomprimidos por página; un CV real usa < 200 KB
+
+
+def _sin_bomba(doc) -> None:
+    """Rechaza bombas de descompresión: un flujo Flate de 500 KB puede inflarse a cientos de MB y
+    `get_text` consume ~25× eso en RAM. Se descomprime con tope, sin materializar el flujo completo.
+    ponytail: solo revisa los flujos de contenido de cada página, no los XObject anidados; si hace
+    falta, recorrer también los `/XObject` de tipo Form con el mismo tope."""
+    import zlib
+
+    for page in doc:
+        total = 0
+        for xref in page.get_contents():
+            filtro = doc.xref_get_key(xref, "Filter")[1]
+            raw = doc.xref_stream_raw(xref) or b""
+            if "FlateDecode" not in filtro:
+                total += len(raw)
+            else:
+                d = zlib.decompressobj()
+                try:
+                    total += len(d.decompress(raw, MAX_CONTENIDO_PAGINA + 1 - total))
+                except zlib.error:
+                    continue  # flujo corrupto: get_text lo tratará como página sin texto
+            if total > MAX_CONTENIDO_PAGINA:
+                raise ApiError(422, "pdf_invalido", "El PDF tiene contenido anómalo y no se puede procesar.")
+
+
 def _pdf(datos: bytes, max_paginas: int) -> Documento:
     import pymupdf
 
@@ -153,6 +180,7 @@ def _pdf(datos: bytes, max_paginas: int) -> Documento:
             raise ApiError(422, "pdf_invalido", "El PDF no tiene páginas.")
         if n > max_paginas:
             raise ApiError(422, "demasiadas_paginas", f"El PDF tiene más de {max_paginas} páginas.")
+        _sin_bomba(doc)
         paginas = []
         for page in doc:
             try:

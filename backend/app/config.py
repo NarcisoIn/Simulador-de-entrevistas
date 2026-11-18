@@ -60,7 +60,7 @@ class Settings:
     whisper_cpu_threads: int = field(default_factory=lambda: int(_env("WHISPER_CPU_THREADS", "8")))
     whisper_beam_size: int = field(default_factory=lambda: int(_env("WHISPER_BEAM_SIZE", "1")))
 
-    tts_provider: str = field(default_factory=lambda: _env("TTS_PROVIDER", "piper").lower())
+    tts_provider: str = field(default_factory=lambda: _env("TTS_PROVIDER", "kokoro").lower())
     piper_model_path: Path = field(
         default_factory=lambda: _ruta(_env("PIPER_MODEL_PATH", "voces/es_MX-claude-high.onnx")))
     piper_length_scale: float = field(default_factory=lambda: float(_env("PIPER_LENGTH_SCALE", "1.0")))

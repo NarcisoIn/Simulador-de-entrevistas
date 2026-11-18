@@ -54,3 +54,16 @@ def test_mock_audio_no_medible_no_inventa_duracion(stt):
 def test_mock_webm_largo(stt):
     with pytest.raises(AudioLargo):
         stt.transcribir(_webm_opus(stt.s.max_audio_s + 2))
+
+
+def test_stt_real_rechaza_audio_largo_sin_cargar_whisper(monkeypatch):
+    """Revisión A2: el tope de duración se aplica antes de que faster-whisper decodifique todo."""
+    from app.voz.stt import SpeechToText
+
+    monkeypatch.setenv("MAX_AUDIO_S", "2")
+    real = SpeechToText(Settings())
+    monkeypatch.setattr(real, "cargar", lambda: pytest.fail("no debe cargar Whisper"))
+    with pytest.raises(AudioLargo):
+        real.transcribir(_webm_opus(3.0))
+    with pytest.raises(AudioIlegible):
+        real.transcribir(os.urandom(5000))
