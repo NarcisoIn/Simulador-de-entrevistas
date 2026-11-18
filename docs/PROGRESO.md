@@ -137,7 +137,11 @@ Mismo CV de prueba contra 5 vacantes: backend 91 % y 89 %, frontend 63 %, Java 2
 
 ## Fase 4. Prueba real con GPU (2026-11-18)
 
-`make smoke` con `qwen2.5:7b`: 100 % en GPU, JSON válido 3/3, porcentaje 70/70/70, primera oración del LLM 1.30 s, TTS 0.20 s, STT 2.75 s para 29.3 s de audio. Detalle y análisis de las dos metas no cumplidas en `docs/metricas.md`. Se fijó `av<16` por incompatibilidad de PyAV 19 con faster-whisper. Falta: prueba del micrófono real del usuario con `make run`.
+`make smoke` con `qwen2.5:7b`: 100 % en GPU, JSON válido 3/3, porcentaje 70/70/70, primera oración del LLM 1.30 s, TTS 0.20 s, STT 2.75 s para 29.3 s de audio. Detalle y análisis de las dos metas no cumplidas en `docs/metricas.md`. Se fijó `av<16` por incompatibilidad de PyAV 19 con faster-whisper. Prueba con el usuario (`make run`):
+- Error inicial: corrió solo `npm run dev` (sin backend). El frontend ahora dice "No hay conexión con el servidor local" en vez de "error inesperado".
+- Micrófono: el "Digital Microphone" interno (predeterminado en Fedora) entrega señal plana; se resolvió del lado del sistema cambiando de entrada. No era bug de la app.
+- Voz: Piper sonaba robótico. Ahora el TTS por defecto es Kokoro-82M (`kokoro-onnx`, CPU, voz `em_alex`); ~0.6–1.4 s por oración. Piper queda de respaldo con `TTS_PROVIDER=piper`.
+- Micrófono y flujo funcionando.
 
 ## Siguientes pasos
 
