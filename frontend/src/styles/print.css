@@ -1,0 +1,50 @@
+/* Impresión del reporte (P1): window.print() en Resultados. */
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+  :root {
+    --fondo: #ffffff;
+  }
+  body {
+    background: #fff;
+    font-size: 12pt;
+  }
+  .header,
+  .header-movil,
+  .footer,
+  .franja-mock,
+  .no-imprimir,
+  .bandeja-movil,
+  dialog {
+    display: none !important;
+  }
+  .acordeon__cuerpo[hidden] {
+    display: block !important;
+  }
+  .acordeon__boton .chevron {
+    display: none;
+  }
+  .tarjeta,
+  .acordeon,
+  .competencia,
+  .caja,
+  .brecha {
+    break-inside: avoid;
+  }
+  .contenedor {
+    padding-inline: 0;
+    max-width: none;
+  }
+  .solo-impresion {
+    display: block !important;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+.solo-impresion {
+  display: none;
+}

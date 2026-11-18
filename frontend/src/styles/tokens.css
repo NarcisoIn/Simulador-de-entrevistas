@@ -1,0 +1,92 @@
+/* Tokens de diseño. Fuente: docs/02_PANTALLAS.md §1 y §11, docs/INVENTARIO_UI.md §3. */
+:root {
+  color-scheme: light;
+
+  /* Superficies */
+  --fondo: #f5fbf7;
+  --panel: #ffffff;
+  --caja: #eff5f1;            /* cajas internas, subbarra */
+  --sutil: #eaece7;           /* chips, kbd, pistas de barra */
+  --medidor: #dee4e0;         /* medidor inactivo, segmentos pendientes */
+  --linea: #d5d9d2;           /* bordes estructurales */
+  --linea-suave: #c0c8cb;
+  --linea-control: #8c948e;   /* bordes de inputs y controles */
+
+  /* Tinta */
+  --tinta: #1c2220;
+  --tinta-2: #59625d;
+
+  /* Acento */
+  --acento: #2d5d6c;
+  --acento-hover: #234955;
+  --acento-activo: #1b3943;
+  --acento-profundo: #104554;
+  --boton-primario: #2d5d6c;
+  --sobre-acento: #ffffff;
+
+  /* Estados */
+  --exito: #3a6f4e;
+  --exito-fondo: #ebf3ee;
+  --aviso: #8a5e14;
+  --aviso-fondo: #f9f4eb;
+  --error: #a13a32;
+  --error-fondo: #f9eceb;
+  --error-borde: #822a23;
+
+  --velo: rgb(28 34 32 / 0.4);
+
+  /* Tipografía */
+  --f-titulo: "Lexend", system-ui, sans-serif;
+  --f-texto: "Source Sans 3", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Radios */
+  --r-control: 6px;
+  --r-panel: 10px;
+  --r-mic: 12px;
+
+  /* Espaciado (base 8) */
+  --e-1: 4px;
+  --e-2: 8px;
+  --e-3: 16px;
+  --e-4: 24px;
+  --e-5: 32px;
+  --e-6: 48px;
+
+  --contenedor: 1380px;
+  --margen: 32px;
+  --alto-header: 64px;
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --margen: 16px;
+  }
+}
+
+/* Modo oscuro (P1): solo con preferencia del sistema o del usuario. */
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --fondo: #111615;
+  --panel: #1a201e;
+  --caja: #1e2523;
+  --sutil: #232a28;
+  --medidor: #2f3836;
+  --linea: #2f3836;
+  --linea-suave: #3a4441;
+  --linea-control: #6b746f;
+  --tinta: #e6ece9;
+  --tinta-2: #a9b3ae;
+  --acento: #9ecedf;
+  --acento-hover: #b6dce9;
+  --acento-activo: #cce7f1;
+  --acento-profundo: #2d5d6c;
+  --boton-primario: #2d5d6c;
+  --exito: #7fbf95;
+  --exito-fondo: #1b2a21;
+  --aviso: #d9a752;
+  --aviso-fondo: #2b2416;
+  --error: #e5877f;
+  --error-fondo: #2e1c1a;
+  --error-borde: #e5877f;
+}

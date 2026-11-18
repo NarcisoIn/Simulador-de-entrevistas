@@ -1,0 +1,98 @@
+---
+import Base from "../layouts/Base.astro";
+import Icono from "../components/Icono.astro";
+import "../styles/resultados.css";
+---
+<Base titulo="Resultados" paso={3} pantalla="Resultados" regreso="/diagnostico">
+  <div class="contenedor resultados">
+    <section class="tarjeta evaluando" id="evaluando" aria-live="polite" aria-busy="true">
+      <p class="evaluando__titulo"><span class="spinner" aria-hidden="true"></span><span id="evaluando-texto">Preparando la evaluación…</span></p>
+      <div class="barra barra--10" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="evaluando-barra"><span></span></div>
+      <p class="cuerpo-sm tinta-2">Cada respuesta se evalúa en este equipo con el modelo local; puede tardar unos segundos por pregunta.</p>
+    </section>
+
+    <div class="alerta alerta--error" id="res-error" role="alert" hidden>
+      <Icono nombre="triangle" />
+      <div class="alerta__texto">
+        <p id="res-error-texto"></p>
+      </div>
+      <a class="boton boton--secundario boton--chico" href="/entrevista" id="res-error-accion" hidden>Ir a la entrevista</a>
+      <button type="button" class="boton boton--secundario boton--chico" id="res-reintentar" hidden><Icono nombre="refresh" tam={16} />Reintentar</button>
+    </div>
+
+    <div id="res-contenido" hidden>
+      <section class="res-encabezado">
+        <div class="res-encabezado__texto">
+          <span class="eyebrow">Paso 3 · Resultados y retroalimentación</span>
+          <h1 class="h1">Así te fue en la entrevista</h1>
+          <p class="cuerpo-sm tinta-2" id="res-linea"></p>
+        </div>
+        <button type="button" class="boton boton--secundario no-imprimir" id="descargar"><Icono nombre="download" tam={18} />Descargar reporte (PDF)</button>
+      </section>
+
+      <div class="res-metricas">
+        <section class="tarjeta metrica" aria-labelledby="m-compat">
+          <div class="metrica__cabecera">
+            <span class="eyebrow" id="m-compat">Compatibilidad del currículum</span>
+            <span class="chip">CV vs Vacante</span>
+          </div>
+          <p class="metrica__valor"><span id="res-compat-pct"></span><span class="cuerpo-sm tinta-2">Compatibilidad técnica estimada</span></p>
+          <div id="res-compat-barra"></div>
+          <p class="cuerpo-sm tinta-2 metrica__pie" id="res-compat-nota"></p>
+        </section>
+        <section class="tarjeta metrica" aria-labelledby="m-desempeno">
+          <div class="metrica__cabecera">
+            <span class="eyebrow" id="m-desempeno">Desempeño técnico evaluado</span>
+            <span class="chip" id="res-reactivos"></span>
+          </div>
+          <p class="metrica__valor"><span id="res-puntaje"></span><span class="metrica__de">/ 100</span><span class="cuerpo-sm tinta-2">Puntaje técnico global</span></p>
+          <div id="res-desempeno-barra"></div>
+          <p class="cuerpo-sm tinta-2 metrica__pie" id="res-resumen"></p>
+        </section>
+      </div>
+      <p class="nota-ia" id="res-aviso-ia"><Icono nombre="info" tam={18} /><span></span></p>
+
+      <section class="seccion" aria-labelledby="t-competencias">
+        <div class="seccion__titulo">
+          <h2 class="h2" id="t-competencias">Desempeño por competencia</h2>
+          <p class="cuerpo-sm tinta-2">Puntaje por área técnica a partir de tus respuestas y de los requisitos de la vacante.</p>
+        </div>
+        <ul class="tarjeta competencias" id="res-competencias"></ul>
+      </section>
+
+      <section class="seccion" aria-labelledby="t-preguntas">
+        <div class="seccion__titulo">
+          <h2 class="h2" id="t-preguntas"></h2>
+          <p class="cuerpo-sm tinta-2">Cada respuesta comparada contra los conceptos clave que se esperaban.</p>
+        </div>
+        <div class="preguntas" id="res-preguntas"></div>
+      </section>
+
+      <section class="seccion" aria-labelledby="t-habla">
+        <div class="seccion__titulo">
+          <h2 class="h2" id="t-habla">Cómo hablaste</h2>
+          <p class="cuerpo-sm tinta-2">Métricas medidas sobre el audio de tus respuestas por voz.</p>
+        </div>
+        <div id="res-habla"></div>
+      </section>
+
+      <section class="seccion" aria-labelledby="t-plan" id="sec-plan">
+        <div class="seccion__titulo">
+          <h2 class="h2" id="t-plan">Plan para cerrar brechas</h2>
+          <p class="cuerpo-sm tinta-2">Acciones priorizadas a partir de los requisitos que faltan en tu CV y de tus respuestas.</p>
+        </div>
+        <div class="plan" id="res-plan"></div>
+      </section>
+
+      <section class="res-acciones bandeja-movil no-imprimir" aria-label="Acciones">
+        <button type="button" class="boton boton--secundario boton--grande" id="otra-vacante">Analizar otra vacante</button>
+        <a class="boton boton--primario boton--grande" href="/entrevista?modo=nueva">Repetir entrevista<Icono nombre="replay" tam={18} /></a>
+      </section>
+      <p class="solo-impresion mono" id="pie-impresion"></p>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import "../scripts/resultados";
+</script>

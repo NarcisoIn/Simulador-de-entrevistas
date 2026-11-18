@@ -1,0 +1,425 @@
+---
+import Base from "../layouts/Base.astro";
+import Icono from "../components/Icono.astro";
+---
+<Base titulo="Diagnóstico" paso={1} pantalla="Diagnóstico" regreso="/">
+  <div class="subbarra" slot="subbarra">
+    <div class="contenedor">
+      <div class="subbarra__fila">
+        <p class="mono"><strong class="acento">Fase 1</strong> · Diagnóstico de compatibilidad curricular</p>
+        <div class="subbarra__meta mono">
+          <span class="subbarra__archivo"><Icono nombre="calendar" tam={16} /><span id="diag-fecha"></span></span>
+          <span aria-hidden="true">|</span>
+          <span class="subbarra__archivo"><Icono nombre="file-text" tam={16} /><span class="truncar" id="diag-archivo"></span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contenedor diagnostico" id="diagnostico" aria-busy="true">
+    <p class="cargando-pagina" id="diag-cargando"><span class="spinner" aria-hidden="true"></span>Cargando el diagnóstico…</p>
+    <div class="alerta alerta--error" id="diag-error" role="alert" hidden>
+      <Icono nombre="triangle" />
+      <p class="alerta__texto" id="diag-error-texto"></p>
+    </div>
+
+    <div id="diag-contenido" hidden>
+      <section class="titulo-vacante">
+        <div class="titulo-vacante__fila">
+          <h1 class="h-lg" id="diag-puesto"></h1>
+          <span class="chip" id="diag-referencia"></span>
+        </div>
+        <p class="tinta-2" id="diag-empresa"></p>
+      </section>
+
+      <section class="tarjeta compat" aria-labelledby="compat-titulo">
+        <div class="compat__cifra">
+          <span class="eyebrow" id="compat-titulo">Compatibilidad</span>
+          <p class="compat__numero">
+            <span class="compat__pct" id="diag-pct"></span>
+            <span class="cuerpo-sm tinta-2">Compatibilidad técnica estimada</span>
+          </p>
+          <div id="diag-barra"></div>
+          <div class="chips" id="diag-chips"></div>
+        </div>
+        <p class="caja compat__resumen" id="diag-resumen"></p>
+      </section>
+
+      <div id="diag-traza"></div>
+
+      <div class="rejilla-2">
+        <section class="tarjeta lista-conclusiones" aria-labelledby="cumples-titulo">
+          <div class="encabezado">
+            <h2 class="h3 encabezado__titulo" id="cumples-titulo"><Icono nombre="circle-check" class="exito" />Lo que ya cumples</h2>
+            <span id="cumples-n"></span>
+          </div>
+          <ul class="conclusiones" id="cumples-lista"></ul>
+        </section>
+        <section class="tarjeta lista-conclusiones" aria-labelledby="faltan-titulo">
+          <div class="encabezado">
+            <h2 class="h3 encabezado__titulo" id="faltan-titulo"><Icono nombre="info" class="error" />Lo que falta en tu CV</h2>
+            <span id="faltan-n"></span>
+          </div>
+          <ul class="conclusiones" id="faltan-lista"></ul>
+        </section>
+      </div>
+
+      <section class="tarjeta consejos" aria-labelledby="consejos-titulo">
+        <h2 class="h3 encabezado__titulo" id="consejos-titulo"><Icono nombre="lightbulb" class="acento" />Qué puedes hacer durante la entrevista</h2>
+        <ol class="consejos__rejilla" id="consejos-rejilla"></ol>
+        <div class="consejos__acordeones" id="consejos-acordeones"></div>
+      </section>
+
+      <div class="alerta alerta--error" id="acciones-error" role="alert" hidden>
+        <Icono nombre="triangle" />
+        <p class="alerta__texto" id="acciones-error-texto"></p>
+      </div>
+
+      <section class="tarjeta acciones bandeja-movil" aria-label="Acciones">
+        <p class="mono acciones__paso"><Icono nombre="check" tam={16} />Paso 1 de 3 completado · Siguiente: entrevista por voz</p>
+        <div class="acciones__botones">
+          <button type="button" class="boton boton--secundario boton--grande" id="otra-vacante">Analizar otra vacante</button>
+          <a class="boton boton--primario boton--grande" href="/entrevista" id="iniciar">Iniciar entrevista por voz<Icono nombre="arrow-right" tam={18} /></a>
+        </div>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .acento {
+    color: var(--acento);
+  }
+
+  .diagnostico {
+    padding-block: var(--e-5) 0;
+  }
+
+  #diag-contenido {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-5);
+  }
+
+  .titulo-vacante {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .titulo-vacante__fila {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .h-lg {
+    font-size: 24px;
+    line-height: 32px;
+    letter-spacing: -0.01em;
+  }
+
+  .compat {
+    display: flex;
+    gap: var(--e-4);
+    align-items: stretch;
+  }
+
+  .compat__cifra {
+    flex: 0 1 448px;
+    min-width: 240px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-2);
+  }
+
+  .compat__numero {
+    display: flex;
+    align-items: baseline;
+    gap: var(--e-2);
+    flex-wrap: wrap;
+  }
+
+  .compat__pct {
+    font-family: var(--f-titulo);
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 40px;
+    color: var(--acento);
+  }
+
+  .compat__resumen {
+    flex: 1;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .rejilla-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--e-4);
+    align-items: start;
+  }
+
+  .lista-conclusiones {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-3);
+  }
+
+  .encabezado__titulo :global(.exito) {
+    color: var(--exito);
+  }
+
+  .encabezado__titulo :global(.error) {
+    color: var(--error);
+  }
+
+  .encabezado__titulo :global(.acento) {
+    color: var(--acento);
+  }
+
+  .conclusiones {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-3);
+  }
+
+  .consejos {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-3);
+  }
+
+  .consejos__rejilla {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--e-3);
+  }
+
+  .consejos__acordeones {
+    display: none;
+  }
+
+  .acciones {
+    padding: var(--e-3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e-3);
+    flex-wrap: wrap;
+  }
+
+  .acciones__paso {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-2);
+  }
+
+  .acciones__botones {
+    display: flex;
+    gap: var(--e-3);
+    flex-wrap: wrap;
+  }
+
+  .cargando-pagina {
+    display: flex;
+    align-items: center;
+    gap: var(--e-2);
+    color: var(--tinta-2);
+  }
+
+  @media (max-width: 1023.98px) {
+    .compat {
+      flex-direction: column;
+    }
+    .compat__cifra {
+      flex-basis: auto;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    .diagnostico {
+      padding-top: var(--e-3);
+    }
+    #diag-contenido {
+      gap: var(--e-3);
+    }
+    .titulo-vacante {
+      background: var(--panel);
+      border: 1px solid var(--linea);
+      border-radius: var(--r-panel);
+      padding: var(--e-3);
+    }
+    .titulo-vacante__fila {
+      flex-direction: column-reverse;
+      align-items: flex-start;
+      gap: var(--e-2);
+    }
+    .h-lg {
+      font-size: 20px;
+      line-height: 28px;
+    }
+    .rejilla-2 {
+      grid-template-columns: 1fr;
+    }
+    .consejos__rejilla {
+      display: none;
+    }
+    .consejos__acordeones {
+      display: flex;
+      flex-direction: column;
+      gap: var(--e-2);
+    }
+    .acciones {
+      border-radius: 0;
+      border-width: 1px 0 0;
+      margin-inline: calc(-1 * var(--margen));
+      padding: 12px var(--margen) 16px;
+    }
+    .acciones__paso {
+      display: none;
+    }
+    .acciones__botones {
+      flex-direction: column-reverse;
+      width: 100%;
+      gap: var(--e-2);
+    }
+    .acciones__botones .boton {
+      width: 100%;
+    }
+  }
+</style>
+
+<style is:global>
+  .subbarra .acento {
+    color: var(--acento);
+  }
+  .conclusion {
+    background: var(--caja);
+    border-radius: var(--r-control);
+    padding: var(--e-3);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .conclusion__cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--e-2);
+  }
+  .conclusion__titulo {
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .conclusion .cita {
+    margin-top: 2px;
+  }
+  .consejo {
+    background: var(--caja);
+    border-radius: var(--r-control);
+    padding: var(--e-3);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .consejo__titulo {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    color: var(--acento);
+  }
+  .vacio {
+    font-size: 14px;
+    color: var(--tinta-2);
+  }
+  /* Cómo se calculó */
+  .traza__cabecera {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .traza__titulo {
+    font-family: var(--f-titulo);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .traza__lista {
+    display: flex;
+    flex-direction: column;
+  }
+  .traza__paso {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) 72px;
+    gap: var(--e-3);
+    padding-block: 12px;
+    border-bottom: 1px solid var(--linea);
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .traza__paso:first-child {
+    padding-top: 0;
+  }
+  .traza__regla {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--acento);
+  }
+  .traza__nombre {
+    font-weight: 600;
+  }
+  .traza__si {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--tinta-2);
+    overflow-wrap: anywhere;
+  }
+  .traza__si b {
+    color: var(--tinta);
+    font-weight: 600;
+  }
+  .traza__fc {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .traza__formula {
+    margin-top: var(--e-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-2);
+  }
+  .traza__formula code {
+    display: block;
+    padding: 12px;
+    background: var(--caja);
+    border: 1px solid var(--linea);
+    border-radius: var(--r-control);
+    font-size: 13px;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+  @media (max-width: 767.98px) {
+    .traza__paso {
+      grid-template-columns: 44px minmax(0, 1fr);
+    }
+    .traza__fc {
+      grid-column: 2;
+      text-align: left;
+    }
+  }
+</style>
+
+<script>
+  import "../scripts/diagnostico";
+</script>

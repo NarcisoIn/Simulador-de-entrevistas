@@ -1,0 +1,28 @@
+---
+// Icono Lucide en línea, trazo 1.5 px. Decorativo: siempre acompaña a un texto.
+import { ICONOS, type NombreIcono } from "../lib/iconos";
+
+interface Props {
+  nombre: NombreIcono;
+  tam?: number;
+  class?: string;
+}
+const { nombre, tam = 20, class: clase = "" } = Astro.props;
+const nodos = ICONOS[nombre];
+---
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={tam}
+  height={tam}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  class:list={["icono", clase]}
+>
+  {nodos.map(([Tag, attrs]) => <Tag {...attrs} />)}
+</svg>

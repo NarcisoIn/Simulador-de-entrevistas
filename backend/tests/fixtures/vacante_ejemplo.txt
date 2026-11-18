@@ -1,0 +1,29 @@
+Puesto: Junior Backend Developer
+Empresa: Pagos Ágiles MX
+Modalidad: Remota
+Ubicación: Ciudad de México
+
+Buscamos a una persona recién egresada que quiera crecer en el equipo de pagos, construyendo servicios confiables y bien probados.
+
+Responsabilidades:
+- Desarrollar y mantener endpoints REST en Python utilizando FastAPI.
+- Modelar y consultar datos con SQL en PostgreSQL.
+- Escribir pruebas unitarias automatizadas con pytest.
+- Colaborar con el equipo mediante Git y revisiones de código.
+
+Requisitos:
+- Ingeniería en Sistemas Computacionales, Computación o carrera afín (pasante o titulado).
+- Python y FastAPI.
+- PostgreSQL.
+- Pruebas con pytest.
+- Control de versiones con Git.
+
+Deseable:
+- Contenerización de servicios con Docker.
+- Despliegue básico en AWS (EC2 / S3).
+
+Ofrecemos:
+- Horario flexible y capacitación continua.
+- Prestaciones de ley y bono anual.
+
+Vacante ficticia de ejemplo para el Simulador de Entrevistas.

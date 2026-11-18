@@ -1,0 +1,236 @@
+---
+import Base from "../layouts/Base.astro";
+import Icono from "../components/Icono.astro";
+import "../styles/entrevista.css";
+const barras = Array.from({ length: 14 }, (_, i) => i);
+---
+<Base titulo="Entrevista" paso={2} pantalla="Entrevista" entrevista>
+  <header class="header-entrevista" slot="header-movil">
+    <div class="contenedor">
+      <div class="header-entrevista__fila">
+        <span class="header-entrevista__titulo">Simulador de Entrevistas</span>
+        <span class="chip-tiempo" aria-label="Tiempo transcurrido"><Icono nombre="timer" tam={16} /><span data-tiempo>00:00</span></span>
+        <div class="menu" data-menu>
+          <button type="button" class="boton-icono" aria-label="Más opciones" aria-haspopup="true" aria-expanded="false" data-menu-boton>
+            <Icono nombre="dots" />
+          </button>
+          <div class="menu__lista" role="menu" hidden data-menu-lista>
+            <button type="button" class="menu__item" role="menuitem" data-accion="repetir"><Icono nombre="replay" tam={18} />Repetir audio</button>
+            <button type="button" class="menu__item" role="menuitem" data-accion="transcripcion"><Icono nombre="align-left" tam={18} /><span data-texto-transcripcion>Ver transcripción</span></button>
+            <button type="button" class="menu__item" role="menuitem" data-abrir="modal-privacidad"><Icono nombre="lock" tam={18} />Privacidad local</button>
+            <div class="menu__divisor" role="separator"></div>
+            <button type="button" class="menu__item menu__item--peligro" role="menuitem" data-accion="terminar"><Icono nombre="circle-x" tam={18} />Terminar entrevista</button>
+          </div>
+        </div>
+      </div>
+      <div class="header-entrevista__progreso">
+        <div class="progreso-movil__etiqueta">
+          <span data-pregunta-n>Pregunta – de –</span>
+          <span class="acento">Entrevista en curso</span>
+        </div>
+        <div class="segmentos segmentos--finos" id="segmentos" aria-hidden="true"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="subbarra subbarra--entrevista" slot="subbarra">
+    <div class="contenedor contenedor--completo">
+      <div class="subbarra__fila">
+        <div class="subbarra__meta">
+          <strong class="subbarra__pregunta" data-pregunta-n>Pregunta – de –</strong>
+          <span aria-hidden="true">·</span>
+          <span class="mono subbarra__archivo"><Icono nombre="clock" tam={16} /><span data-tiempo>00:00</span></span>
+          <span aria-hidden="true">·</span>
+          <span class="cuerpo-sm truncar" id="sub-puesto">Puesto: —</span>
+        </div>
+        <div class="subbarra__acciones">
+          <button type="button" class="boton boton--secundario boton--chico" data-accion="repetir" disabled>
+            <Icono nombre="replay" tam={18} />Repetir audio
+          </button>
+          <button type="button" class="boton boton--peligro boton--chico" data-accion="terminar" disabled>
+            <Icono nombre="circle-x" tam={18} />Terminar entrevista
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contenedor contenedor--completo entrevista">
+    <div class="alerta alerta--error alerta-mic" id="alerta-mic" role="alert" hidden>
+      <Icono nombre="mic-off" />
+      <p class="alerta__texto">
+        <strong class="texto-error">Permiso de micrófono no detectado</strong> o bloqueado por el navegador. Habilita el acceso en los ajustes del navegador para interactuar por voz. Mientras tanto puedes responder por escrito.
+      </p>
+      <button type="button" class="boton boton--secundario boton--chico" id="reintentar-mic"><Icono nombre="refresh" tam={16} />Reintentar permiso</button>
+    </div>
+
+    <div class="alerta alerta--error" id="alerta-conexion" role="alert" hidden>
+      <Icono nombre="triangle" />
+      <p class="alerta__texto" id="alerta-conexion-texto"></p>
+      <button type="button" class="boton boton--secundario boton--chico" id="reconectar"><Icono nombre="refresh" tam={16} />Reconectar</button>
+    </div>
+
+    <section class="tarjeta preparar" id="preparar" aria-labelledby="preparar-titulo">
+      <p class="cargando-pagina" id="preparar-cargando"><span class="spinner" aria-hidden="true"></span>Cargando la entrevista…</p>
+      <div id="preparar-contenido" hidden>
+        <h1 class="h2" id="preparar-titulo">Listo para comenzar</h1>
+        <p class="tinta-2" id="preparar-texto"></p>
+        <ul class="lista-puntos cuerpo-sm" id="preparar-consejos">
+          <li>Usa audífonos para que el micrófono no capte la voz del reclutador.</li>
+          <li>Mantén presionado el botón del micrófono, o la barra espaciadora, mientras respondes. En pantallas táctiles, toca para empezar y toca para enviar.</li>
+          <li>Si prefieres, puedes responder por escrito en cualquier pregunta.</li>
+        </ul>
+        <div class="prueba-mic caja caja--borde">
+          <div class="prueba-mic__texto">
+            <p class="h3">Prueba tu micrófono</p>
+            <p class="cuerpo-sm tinta-2" id="prueba-mic-estado">Habla y comprueba que el medidor se mueve.</p>
+          </div>
+          <div class="medidor medidor--prueba" id="medidor-prueba" aria-hidden="true">
+            {barras.map(() => <span />)}
+          </div>
+          <button type="button" class="boton boton--secundario boton--chico" id="probar-mic"><Icono nombre="mic" tam={16} />Probar micrófono</button>
+        </div>
+        <div class="preparar__acciones">
+          <button type="button" class="boton boton--primario boton--grande" id="comenzar">
+            <span id="comenzar-texto">Comenzar entrevista</span><Icono nombre="arrow-right" tam={18} />
+          </button>
+          <button type="button" class="boton boton--secundario boton--grande" id="desde-cero" hidden>Empezar de nuevo</button>
+          <a class="boton boton--secundario boton--grande" href="/resultados" id="ir-resultados" hidden>Ver resultados</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="sala" id="sala" hidden>
+      <section class="tarjeta pregunta" aria-labelledby="pregunta-texto">
+        <div class="pregunta__cabecera">
+          <span class="chip-estado" id="estado-chip" data-estado="esperando" aria-live="polite">
+            <span class="punto" aria-hidden="true"></span><span id="estado-texto">Conectando…</span>
+          </span>
+          <span class="mono tinta-2 pregunta__id" id="pregunta-id"></span>
+        </div>
+        <p class="eyebrow pregunta__repregunta" id="pregunta-repregunta" hidden>Repregunta</p>
+        <h1 class="pregunta__texto" id="pregunta-texto">Preparando la primera pregunta…</h1>
+
+        <button type="button" class="audio-pregunta" data-accion="repetir" disabled>
+          <Icono nombre="volume" />
+          <span class="mono">Audio de la pregunta</span>
+          <span class="audio-pregunta__onda" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+        </button>
+
+        <div class="guia caja caja--borde" id="guia">
+          <Icono nombre="lightbulb" />
+          <div>
+            <p class="guia__titulo">Guía técnica recomendada</p>
+            <p class="cuerpo-sm tinta-2" data-guia></p>
+          </div>
+        </div>
+        <div class="acordeon guia-movil">
+          <button type="button" class="acordeon__boton" aria-expanded="false" aria-controls="guia-movil-cuerpo" data-estatico>
+            <span class="guia-movil__icono"><Icono nombre="lightbulb" /></span>
+            <span>Guía técnica recomendada (opcional)</span>
+            <Icono nombre="chevron-down" class="chevron" />
+          </button>
+          <div class="acordeon__cuerpo" id="guia-movil-cuerpo" role="region" hidden>
+            <p class="cuerpo-sm tinta-2" data-guia></p>
+          </div>
+        </div>
+
+        <hr class="divisor" />
+
+        <div class="zona-mic" id="zona-mic">
+          <button type="button" class="pildora-transcripcion" id="ver-transcripcion" aria-controls="panel-transcripcion" aria-expanded="false">
+            <Icono nombre="message" tam={16} /><span id="ver-transcripcion-texto">Ver transcripción (0)</span>
+          </button>
+          <div class="medidor" id="medidor" aria-hidden="true">
+            {barras.map(() => <span />)}
+          </div>
+          <div class="mic-anillo" id="mic-anillo">
+            <button type="button" class="mic" id="mic" aria-pressed="false" aria-label="Mantén presionado para responder" aria-describedby="mic-linea2">
+              <span class="mic__on"><Icono nombre="mic" tam={32} /></span>
+              <span class="mic__off"><Icono nombre="mic-off" tam={32} /></span>
+            </button>
+          </div>
+          <p class="mic-tiempo" id="mic-tiempo" hidden><span class="punto" aria-hidden="true"></span><span id="mic-tiempo-texto">00:00</span></p>
+          <p class="mic-linea1" id="mic-linea1"><span class="spinner" id="mic-spinner" aria-hidden="true" hidden></span><span id="mic-linea1-texto">Mantén presionado para responder</span></p>
+          <p class="mic-linea2 cuerpo-sm tinta-2" id="mic-linea2">o mantén presionada la barra espaciadora (Espacio)</p>
+          <div class="tactil-acciones" id="tactil-acciones" hidden>
+            <button type="button" class="boton boton--secundario" id="reiniciar-grabacion"><Icono nombre="replay" tam={18} />Reiniciar</button>
+            <button type="button" class="boton boton--peligro" id="descartar-grabacion"><Icono nombre="circle-x" tam={18} />Descartar</button>
+          </div>
+          <p class="mic-mensaje cuerpo-sm" id="mic-mensaje" role="status" aria-live="polite"></p>
+          <div class="atajos" id="atajos">
+            <span class="atajo" data-atajo="espacio"><kbd>Espacio</kbd><span data-etiqueta>Hablar</span></span>
+            <span aria-hidden="true">·</span>
+            <span class="atajo" data-atajo="r"><kbd>R</kbd><span>Repetir audio</span></span>
+            <span aria-hidden="true">·</span>
+            <span class="atajo" data-atajo="t"><kbd>T</kbd><span data-texto-transcripcion>Ocultar transcripción</span></span>
+          </div>
+        </div>
+
+        <div class="escrito" id="escrito">
+          <button type="button" class="boton boton--terciario" id="escribir-toggle" aria-expanded="false" aria-controls="form-texto">
+            <Icono nombre="message" tam={18} />Responder por escrito
+          </button>
+          <form class="escrito__form" id="form-texto" hidden>
+            <label for="respuesta-texto" class="cuerpo-sm guia__titulo">Tu respuesta</label>
+            <textarea id="respuesta-texto" rows="5" maxlength="2000" required></textarea>
+            <div class="escrito__pie">
+              <span class="mono tinta-2" id="respuesta-contador">0 / 2000</span>
+              <div class="escrito__botones">
+                <button type="button" class="boton boton--terciario" id="cancelar-texto">Cancelar</button>
+                <button type="submit" class="boton boton--primario"><Icono nombre="send" tam={18} />Enviar respuesta</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="terminada" id="terminada" hidden>
+          <Icono nombre="circle-check" tam={32} />
+          <h2 class="h2">Entrevista terminada</h2>
+          <p class="tinta-2" id="terminada-texto"></p>
+          <div class="preparar__acciones">
+            <a class="boton boton--primario boton--grande" href="/resultados" id="ver-resultados">Ver resultados<Icono nombre="arrow-right" tam={18} /></a>
+            <button type="button" class="boton boton--secundario boton--grande" id="volver-empezar" hidden>Volver a empezar</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="velo-hoja" id="velo-hoja" hidden></div>
+      <aside class="transcripcion" id="panel-transcripcion" aria-labelledby="transcripcion-titulo">
+        <span class="hoja__asa" aria-hidden="true"></span>
+        <div class="transcripcion__cabecera">
+          <h2 class="transcripcion__titulo" id="transcripcion-titulo"><Icono nombre="align-left" />Transcripción en vivo</h2>
+          <span class="chip transcripcion__n" id="turnos-n">0 turnos</span>
+          <button type="button" class="boton-icono transcripcion__colapsar" id="colapsar" aria-expanded="true" aria-controls="turnos" aria-label="Ocultar transcripción">
+            <Icono nombre="panel" />
+          </button>
+          <button type="button" class="boton-icono transcripcion__cerrar" id="cerrar-hoja" aria-label="Cerrar transcripción"><Icono nombre="x" /></button>
+        </div>
+        <ol class="turnos" id="turnos" aria-live="polite" aria-relevant="additions text">
+          <li class="turnos__vacio cuerpo-sm tinta-2">La conversación aparecerá aquí.</li>
+        </ol>
+        <p class="transcripcion__pie mono">
+          <span id="latencia">Latencia STT: sin medir</span>
+          <span id="modelo">Modelo: —</span>
+        </p>
+      </aside>
+    </div>
+  </div>
+
+  <dialog class="modal" id="modal-terminar" aria-labelledby="modal-terminar-titulo">
+    <div class="modal__cabecera">
+      <h2 class="h2" id="modal-terminar-titulo">¿Terminar la entrevista?</h2>
+    </div>
+    <div class="modal__cuerpo">
+      <p>Se evaluarán solo las respuestas que diste hasta ahora. No podrás continuar esta entrevista.</p>
+    </div>
+    <div class="modal__pie">
+      <button type="button" class="boton boton--secundario" data-cerrar>Seguir respondiendo</button>
+      <button type="button" class="boton boton--peligro" id="confirmar-terminar"><Icono nombre="circle-x" tam={18} />Terminar entrevista</button>
+    </div>
+  </dialog>
+</Base>
+
+<script>
+  import "../scripts/entrevista";
+</script>

@@ -1,0 +1,710 @@
+---
+import Base from "../layouts/Base.astro";
+import Icono from "../components/Icono.astro";
+---
+<Base titulo="Analizar" paso={1} pantalla="Analizar CV y vacante">
+  <div class="contenedor analizar">
+    <section class="intro">
+      <div class="intro__texto">
+        <span class="eyebrow"><Icono nombre="chart" tam={16} />Fase 1 · Extracción y coincidencia de perfil</span>
+        <h1 class="h1">Compara tu perfil con una vacante real</h1>
+        <p class="cuerpo-lg tinta-2">
+          Analiza la compatibilidad técnica de tu currículum frente a los requisitos del puesto antes de iniciar la simulación de entrevista por voz.
+        </p>
+      </div>
+      <div class="puesto-caja" aria-live="polite">
+        <div>
+          <span class="mono tinta-2">Puesto objetivo</span>
+          <strong class="puesto-caja__valor" id="puesto-valor" data-vacio>Por detectar</strong>
+        </div>
+        <span class="puesto-caja__divisor" aria-hidden="true"></span>
+        <div>
+          <span class="mono tinta-2">Mercado</span>
+          <span class="puesto-caja__mercado" id="mercado-valor" data-vacio>Por detectar</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="rejilla-analizar">
+      <section class="columna" aria-labelledby="titulo-cv">
+        <div class="encabezado">
+          <div class="encabezado__titulo">
+            <span class="numero">1</span>
+            <h2 class="h2" id="titulo-cv">Sube tu CV</h2>
+          </div>
+          <span class="mono tinta-2">PDF o TXT (máx. 5 MB)</span>
+        </div>
+
+        <div class="alerta alerta--error" id="cv-error" role="alert" hidden>
+          <Icono nombre="triangle" />
+          <p class="alerta__texto" id="cv-error-texto"></p>
+        </div>
+
+        <div class="zona zona--grande" id="cv-vacio" data-soltar>
+          <Icono nombre="upload" tam={28} />
+          <p class="zona__titulo">Arrastra tu CV aquí o selecciónalo</p>
+          <p class="mono tinta-2">PDF o TXT, límite 5 MB</p>
+          <div class="zona__acciones">
+            <button type="button" class="boton boton--secundario" data-elegir-archivo>
+              <Icono nombre="file-up" tam={18} />Seleccionar archivo
+            </button>
+            <button type="button" class="boton boton--terciario" id="usar-ejemplo">Usar ejemplo</button>
+          </div>
+        </div>
+
+        <div class="tarjeta archivo" id="cv-cargando" hidden aria-busy="true">
+          <p class="cargando"><span class="spinner" aria-hidden="true"></span><span id="cv-cargando-texto">Leyendo tu CV…</span></p>
+          <span class="esqueleto" style="width: 70%"></span>
+          <span class="esqueleto" style="width: 45%"></span>
+          <span class="esqueleto" style="width: 85%"></span>
+        </div>
+
+        <div class="tarjeta archivo" id="cv-archivo" hidden>
+          <div class="archivo__fila">
+            <span class="archivo__icono"><Icono nombre="file-text" tam={24} /></span>
+            <div class="archivo__datos">
+              <p class="archivo__nombre truncar" id="cv-nombre"></p>
+              <p class="mono tinta-2" id="cv-meta"></p>
+            </div>
+            <button type="button" class="enlace" data-elegir-archivo>Cambiar archivo</button>
+          </div>
+          <div class="archivo__estado">
+            <span class="estado-ok"><span class="punto" aria-hidden="true"></span>Cargado correctamente</span>
+            <span class="mono tinta-2" id="cv-paginas"></span>
+          </div>
+        </div>
+
+        <div class="tarjeta resumen" id="cv-resumen" hidden>
+          <div class="resumen__cabecera">
+            <h3 class="h3">Resumen detectado del candidato</h3>
+            <span class="mono tinta-2" id="cv-institucion"></span>
+          </div>
+          <div class="resumen__bloque">
+            <span class="eyebrow">Candidato</span>
+            <p class="resumen__nombre" id="cv-candidato"></p>
+            <p class="cuerpo-sm tinta-2" id="cv-formacion"></p>
+          </div>
+          <div class="resumen__bloque">
+            <span class="eyebrow">Habilidades detectadas en el documento</span>
+            <div class="chips" id="cv-habilidades"></div>
+          </div>
+          <div id="cv-avisos" class="avisos" hidden></div>
+        </div>
+
+        <div class="zona" id="cv-nueva" data-soltar hidden>
+          <button type="button" class="zona__boton" data-elegir-archivo>
+            <span class="zona__titulo"><Icono nombre="file-up" tam={20} />Arrastra una nueva versión aquí</span>
+            <span class="mono tinta-2">Soporta archivos .pdf o .txt (límite 5 MB)</span>
+          </button>
+        </div>
+
+        <input type="file" id="cv-input" accept=".pdf,.txt,application/pdf,text/plain" hidden />
+      </section>
+
+      <section class="columna" aria-labelledby="titulo-vacante">
+        <div class="encabezado">
+          <div class="encabezado__titulo">
+            <span class="numero">2</span>
+            <h2 class="h2" id="titulo-vacante">Requisitos de la vacante</h2>
+          </div>
+        </div>
+
+        <div class="tarjeta vacante">
+          <div class="vacante__etiquetas">
+            <label for="vacante-texto" class="vacante__label">Descripción de la posición o publicación de LinkedIn / OCC / Computrabajo</label>
+            <span class="mono tinta-2">Detección automática de requisitos</span>
+          </div>
+          <textarea
+            id="vacante-texto"
+            rows="11"
+            maxlength="8000"
+            spellcheck="false"
+            placeholder="Pega aquí el texto completo de la vacante: responsabilidades, requisitos y lo deseable."
+            aria-describedby="vacante-estado"></textarea>
+          <div class="vacante__pie">
+            <p class="mono vacante__estado" id="vacante-estado" aria-live="polite">
+              <span id="vacante-contador">0 caracteres</span>
+              <span id="vacante-indicador"></span>
+            </p>
+            <button type="button" class="enlace enlace--mono" id="limpiar-texto">Limpiar texto</button>
+          </div>
+        </div>
+
+        <div class="caja caja--borde criterios">
+          <span class="eyebrow">Criterios técnicos identificados en la vacante</span>
+          <p class="cuerpo-sm tinta-2 criterios__estado" id="criterios-estado" aria-live="polite">
+            Pega la vacante para identificar los criterios técnicos.
+          </p>
+          <ul class="criterios__rejilla" id="criterios-lista" hidden></ul>
+        </div>
+      </section>
+    </div>
+
+    <section class="tarjeta privacidad" aria-labelledby="titulo-privacidad">
+      <span class="privacidad__icono"><Icono nombre="lock" /></span>
+      <div>
+        <h2 class="h3" id="titulo-privacidad">Procesamiento local</h2>
+        <p class="cuerpo-sm tinta-2">
+          Tu CV y tu voz se procesan en el servidor local del simulador, sin servicios externos. No se guardan: se borran al cerrar la sesión o después de 2 horas.
+        </p>
+      </div>
+    </section>
+
+    <div class="alerta alerta--error" id="acciones-error" role="alert" hidden>
+      <Icono nombre="triangle" />
+      <p class="alerta__texto" id="acciones-error-texto"></p>
+    </div>
+
+    <section class="tarjeta acciones bandeja-movil" aria-label="Acciones">
+      <div class="acciones__botones">
+        <button type="button" class="boton boton--primario boton--grande" id="analizar" disabled>
+          <span id="analizar-texto">Analizar compatibilidad</span><Icono nombre="arrow-right" tam={18} />
+        </button>
+        <button type="button" class="boton boton--secundario boton--grande" id="restablecer">Restablecer formulario</button>
+      </div>
+      <p class="mono acciones__paso">
+        <strong>Paso 1 de 3</strong>
+        <span class="mini-barra" aria-hidden="true"><span></span></span>
+        <span class="tinta-2">Siguiente: entrevista por voz</span>
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .analizar {
+    padding-block: var(--e-5) 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-4);
+  }
+
+  .intro {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--e-4);
+    padding-bottom: var(--e-4);
+    border-bottom: 1px solid var(--linea);
+    margin-bottom: var(--e-2);
+  }
+
+  .intro__texto {
+    max-width: 768px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-2);
+  }
+
+  .puesto-caja {
+    display: flex;
+    align-items: center;
+    gap: var(--e-3);
+    padding: var(--e-2) var(--e-3);
+    background: var(--panel);
+    border: 1px solid var(--linea);
+    border-radius: var(--r-control);
+    flex: none;
+    max-width: 520px;
+  }
+
+  .puesto-caja > div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .puesto-caja__valor {
+    font-family: var(--f-titulo);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .puesto-caja__mercado {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  [data-vacio] {
+    color: var(--tinta-2);
+    font-weight: 400;
+  }
+
+  .puesto-caja__divisor {
+    width: 1px;
+    height: 32px;
+    background: var(--linea);
+  }
+
+  .rejilla-analizar {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--e-4);
+    align-items: start;
+  }
+
+  .columna {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-3);
+    min-width: 0;
+  }
+
+  .columna > .encabezado {
+    min-height: 44px;
+  }
+
+  /* Zona de arrastre */
+  .zona {
+    border: 1px dashed var(--linea-control);
+    background: var(--caja);
+    border-radius: var(--r-control);
+    min-height: 96px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-align: center;
+    color: var(--tinta);
+  }
+
+  .zona[data-arrastrando],
+  .zona:hover {
+    border-color: var(--acento);
+    background: var(--sutil);
+  }
+
+  .zona--grande {
+    min-height: 240px;
+    padding: var(--e-4);
+    gap: var(--e-2);
+  }
+
+  .zona--grande > .icono {
+    color: var(--acento);
+  }
+
+  .zona__titulo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-2);
+    font-weight: 600;
+    font-size: 16px;
+  }
+
+  .zona__acciones {
+    display: flex;
+    gap: var(--e-2);
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: var(--e-2);
+  }
+
+  .zona__boton {
+    width: 100%;
+    min-height: 96px;
+    padding: var(--e-3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background: none;
+    border: 0;
+  }
+
+  .zona__boton .zona__titulo {
+    font-size: 14px;
+  }
+
+  /* Tarjeta de archivo */
+  .archivo {
+    padding: var(--e-3) var(--e-4);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .archivo__fila {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .archivo__icono {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sutil);
+    border: 1px solid var(--linea);
+    border-radius: var(--r-control);
+    color: var(--acento);
+  }
+
+  .archivo__datos {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .archivo__nombre {
+    font-weight: 600;
+  }
+
+  .archivo__estado {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--e-2);
+    flex-wrap: wrap;
+    padding-top: 12px;
+    border-top: 1px solid var(--linea);
+  }
+
+  .estado-ok {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--exito);
+  }
+
+  .cargando {
+    display: flex;
+    align-items: center;
+    gap: var(--e-2);
+    font-weight: 600;
+  }
+
+  /* Resumen del candidato */
+  .resumen {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-3);
+  }
+
+  .resumen__cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--e-2);
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .resumen__bloque {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .resumen__nombre {
+    font-weight: 600;
+    font-size: 16px;
+  }
+
+  .avisos {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-2);
+  }
+
+  /* Vacante */
+  .vacante {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .vacante__etiquetas {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--e-3);
+  }
+
+  .vacante__label {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    max-width: 460px;
+  }
+
+  .vacante__etiquetas .mono {
+    max-width: 200px;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 240px;
+    padding: var(--e-2);
+    border: 1px solid var(--linea-control);
+    border-radius: 4px;
+    background: var(--panel);
+    font-family: var(--f-mono);
+    font-size: 14px;
+    line-height: 20px;
+    resize: vertical;
+  }
+
+  textarea:focus-visible {
+    outline: 2px solid var(--acento);
+    outline-offset: -1px;
+  }
+
+  .vacante__pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e-2);
+    padding-top: var(--e-2);
+    border-top: 1px solid var(--linea);
+  }
+
+  .vacante__estado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    color: var(--tinta-2);
+  }
+
+  .criterios {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .criterios__rejilla {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px var(--e-3);
+  }
+
+  /* Privacidad */
+  .privacidad {
+    display: flex;
+    gap: var(--e-3);
+    align-items: flex-start;
+  }
+
+  .privacidad__icono {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sutil);
+    border: 1px solid var(--linea);
+    border-radius: var(--r-control);
+  }
+
+  .privacidad .h3 {
+    font-family: var(--f-texto);
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  /* Acciones */
+  .acciones {
+    padding: var(--e-3) var(--e-3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e-3);
+    flex-wrap: wrap;
+  }
+
+  .acciones__botones {
+    display: flex;
+    gap: var(--e-3);
+    flex-wrap: wrap;
+  }
+
+  .acciones__paso {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .mini-barra {
+    width: 48px;
+    height: 6px;
+    background: var(--sutil);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .mini-barra > span {
+    display: block;
+    width: 33%;
+    height: 100%;
+    background: var(--acento);
+  }
+
+  @media (max-width: 1023.98px) {
+    .rejilla-analizar {
+      grid-template-columns: 1fr;
+    }
+    .intro {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    .analizar {
+      padding-top: var(--e-3);
+      gap: var(--e-3);
+    }
+    .intro {
+      padding-bottom: var(--e-3);
+      gap: var(--e-3);
+      border-bottom: 0;
+    }
+    .puesto-caja {
+      max-width: 100%;
+      background: var(--sutil);
+      padding: 4px 10px;
+    }
+    .puesto-caja .mono,
+    .puesto-caja__divisor {
+      display: none;
+    }
+    .puesto-caja__valor {
+      font-family: var(--f-mono);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 500;
+    }
+    .puesto-caja__mercado {
+      font-family: var(--f-mono);
+      font-size: 12px;
+      line-height: 16px;
+    }
+    .zona--grande {
+      min-height: 200px;
+    }
+    #cv-nueva {
+      display: none;
+    }
+    .archivo {
+      padding: var(--e-3);
+    }
+    .archivo__fila {
+      flex-wrap: wrap;
+    }
+    .archivo__estado {
+      border-top: 0;
+      padding-top: 0;
+    }
+    .vacante__etiquetas {
+      flex-direction: column;
+      gap: 4px;
+    }
+    textarea {
+      min-height: 200px;
+    }
+    .criterios__rejilla {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--e-2);
+    }
+    .acciones {
+      border-radius: 0;
+      border-width: 1px 0 0;
+      margin-inline: calc(-1 * var(--margen));
+      padding: 12px var(--margen) 16px;
+    }
+    .acciones__botones {
+      flex-direction: column;
+      width: 100%;
+      gap: var(--e-2);
+    }
+    .acciones__botones .boton {
+      width: 100%;
+    }
+    .acciones__paso {
+      display: none;
+    }
+  }
+</style>
+
+<style is:global>
+  .criterio {
+    display: flex;
+    align-items: center;
+    gap: var(--e-2);
+    font-size: 14px;
+    line-height: 20px;
+    min-width: 0;
+    padding-block: 2px;
+  }
+  .criterio[data-vista="cumple"] .icono {
+    color: var(--exito);
+  }
+  .criterio[data-vista="parcial"] .icono,
+  .criterio[data-vista="falta"] .icono {
+    color: var(--aviso);
+  }
+  .criterio[data-vista="sin_cv"] .icono {
+    color: var(--linea-control);
+  }
+  .indicador-ok {
+    color: var(--exito);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .indicador-aviso {
+    color: var(--aviso);
+  }
+  .indicador-error {
+    color: var(--error);
+  }
+  .aviso-info {
+    display: flex;
+    gap: var(--e-2);
+    align-items: flex-start;
+    padding: var(--e-2);
+    background: var(--caja);
+    border: 1px solid var(--linea);
+    border-radius: var(--r-control);
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--tinta-2);
+  }
+  .aviso-info .icono {
+    color: var(--aviso);
+    margin-top: 1px;
+  }
+  @media (max-width: 767.98px) {
+    .criterio {
+      padding: 3px 8px;
+      border: 1px solid var(--linea);
+      border-radius: var(--r-control);
+      background: var(--sutil);
+      font-family: var(--f-mono);
+      font-size: 12px;
+      line-height: 16px;
+    }
+    .criterio[data-vista="cumple"] {
+      background: var(--exito-fondo);
+      border-color: var(--exito);
+      color: var(--exito);
+    }
+    .criterio .icono {
+      width: 14px;
+      height: 14px;
+    }
+  }
+</style>
+
+<script>
+  import "../scripts/analizar";
+</script>

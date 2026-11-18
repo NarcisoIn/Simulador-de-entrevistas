@@ -1,0 +1,32 @@
+Rodrigo Mendoza Ramos
+Ciudad de México · rodrigo.mendoza@ejemplo.mx · 55 1234 5678
+CV ficticio de ejemplo para el Simulador de Entrevistas.
+
+PERFIL
+Pasante de Ingeniería en Sistemas Computacionales con interés en el desarrollo backend. Me gusta diseñar APIs claras y bases de datos bien modeladas.
+
+FORMACIÓN
+Ingeniería en Sistemas Computacionales
+Tecnológico Nacional de México, campus Ciudad de México (TecNM), 2021–2026
+Estatus: pasante. Egreso: 2026.
+
+HABILIDADES TÉCNICAS
+- Lenguajes: Python, JavaScript básico.
+- Backend: FastAPI, APIs REST, SQLAlchemy.
+- Bases de datos: PostgreSQL.
+- Herramientas: Git, Linux (Ubuntu Server).
+
+PROYECTOS
+Sistema de control escolar — Desarrollo de APIs RESTful con FastAPI y Python 3.10 para sistema escolar.
+- Diseño y optimización de esquemas relacionales en PostgreSQL con SQLAlchemy.
+- Autenticación de usuarios con JWT y roles de administrador, docente y alumno.
+Bot de recordatorios — Script en Python que consulta una base de datos PostgreSQL y envía avisos programados por Telegram.
+
+EXPERIENCIA
+Desarrollador backend (servicio social) — Departamento de Sistemas del campus
+- Manejo habitual de ramas Git y administración de servidores Ubuntu Server.
+- Documentación de endpoints internos y soporte a usuarios.
+
+IDIOMAS
+- Español: nativo.
+- Inglés técnico: lectura de documentación (nivel B1).

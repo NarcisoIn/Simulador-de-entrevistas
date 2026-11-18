@@ -1,0 +1,191 @@
+---
+import "@fontsource/lexend/600.css";
+import "@fontsource/source-sans-3/400.css";
+import "@fontsource/source-sans-3/600.css";
+import "@fontsource/source-sans-3/400-italic.css";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/500.css";
+import "../styles/tokens.css";
+import "../styles/global.css";
+import "../styles/print.css";
+import Icono from "../components/Icono.astro";
+
+interface Props {
+  titulo: string;
+  /** Paso del stepper: 1 Analizar (incluye Diagnóstico), 2 Entrevista, 3 Resultados. */
+  paso: 1 | 2 | 3;
+  /** Título corto del header móvil. */
+  pantalla: string;
+  /** Destino de la flecha de regreso en móvil. */
+  regreso?: string;
+  /** La entrevista pinta su propio header móvil y usa el ancho completo. */
+  entrevista?: boolean;
+}
+const { titulo, paso, pantalla, regreso, entrevista = false } = Astro.props;
+const pasos = [
+  { n: 1, texto: "1. Analizar" },
+  { n: 2, texto: "2. Entrevista" },
+  { n: 3, texto: "3. Resultados" },
+] as const;
+const etiquetaPaso = `Paso ${paso} de 3 · ${pantalla}`;
+---
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="referrer" content="no-referrer" />
+    <title>{titulo} · Simulador de Entrevistas</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-paso={paso}>
+    <a class="sr-only" href="#contenido">Saltar al contenido</a>
+    <div class="franja-mock" id="franja-mock" role="status" hidden>
+      <Icono nombre="info" tam={16} />
+      <span>Modo simulado: las respuestas no vienen de un modelo de IA</span>
+    </div>
+
+    <header class="header">
+      <div class:list={["contenedor", { "contenedor--completo": entrevista }]}>
+        <div class="header__fila">
+          <div class="header__marca">
+            <a class="header__titulo" href="/">Simulador de Entrevistas</a>
+            <span class="header__chip">Herramienta de preparación técnica</span>
+          </div>
+          <nav class="stepper" aria-label="Pasos">
+            {
+              pasos.map((p, i) => (
+                <>
+                  {i > 0 && <span class="stepper__sep" aria-hidden="true">/</span>}
+                  <a class="stepper__paso" data-paso={p.n} aria-current={p.n === paso ? "step" : undefined}>
+                    {p.texto}
+                  </a>
+                </>
+              ))
+            }
+          </nav>
+          <div class="header__acciones">
+            <button type="button" class="enlace-header" data-abrir="modal-acerca">Acerca de</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    {
+      !entrevista && (
+        <header class="header-movil">
+          <div class="contenedor">
+            <div class="header-movil__fila">
+              {regreso ? (
+                <a class="boton-icono" href={regreso} aria-label="Regresar">
+                  <Icono nombre="arrow-left" />
+                </a>
+              ) : null}
+              <div class="header-movil__bloque">
+                <span class="header-movil__eyebrow">Simulador de Entrevistas</span>
+                <span class="header-movil__titulo">{pantalla}</span>
+              </div>
+              <div class="menu" data-menu>
+                <button type="button" class="boton-icono" aria-label="Más opciones" aria-haspopup="true" aria-expanded="false" data-menu-boton>
+                  <Icono nombre="dots" />
+                </button>
+                <div class="menu__lista" role="menu" hidden data-menu-lista>
+                  <button type="button" class="menu__item" role="menuitem" data-abrir="modal-acerca">Acerca de</button>
+                  <button type="button" class="menu__item" role="menuitem" data-abrir="modal-privacidad">Privacidad local</button>
+                  <div class="menu__divisor" role="separator"></div>
+                  <button type="button" class="menu__item menu__item--peligro" role="menuitem" data-reiniciar>Reiniciar sesión</button>
+                </div>
+              </div>
+            </div>
+            <div class="progreso-movil">
+              <div class="progreso-movil__etiqueta"><span>{etiquetaPaso}</span></div>
+              <div class="segmentos" aria-hidden="true">
+                {pasos.map((p) => <span data-estado={p.n < paso ? "hecho" : p.n === paso ? "actual" : "pendiente"} />)}
+              </div>
+            </div>
+          </div>
+        </header>
+      )
+    }
+    <slot name="header-movil" />
+    <slot name="subbarra" />
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="contenedor">
+        <div class="footer__fila">
+          <p class="footer__texto">
+            Herramienta académica de código abierto para egresados de computación e informática en México. Tus datos no se guardan.
+          </p>
+          <div class="footer__enlaces">
+            <button type="button" class="enlace-header" data-abrir="modal-acerca">Guía de preparación</button>
+            <button type="button" class="enlace-header" data-abrir="modal-privacidad">Privacidad local</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="modal" id="modal-acerca" aria-labelledby="modal-acerca-titulo">
+      <div class="modal__cabecera">
+        <h2 class="h2" id="modal-acerca-titulo">Acerca del simulador</h2>
+        <button type="button" class="boton-icono" aria-label="Cerrar" data-cerrar><Icono nombre="x" /></button>
+      </div>
+      <div class="modal__cuerpo">
+        <p>
+          Simulador de entrevistas técnicas para estudiantes por egresar. Compara tu CV con una vacante, calcula la
+          compatibilidad con un sistema experto y te entrevista por voz con un modelo de lenguaje que corre en este equipo.
+        </p>
+        <ol class="lista-puntos cuerpo-sm">
+          <li><strong>Analizar:</strong> sube tu CV y pega la vacante.</li>
+          <li><strong>Diagnóstico:</strong> reglas de producción con factores de certeza; abre "Cómo se calculó" para ver cada regla.</li>
+          <li><strong>Entrevista:</strong> responde por voz o por escrito; al final recibes la retroalimentación.</li>
+        </ol>
+        <div class="capas" aria-label="Arquitectura en tres capas">
+          <div class="capa"><strong>Interfaz web (Astro)</strong><span>Páginas estáticas en tu navegador. Graba el micrófono y reproduce el audio.</span></div>
+          <span class="capa__flecha" aria-hidden="true">↓ REST y WebSocket</span>
+          <div class="capa"><strong>Servidor local (FastAPI)</strong><span>Sistema experto (reglas y factores de certeza), voz a texto con faster-whisper y texto a voz con Piper.</span></div>
+          <span class="capa__flecha" aria-hidden="true">↓ HTTP local</span>
+          <div class="capa"><strong>Modelo de lenguaje (Ollama)</strong><span>Extrae datos del CV y la vacante y conduce el diálogo.</span></div>
+        </div>
+        <div>
+          <h3 class="h3">Modelos en uso</h3>
+          <dl class="tabla-datos" id="acerca-modelos">
+            <dt>Modo</dt><dd data-salud="modo">Consultando…</dd>
+            <dt>LLM</dt><dd data-salud="modelo">—</dd>
+            <dt>Voz a texto</dt><dd data-salud="stt">—</dd>
+            <dt>Texto a voz</dt><dd data-salud="tts">—</dd>
+          </dl>
+        </div>
+        <p class="cuerpo-sm tinta-2">Proyecto integrador de Inteligencia Artificial (TecNM, SCC-1012). El código fuente está en el repositorio del proyecto.</p>
+      </div>
+    </dialog>
+
+    <dialog class="modal" id="modal-privacidad" aria-labelledby="modal-privacidad-titulo">
+      <div class="modal__cabecera">
+        <h2 class="h2" id="modal-privacidad-titulo">Privacidad local</h2>
+        <button type="button" class="boton-icono" aria-label="Cerrar" data-cerrar><Icono nombre="x" /></button>
+      </div>
+      <div class="modal__cuerpo">
+        <p>Tu CV y tu voz se procesan en el servidor local del simulador, sin servicios externos.</p>
+        <ul class="lista-puntos cuerpo-sm">
+          <li><strong>Qué se procesa:</strong> el texto de tu CV, la vacante que pegas, el audio de tus respuestas y su transcripción.</li>
+          <li><strong>Dónde:</strong> en este equipo. El servidor (FastAPI) y el modelo de lenguaje (Ollama) corren de forma local.</li>
+          <li><strong>Qué se guarda:</strong> nada en disco. Los datos viven en memoria y se borran al cerrar la sesión o después de <span data-salud="ttl">2 horas</span>.</li>
+        </ul>
+        <p class="cuerpo-sm tinta-2" id="privacidad-estado" role="status"></p>
+      </div>
+      <div class="modal__pie">
+        <button type="button" class="boton boton--secundario" data-cerrar>Cerrar</button>
+        <button type="button" class="boton boton--peligro" data-borrar-datos>Borrar mis datos ahora</button>
+      </div>
+    </dialog>
+
+    <script>
+      import "../scripts/base";
+    </script>
+  </body>
+</html>

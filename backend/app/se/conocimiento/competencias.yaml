@@ -1,54 +1,230 @@
-# Base de conocimientos de competencias (red semántica + rúbricas).
-# Fase 1: esquema con 3 entradas completas. El agente sistema-experto la amplía a ≥ 35.
-# Validación al cargar (Pydantic): ids únicos, `implica`/`relacionadas` apuntan a ids existentes,
-# sin ciclos en `implica`, 3 a 6 conceptos clave por competencia.
-# NOTA Fase 1: `python`, `pruebas`, `unittest`, `jest`, `apis_rest`, `linux`, `docker_compose`,
-# `kubernetes`, `pydantic`, `flask`, `django` y `sql` se referencian pero aún no existen; la Fase 2 los agrega.
+# Base de conocimientos de competencias (red semántica + rúbricas). Fuente: §3.2 de
+# docs/01_ARQUITECTURA_SE.md. Se valida con Pydantic al importar `app.se`:
+#   ids únicos · `area`, `implica` y `relacionadas` apuntan a ids existentes · sin ciclos en
+#   `implica` · 3 a 6 conceptos clave · cada alias (normalizado) pertenece a una sola competencia.
+#
+# Campos opcionales propios del SE:
+#   etiqueta       nombre corto para chips y avisos ("Docker", "AWS"); por defecto, `nombre`.
+#   categoria      tecnico (defecto) | idioma | formacion. La formación no se busca por alias:
+#                  la evalúa R04 con la carrera del CV.
+#   entrevistable  false = no se pregunta en la entrevista (defecto true).
+# `alias_estrictos`: alias cortos con coincidencia exacta y sensible a mayúsculas ("Go").
+# Aliases de conceptos: con 5 o más caracteres valen como prefijo ("aislad" → "aislada");
+# los más cortos exigen la palabra completa (con plural opcional).
 version: 1
 
 areas:
-  apis:       {nombre: "Diseño de APIs REST",          descripcion: "Enrutamiento, tipado y validación"}
-  bd:         {nombre: "Bases de datos relacionales",  descripcion: "SQL, transacciones ACID y bloqueos"}
-  pruebas:    {nombre: "Pruebas automatizadas",        descripcion: "pytest, fixtures, simulación y aislamiento"}
-  despliegue: {nombre: "Contenerización y despliegue", descripcion: "Docker, imágenes y servicios en la nube"}
-  redes:      {nombre: "Redes e infraestructura",      descripcion: "Enrutamiento, servicios y Linux"}
-  seguridad:  {nombre: "Seguridad",                    descripcion: "OWASP, hardening y control de acceso"}
-  lenguajes:  {nombre: "Lenguajes de programación",    descripcion: "Sintaxis, tipos y biblioteca estándar"}
-  frontend:   {nombre: "Frontend",                     descripcion: "HTML, CSS y frameworks de interfaz"}
-  transversales: {nombre: "Competencias transversales", descripcion: "Inglés técnico, metodologías y formación"}
+  apis:          {nombre: "Diseño de APIs REST",          descripcion: "Enrutamiento, tipado y validación"}
+  bd:            {nombre: "Bases de datos relacionales",  descripcion: "SQL, transacciones ACID y bloqueos"}
+  pruebas:       {nombre: "Pruebas automatizadas",        descripcion: "pytest, fixtures, simulación y aislamiento"}
+  despliegue:    {nombre: "Contenerización y despliegue", descripcion: "Docker, imágenes y servicios en la nube"}
+  redes:         {nombre: "Redes e infraestructura",      descripcion: "Enrutamiento, servicios y Linux"}
+  seguridad:     {nombre: "Seguridad",                    descripcion: "OWASP, hardening y control de acceso"}
+  lenguajes:     {nombre: "Lenguajes de programación",    descripcion: "Sintaxis, tipos y biblioteca estándar"}
+  herramientas:  {nombre: "Herramientas de desarrollo",   descripcion: "Git, control de versiones y colaboración"}
+  frontend:      {nombre: "Frontend",                     descripcion: "HTML, CSS y frameworks de interfaz"}
+  transversales: {nombre: "Competencias transversales",   descripcion: "Inglés técnico, metodologías y formación"}
   # "comunicacion" (Comunicación técnica) NO va aquí: se calcula con métricas de habla (§3.9).
 
 competencias:
-  - id: pytest
-    nombre: "Pruebas automatizadas con pytest"
-    area: pruebas
+  # ===================================================================== LENGUAJES
+  - id: python
+    nombre: "Python"
+    area: lenguajes
     peso_base: 1.0
-    aliases: ["pytest", "py.test", "pruebas unitarias", "unit tests", "unit testing", "tests unitarios"]
-    alias_estrictos: []
-    implica: ["python", "pruebas"]
-    relacionadas: ["unittest", "jest"]
+    aliases: ["python", "python3", "python 3"]
     conceptos_clave:
-      - {id: fixtures,        texto: "Fixtures y conftest.py",                    aliases: ["fixture", "conftest"]}
-      - {id: mocking,         texto: "Simulación de dependencias externas",       aliases: ["mock", "monkeypatch", "patch", "stub"]}
-      - {id: casos_limite,    texto: "Casos límite y códigos de error (400/401)", aliases: ["caso límite", "400", "401", "422", "error"]}
-      - {id: unit_vs_integ,   texto: "Diferencia entre unitarias e integración",  aliases: ["integración", "unitaria", "aislad"]}
-      - {id: cliente_pruebas, texto: "TestClient de FastAPI/Starlette",           aliases: ["testclient", "cliente de pruebas"]}
+      - {id: tipos,        texto: "Tipos mutables e inmutables",                aliases: ["mutable", "inmutable", "tupla", "lista", "diccionario"]}
+      - {id: comprension,  texto: "Comprensiones y generadores",                aliases: ["comprension", "list comprehension", "generador", "yield"]}
+      - {id: entornos,     texto: "Entornos virtuales y dependencias",          aliases: ["venv", "virtualenv", "entorno virtual", "pip", "requirements", "poetry", " uv"]}
+      - {id: excepciones,  texto: "Manejo de excepciones",                      aliases: ["try", "except", "excepcion", "raise", "finally"]}
+      - {id: tipado,       texto: "Anotaciones de tipo",                        aliases: ["type hint", "anotacion", "tipado", "mypy", "typing"]}
     preguntas_semilla:
-      - "¿Cómo estructurarías las pruebas para un endpoint crítico de autenticación y qué diferencias ves entre pruebas unitarias e integrales?"
-    guia: "Menciona fixtures de pytest, simulación de la base de datos o servicios externos y cobertura de casos límite (códigos 400 y 401)."
+      - "¿Qué diferencia hay entre una lista y una tupla en Python y cuándo usarías cada una?"
+      - "¿Cómo organizas las dependencias de un proyecto en Python para que otra persona pueda ejecutarlo?"
+    guia: "Habla de mutabilidad, de cuándo conviene una tupla como llave de diccionario y de cómo usas entornos virtuales y un archivo de dependencias."
     consejo_entrevista:
-      titulo: "Fundamentos de calidad"
-      texto: "Aunque no tengas pytest en tu CV, explica cómo validas entradas y menciona la pirámide de pruebas (unitarias, integración, E2E)."
+      titulo: "Bases del lenguaje"
+      texto: "Prepara un ejemplo corto donde hayas usado diccionarios o comprensiones para resolver un problema real de tu proyecto."
     plan_brecha:
-      accion: "Aprende fixtures, monkeypatching y cobertura con pytest-cov."
-      mini_proyecto: "Añade una suite de 25 o más pruebas a tu API escolar con pytest-cov y publica el reporte en el README."
+      accion: "Repasa estructuras de datos, excepciones y anotaciones de tipo con la documentación oficial de Python."
+      mini_proyecto: "Escribe una herramienta de línea de comandos que procese un CSV, con argparse, tipos anotados y manejo de errores."
 
+  - id: javascript
+    nombre: "JavaScript"
+    area: lenguajes
+    peso_base: 0.8
+    aliases: ["javascript", "ecmascript", "es6", "vanilla js"]
+    alias_estrictos: ["JS"]
+    conceptos_clave:
+      - {id: asincronia,  texto: "Promesas y async/await",                    aliases: ["promesa", "promise", "async", "await", "callback"]}
+      - {id: event_loop,  texto: "Ciclo de eventos (event loop)",             aliases: ["event loop", "ciclo de eventos", "cola de tareas", "microtarea"]}
+      - {id: alcance,     texto: "let, const y alcance de variables",         aliases: ["let", "const", "var", "alcance", "scope", "hoisting"]}
+      - {id: igualdad,    texto: "Igualdad estricta y coerción de tipos",     aliases: ["triple igual", "estricta", "coercion", "truthy", "falsy"]}
+    preguntas_semilla:
+      - "¿Cómo funciona async/await en JavaScript y qué pasa con el ciclo de eventos mientras esperas una respuesta de red?"
+    guia: "Explica que async/await es azúcar sobre promesas, que el hilo no se bloquea y cómo manejas errores con try/catch."
+    consejo_entrevista:
+      titulo: "Asincronía en JavaScript"
+      texto: "Si vienes de Python, compara async/await de ambos lenguajes: la idea de no bloquear mientras esperas E/S es la misma."
+    plan_brecha:
+      accion: "Practica promesas, async/await y manejo de errores consumiendo una API pública con fetch."
+      mini_proyecto: "Página que consume una API REST con fetch, muestra estados de carga y error, y está publicada en GitHub Pages."
+
+  - id: typescript
+    nombre: "TypeScript"
+    area: lenguajes
+    peso_base: 0.8
+    aliases: ["typescript"]
+    alias_estrictos: ["TS"]
+    implica: ["javascript"]
+    conceptos_clave:
+      - {id: interfaces, texto: "Interfaces y tipos",                     aliases: ["interface", "type", "tipo"]}
+      - {id: genericos,  texto: "Genéricos",                              aliases: ["generico", "generic"]}
+      - {id: estricto,   texto: "Modo estricto y null/undefined",         aliases: ["strict", "estricto", "undefined", "null"]}
+      - {id: union,      texto: "Uniones y estrechamiento de tipos",      aliases: ["union", "narrowing", "estrechamiento", "typeof"]}
+    preguntas_semilla:
+      - "¿Qué ventajas te da TypeScript sobre JavaScript en un proyecto mediano y cómo modelarías la respuesta de una API?"
+    guia: "Menciona interfaces para las respuestas de la API, el modo estricto y cómo los tipos detectan errores antes de ejecutar."
+    consejo_entrevista:
+      titulo: "Tipado estático"
+      texto: "Relaciona TypeScript con las anotaciones de tipo de Python o con Pydantic: la idea de describir datos con tipos es la misma."
+    plan_brecha:
+      accion: "Migra un proyecto pequeño de JavaScript a TypeScript con strict activado."
+      mini_proyecto: "Cliente tipado para una API REST con interfaces generadas a partir de su esquema OpenAPI."
+
+  - id: java
+    nombre: "Java"
+    area: lenguajes
+    peso_base: 0.7
+    aliases: ["java", "jdk", "jvm", "java 17", "java se"]
+    relacionadas: ["csharp"]
+    conceptos_clave:
+      - {id: poo,          texto: "Clases, interfaces y herencia",           aliases: ["clase", "interfaz", "herencia", "polimorfismo"]}
+      - {id: colecciones,  texto: "Colecciones (List, Map, Set)",            aliases: ["arraylist", "hashmap", "list", "map", "set", "coleccion"]}
+      - {id: excepciones,  texto: "Excepciones verificadas y no verificadas", aliases: ["checked", "unchecked", "excepcion", "throws"]}
+      - {id: jvm,          texto: "JVM y recolector de basura",              aliases: ["jvm", "garbage", "recolector", "bytecode"]}
+    preguntas_semilla:
+      - "¿Qué diferencia hay entre una interfaz y una clase abstracta en Java y cuándo usarías cada una?"
+    guia: "Explica herencia frente a implementación de interfaces, con un ejemplo concreto de tu código."
+    consejo_entrevista:
+      titulo: "Programación orientada a objetos"
+      texto: "Aunque tu lenguaje principal sea otro, prepara un ejemplo de interfaces y polimorfismo: el concepto se pregunta igual en Java."
+    plan_brecha:
+      accion: "Repasa colecciones, excepciones y POO con ejercicios de Java 17."
+      mini_proyecto: "Sistema de biblioteca en consola con clases, interfaces y pruebas con JUnit."
+
+  - id: csharp
+    nombre: "C#"
+    area: lenguajes
+    peso_base: 0.7
+    aliases: ["c#", "c sharp", "csharp"]
+    conceptos_clave:
+      - {id: linq,        texto: "LINQ",                                      aliases: ["linq", "where", "select"]}
+      - {id: async,       texto: "async/await y Task",                        aliases: ["async", "await", "task"]}
+      - {id: tipos_valor, texto: "Tipos por valor y por referencia",          aliases: ["struct", "valor", "referencia"]}
+      - {id: di,          texto: "Inyección de dependencias",                 aliases: ["inyeccion", "dependency injection", "addscoped", "addsingleton"]}
+    preguntas_semilla:
+      - "¿Para qué usas LINQ en C# y qué cuidado tendrías al usarlo contra una base de datos?"
+    guia: "Menciona consultas LINQ, la ejecución diferida y cómo evitar traer más datos de los necesarios."
+    consejo_entrevista:
+      titulo: "Ecosistema .NET"
+      texto: "Si conoces Java, apóyate en las similitudes: clases, interfaces y colecciones se parecen mucho en C#."
+    plan_brecha:
+      accion: "Practica LINQ, async/await e inyección de dependencias con .NET 8."
+      mini_proyecto: "API mínima con ASP.NET Core y Entity Framework Core sobre SQLite, con pruebas xUnit."
+
+  - id: go
+    nombre: "Go"
+    area: lenguajes
+    peso_base: 0.7
+    aliases: ["golang"]
+    alias_estrictos: ["Go"]
+    conceptos_clave:
+      - {id: goroutines, texto: "Goroutines y canales",             aliases: ["goroutine", "canal", "channel", "concurrencia"]}
+      - {id: errores,    texto: "Manejo explícito de errores",      aliases: ["err != nil", "error", "errores"]}
+      - {id: interfaces, texto: "Interfaces implícitas",            aliases: ["interface", "interfaz", "implicita"]}
+      - {id: modulos,    texto: "Módulos y paquetes",               aliases: ["go mod", "modulo", "paquete"]}
+    preguntas_semilla:
+      - "¿Cómo manejarías varias peticiones concurrentes en Go y cómo comunicarías los resultados entre goroutines?"
+    guia: "Habla de goroutines, canales o WaitGroup, y de cómo propagas los errores de cada tarea."
+    consejo_entrevista:
+      titulo: "Concurrencia"
+      texto: "Si no has usado Go, explica cómo resolverías la concurrencia en tu lenguaje (hilos, async) y compáralo con goroutines."
+    plan_brecha:
+      accion: "Completa el Tour of Go y practica goroutines, canales y manejo de errores."
+      mini_proyecto: "Verificador concurrente de URLs en Go que reporte el estado de cada sitio en un archivo JSON."
+
+  - id: php
+    nombre: "PHP"
+    area: lenguajes
+    peso_base: 0.6
+    aliases: ["php", "php 8"]
+    conceptos_clave:
+      - {id: composer,   texto: "Composer y autoload",                    aliases: ["composer", "autoload", "psr"]}
+      - {id: pdo,        texto: "PDO y consultas preparadas",             aliases: ["pdo", "prepared", "preparada", "bind"]}
+      - {id: sesiones,   texto: "Sesiones y cookies",                     aliases: ["session", "sesion", "cookie"]}
+      - {id: tipos,      texto: "Tipado estricto en PHP 8",               aliases: ["strict_types", "tipado", "declare"]}
+    preguntas_semilla:
+      - "¿Cómo evitas una inyección SQL en PHP al consultar la base de datos?"
+    guia: "Explica PDO con consultas preparadas y parámetros enlazados en lugar de concatenar cadenas."
+    consejo_entrevista:
+      titulo: "PHP moderno"
+      texto: "Muestra que conoces PHP 8: tipado, Composer y consultas preparadas, no solo scripts mezclados con HTML."
+    plan_brecha:
+      accion: "Repasa PHP 8 con Composer, PDO y tipado estricto."
+      mini_proyecto: "CRUD en PHP con PDO, consultas preparadas y validación de formularios del lado del servidor."
+
+  - id: sql
+    nombre: "SQL"
+    area: bd
+    peso_base: 0.9
+    aliases: ["sql", "t-sql", "pl/sql", "consultas sql", "lenguaje sql"]
+    conceptos_clave:
+      - {id: joins,         texto: "JOINs entre tablas",                    aliases: ["join", "inner", "left join"]}
+      - {id: agregacion,    texto: "GROUP BY y funciones de agregación",    aliases: ["group by", "count", "sum", "having", "agrega"]}
+      - {id: indices,       texto: "Índices y rendimiento",                 aliases: ["indice", "index", "explain"]}
+      - {id: transacciones, texto: "Transacciones",                         aliases: ["transaccion", "commit", "rollback", "acid"]}
+      - {id: subconsultas,  texto: "Subconsultas",                          aliases: ["subconsulta", "subquery", "exists", "with"]}
+    preguntas_semilla:
+      - "Si tienes una tabla de pedidos y otra de clientes, ¿cómo obtendrías los cinco clientes que más han comprado este mes?"
+    guia: "Describe un JOIN entre clientes y pedidos, GROUP BY con SUM, ORDER BY y LIMIT, y menciona qué índice ayudaría."
+    consejo_entrevista:
+      titulo: "Consultas SQL"
+      texto: "Practica en voz alta una consulta con JOIN y GROUP BY: es de las preguntas más frecuentes en entrevistas junior."
+    plan_brecha:
+      accion: "Resuelve 30 ejercicios de SQL con JOIN, GROUP BY y subconsultas en una base de datos de ejemplo."
+      mini_proyecto: "Reporte de ventas en SQL puro sobre un esquema de tienda, con vistas e índices justificados en el README."
+
+  - id: bash
+    nombre: "Bash y scripting de shell"
+    etiqueta: "Bash"
+    area: redes
+    peso_base: 0.6
+    aliases: ["bash", "shell scripting", "scripts de shell", "scripting en bash", "zsh", "shell"]
+    implica: ["linux"]
+    conceptos_clave:
+      - {id: tuberias,   texto: "Tuberías y redirecciones",           aliases: ["pipe", "tuberia", "redireccion", "grep", "awk"]}
+      - {id: variables,  texto: "Variables y comillas",               aliases: ["variable", "comillas", "export"]}
+      - {id: salida,     texto: "Códigos de salida y set -e",         aliases: ["exit", "codigo de salida", "set -e"]}
+      - {id: cron,       texto: "Automatización con cron",            aliases: ["cron", "crontab", "programad"]}
+    preguntas_semilla:
+      - "¿Cómo escribirías un script que respalde una carpeta cada noche y te avise si falla?"
+    guia: "Menciona tar o rsync, cron para programarlo, la revisión del código de salida y un registro de errores."
+    consejo_entrevista:
+      titulo: "Automatización"
+      texto: "Prepara un ejemplo de una tarea repetitiva que hayas automatizado con un script, aunque sea pequeña."
+    plan_brecha:
+      accion: "Practica tuberías, redirecciones, variables y cron en una máquina virtual con Linux."
+      mini_proyecto: "Script de respaldo con rotación de archivos, registro de errores y ejecución programada con cron."
+
+  # ===================================================================== BACKEND
   - id: fastapi
-    nombre: "FastAPI"
+    nombre: "Desarrollo de APIs con FastAPI"
+    etiqueta: "FastAPI"
     area: apis
     peso_base: 1.0
     aliases: ["fastapi", "fast api"]
-    alias_estrictos: []
     implica: ["python", "apis_rest", "pydantic"]
     relacionadas: ["flask", "django"]
     conceptos_clave:
@@ -59,6 +235,7 @@ competencias:
       - {id: openapi,      texto: "Documentación automática OpenAPI",             aliases: ["openapi", "swagger", "/docs"]}
     preguntas_semilla:
       - "En tu proyecto con FastAPI, ¿cómo validabas los datos de entrada y cómo manejabas los errores de un endpoint?"
+      - "¿Para qué sirve Depends en FastAPI y cómo lo usarías para la sesión de base de datos?"
     guia: "Explica los modelos Pydantic para validar, el uso de Depends para la sesión de base de datos o la autenticación y qué códigos de estado devuelves en cada error."
     consejo_entrevista:
       titulo: "APIs con tipado"
@@ -67,20 +244,513 @@ competencias:
       accion: "Construye un CRUD con FastAPI, Pydantic v2 y Depends para la sesión de base de datos."
       mini_proyecto: "API de inventario con FastAPI, PostgreSQL y autenticación JWT, documentada en /docs y con pruebas."
 
+  - id: pydantic
+    nombre: "Validación de datos con Pydantic"
+    etiqueta: "Pydantic"
+    area: apis
+    peso_base: 0.7
+    aliases: ["pydantic", "pydantic v2"]
+    implica: ["python"]
+    conceptos_clave:
+      - {id: modelos,     texto: "Modelos con BaseModel",                 aliases: ["basemodel", "modelo", "campo"]}
+      - {id: validadores, texto: "Validadores personalizados",            aliases: ["validator", "validador", "field_validator"]}
+      - {id: serializar,  texto: "Serialización a JSON",                  aliases: ["model_dump", "json", "serializ"]}
+      - {id: errores,     texto: "Errores de validación",                 aliases: ["validationerror", "422", "error de validacion"]}
+    preguntas_semilla:
+      - "¿Cómo validarías con Pydantic que un correo y una fecha de nacimiento sean correctos antes de guardar un usuario?"
+    guia: "Menciona tipos como EmailStr, validadores de campo y qué respuesta recibe el cliente si los datos no son válidos."
+    consejo_entrevista:
+      titulo: "Validación de entrada"
+      texto: "Explica por qué validas en el borde de la API y qué devuelves cuando los datos llegan mal."
+    plan_brecha:
+      accion: "Practica modelos anidados, validadores y configuración con Pydantic v2."
+      mini_proyecto: "Validador de archivos CSV con Pydantic que genere un reporte de filas inválidas."
+
+  - id: django
+    nombre: "Django"
+    area: apis
+    peso_base: 0.8
+    aliases: ["django", "django rest framework", "drf"]
+    implica: ["python"]
+    relacionadas: ["flask", "laravel"]
+    conceptos_clave:
+      - {id: orm,         texto: "ORM y migraciones",                  aliases: ["orm", "migracion", "makemigrations", "queryset"]}
+      - {id: mvt,         texto: "Modelos, vistas y plantillas",       aliases: ["vista", "view", "template", "plantilla", "urls"]}
+      - {id: admin,       texto: "Panel de administración",           aliases: ["admin"]}
+      - {id: serializers, texto: "Serializers de DRF",                 aliases: ["serializer", "viewset", "drf"]}
+      - {id: n_mas_uno,   texto: "Consultas N+1 y select_related",     aliases: ["select_related", "prefetch", "n+1"]}
+    preguntas_semilla:
+      - "¿Cómo detectarías y resolverías un problema de consultas N+1 en una vista de Django?"
+    guia: "Explica qué es el N+1, cómo lo ves con django-debug-toolbar o el log de consultas y cómo lo resuelves con select_related o prefetch_related."
+    consejo_entrevista:
+      titulo: "Frameworks completos"
+      texto: "Si vienes de FastAPI o Flask, compara: Django trae ORM, admin y migraciones integrados."
+    plan_brecha:
+      accion: "Sigue el tutorial oficial de Django y agrega Django REST Framework."
+      mini_proyecto: "API de reservas con Django REST Framework, autenticación por token y pruebas."
+
+  - id: flask
+    nombre: "Flask"
+    area: apis
+    peso_base: 0.7
+    aliases: ["flask"]
+    implica: ["python"]
+    conceptos_clave:
+      - {id: rutas,       texto: "Rutas y blueprints",                 aliases: ["ruta", "route", "blueprint"]}
+      - {id: contexto,    texto: "Contexto de petición y aplicación",  aliases: ["request", "contexto"]}
+      - {id: extensiones, texto: "Extensiones (SQLAlchemy, Login)",    aliases: ["extension", "flask-sqlalchemy", "flask-login"]}
+      - {id: fabrica,     texto: "Fábrica de aplicación",              aliases: ["create_app", "fabrica", "factory"]}
+    preguntas_semilla:
+      - "¿Cómo organizarías una aplicación Flask que crece de un archivo a varios módulos?"
+    guia: "Habla de blueprints, la fábrica de aplicación con create_app y la configuración por entorno."
+    consejo_entrevista:
+      titulo: "Microframeworks"
+      texto: "Explica qué te da Flask y qué tienes que agregar tú (validación, ORM) en comparación con un framework completo."
+    plan_brecha:
+      accion: "Reorganiza una app Flask con blueprints y fábrica de aplicación."
+      mini_proyecto: "API de notas con Flask, blueprints, Flask-SQLAlchemy y pruebas con pytest."
+
+  - id: express
+    nombre: "Node.js y Express"
+    etiqueta: "Node.js"
+    area: apis
+    peso_base: 0.8
+    aliases: ["node.js", "nodejs", "node", "express", "express.js", "expressjs"]
+    implica: ["javascript", "apis_rest"]
+    relacionadas: ["flask"]
+    conceptos_clave:
+      - {id: middleware, texto: "Middleware",                         aliases: ["middleware", "next"]}
+      - {id: rutas,      texto: "Enrutador y parámetros",             aliases: ["router", "ruta", "req.params", "parametro"]}
+      - {id: async,      texto: "Asincronía y manejo de errores",     aliases: ["async", "await", "promesa", "error"]}
+      - {id: npm,        texto: "npm y package.json",                 aliases: ["npm", "package.json", "dependencia"]}
+    preguntas_semilla:
+      - "¿Qué es un middleware en Express y cómo lo usarías para validar un token en ciertas rutas?"
+    guia: "Explica la cadena de middlewares con next(), el orden en que se registran y cómo responder 401 si el token no es válido."
+    consejo_entrevista:
+      titulo: "Backend con JavaScript"
+      texto: "Compara el middleware de Express con las dependencias de FastAPI o los decoradores de Flask."
+    plan_brecha:
+      accion: "Construye una API con Express, middlewares de validación y manejo centralizado de errores."
+      mini_proyecto: "API de tareas con Express, validación con zod y pruebas con Jest y supertest."
+
+  - id: spring
+    nombre: "Spring Boot"
+    area: apis
+    peso_base: 0.7
+    aliases: ["spring", "spring boot", "springboot", "spring framework"]
+    implica: ["java", "apis_rest"]
+    relacionadas: ["dotnet"]
+    conceptos_clave:
+      - {id: ioc,         texto: "Inversión de control e inyección",   aliases: ["inyeccion", "autowired", "bean", "ioc"]}
+      - {id: anotaciones, texto: "Controladores y anotaciones",        aliases: ["restcontroller", "getmapping", "anotacion"]}
+      - {id: jpa,         texto: "Spring Data JPA",                    aliases: ["jpa", "repository", "hibernate", "entity"]}
+      - {id: perfiles,    texto: "Configuración y perfiles",           aliases: ["application.properties", "perfil", "profile", "yml"]}
+    preguntas_semilla:
+      - "¿Qué hace la inyección de dependencias en Spring Boot y por qué facilita las pruebas?"
+    guia: "Explica los beans, la inyección por constructor y cómo sustituyes un repositorio por un mock en las pruebas."
+    consejo_entrevista:
+      titulo: "Ecosistema Spring"
+      texto: "Si no has usado Spring, explica inyección de dependencias con el framework que conozcas: es el concepto central."
+    plan_brecha:
+      accion: "Sigue la guía oficial de Spring Boot con Spring Web y Spring Data JPA."
+      mini_proyecto: "API de préstamos de libros con Spring Boot, JPA sobre PostgreSQL y pruebas con JUnit."
+
+  - id: laravel
+    nombre: "Laravel"
+    area: apis
+    peso_base: 0.6
+    aliases: ["laravel", "eloquent"]
+    implica: ["php"]
+    conceptos_clave:
+      - {id: eloquent,    texto: "Eloquent ORM",                       aliases: ["eloquent", "modelo", "relacion"]}
+      - {id: migraciones, texto: "Migraciones y seeders",              aliases: ["migracion", "migration", "seeder"]}
+      - {id: middleware,  texto: "Middleware y autenticación",         aliases: ["middleware", "sanctum", "auth"]}
+      - {id: artisan,     texto: "Artisan y colas",                    aliases: ["artisan", "queue", "cola", "job"]}
+    preguntas_semilla:
+      - "¿Cómo definirías en Laravel una relación uno a muchos entre usuarios y pedidos y cómo evitarías consultas de más?"
+    guia: "Menciona hasMany y belongsTo en Eloquent y la carga anticipada con with() para evitar el N+1."
+    consejo_entrevista:
+      titulo: "Frameworks MVC"
+      texto: "Relaciona Laravel con el framework que conozcas: rutas, controladores, ORM y migraciones existen en todos."
+    plan_brecha:
+      accion: "Practica Eloquent, migraciones y Sanctum en un proyecto Laravel."
+      mini_proyecto: "API de pedidos con Laravel, Sanctum para tokens y pruebas de funcionalidad."
+
+  - id: dotnet
+    nombre: ".NET y ASP.NET Core"
+    etiqueta: ".NET"
+    area: apis
+    peso_base: 0.7
+    aliases: [".net", "dotnet", "asp.net", "asp.net core", ".net core", "net core"]
+    implica: ["csharp"]
+    conceptos_clave:
+      - {id: controladores, texto: "Controladores y Minimal APIs",       aliases: ["controller", "controlador", "minimal api", "mapget"]}
+      - {id: ef,            texto: "Entity Framework Core",              aliases: ["entity framework", "ef core", "dbcontext", "migracion"]}
+      - {id: di,            texto: "Inyección de dependencias",          aliases: ["inyeccion", "addscoped", "servicio"]}
+      - {id: config,        texto: "Configuración y appsettings",        aliases: ["appsettings", "configuracion", "options"]}
+    preguntas_semilla:
+      - "¿Cómo estructurarías una API en ASP.NET Core con Entity Framework y dónde validarías los datos?"
+    guia: "Habla de controladores o Minimal APIs, del DbContext inyectado, de migraciones y de validación con DataAnnotations."
+    consejo_entrevista:
+      titulo: "Ecosistema .NET"
+      texto: "Relaciona ASP.NET Core con Spring o FastAPI: inyección de dependencias, ORM y validación son equivalentes."
+    plan_brecha:
+      accion: "Completa el tutorial de Minimal APIs con Entity Framework Core."
+      mini_proyecto: "API de citas médicas con ASP.NET Core, EF Core sobre SQL Server o SQLite y pruebas xUnit."
+
+  - id: apis_rest
+    nombre: "Diseño de APIs REST"
+    etiqueta: "APIs REST"
+    area: apis
+    peso_base: 1.0
+    aliases: ["api rest", "apis rest", "rest api", "rest apis", "restful", "api restful", "apis restful",
+              "rest", "servicios rest", "endpoints rest", "servicios web", "web services"]
+    relacionadas: ["graphql"]
+    conceptos_clave:
+      - {id: verbos,      texto: "Verbos HTTP e idempotencia",          aliases: ["get", "post", "put", "patch", "delete", "idempoten"]}
+      - {id: codigos,     texto: "Códigos de estado",                   aliases: ["200", "201", "400", "401", "404", "500", "codigo de estado"]}
+      - {id: recursos,    texto: "Recursos y rutas con sustantivos",    aliases: ["recurso", "sustantivo", "/usuarios", "endpoint"]}
+      - {id: paginacion,  texto: "Paginación y filtros",                aliases: ["paginacion", "limit", "offset", "filtro", "cursor"]}
+      - {id: versionado,  texto: "Versionado de la API",                aliases: ["version", "/v1", "versionado"]}
+    preguntas_semilla:
+      - "¿Cómo diseñarías los endpoints de una API para gestionar pedidos y qué códigos de estado devolverías?"
+      - "¿Qué diferencia hay entre PUT y PATCH y qué significa que un método sea idempotente?"
+    guia: "Usa recursos con sustantivos (/pedidos/{id}), el verbo correcto para cada operación, 201 al crear, 404 si no existe y paginación en los listados."
+    consejo_entrevista:
+      titulo: "Diseño de endpoints"
+      texto: "Ten a la mano un endpoint de tu proyecto y explica su ruta, verbo, cuerpo y códigos de respuesta."
+    plan_brecha:
+      accion: "Estudia una guía de diseño REST (verbos, códigos, paginación) y revisa tus endpoints con ella."
+      mini_proyecto: "Rediseña la API de tu proyecto escolar con rutas REST, paginación y respuestas de error uniformes."
+
+  - id: graphql
+    nombre: "GraphQL"
+    area: apis
+    peso_base: 0.5
+    aliases: ["graphql"]
+    conceptos_clave:
+      - {id: esquema,     texto: "Esquema y tipos",                     aliases: ["schema", "esquema", "tipo"]}
+      - {id: resolvers,   texto: "Resolvers",                           aliases: ["resolver"]}
+      - {id: mutaciones,  texto: "Consultas y mutaciones",              aliases: ["query", "mutation", "mutacion"]}
+      - {id: n_mas_uno,   texto: "Problema N+1 y DataLoader",           aliases: ["dataloader", "n+1", "lotes"]}
+    preguntas_semilla:
+      - "¿En qué caso elegirías GraphQL en lugar de REST y qué problema de rendimiento tendrías que vigilar?"
+    guia: "Compara la flexibilidad de las consultas con el costo de los resolvers y menciona el N+1 y DataLoader."
+    consejo_entrevista:
+      titulo: "Alternativas a REST"
+      texto: "Explica cuándo un cliente necesita pedir solo ciertos campos y cómo lo resuelve GraphQL frente a REST."
+    plan_brecha:
+      accion: "Construye un esquema GraphQL con consultas, mutaciones y DataLoader."
+      mini_proyecto: "API GraphQL de un catálogo de cursos con Strawberry o Apollo Server."
+
+  - id: autenticacion
+    nombre: "Autenticación y autorización (JWT/OAuth)"
+    etiqueta: "JWT/OAuth"
+    area: seguridad
+    peso_base: 0.9
+    aliases: ["jwt", "json web token", "oauth", "oauth2", "oauth 2.0", "autenticacion", "autorizacion",
+              "openid connect", "sso", "control de acceso"]
+    relacionadas: ["owasp"]
+    conceptos_clave:
+      - {id: hash,      texto: "Contraseñas con hash (bcrypt/argon2)",       aliases: ["bcrypt", "argon", "hash", "sal", "salt"]}
+      - {id: jwt,       texto: "Estructura y firma de un JWT",               aliases: ["jwt", "firma", "payload", "header", "token"]}
+      - {id: expiracion,texto: "Expiración y refresh tokens",                aliases: ["expira", "refresh", "exp", "caducidad"]}
+      - {id: roles,     texto: "Roles y permisos (autorización)",            aliases: ["rol", "roles", "permiso", "autoriza"]}
+      - {id: transporte,texto: "Transporte seguro (HTTPS, cookies HttpOnly)", aliases: ["https", "httponly", "cookie", "tls"]}
+    preguntas_semilla:
+      - "¿Cómo implementarías el inicio de sesión de una API con JWT y cómo guardarías las contraseñas?"
+    guia: "Menciona hash con bcrypt o argon2, la firma y expiración del token, refresh tokens y la diferencia entre autenticar y autorizar."
+    consejo_entrevista:
+      titulo: "Seguridad en APIs"
+      texto: "Explica la diferencia entre autenticación y autorización con un ejemplo de roles de tu proyecto."
+    plan_brecha:
+      accion: "Implementa registro e inicio de sesión con hash de contraseñas, JWT con expiración y roles."
+      mini_proyecto: "Módulo de autenticación con JWT y refresh tokens para tu API, con pruebas de los casos 401 y 403."
+
+  # ===================================================================== DATOS
+  - id: postgresql
+    nombre: "Modelado de bases de datos relacionales (PostgreSQL)"
+    etiqueta: "PostgreSQL"
+    area: bd
+    peso_base: 1.0
+    aliases: ["postgresql", "postgres", "postgre sql", "psql", "pgsql"]
+    implica: ["sql"]
+    relacionadas: ["mysql", "sqlite"]
+    conceptos_clave:
+      - {id: transacciones, texto: "Transacciones ACID",                 aliases: ["transaccion", "acid", "commit", "rollback"]}
+      - {id: indices,       texto: "Índices y EXPLAIN",                  aliases: ["indice", "index", "explain", "b-tree"]}
+      - {id: restricciones, texto: "Llaves y restricciones",             aliases: ["llave foranea", "foreign key", "primary key", "unique", "restriccion"]}
+      - {id: bloqueos,      texto: "Bloqueos y concurrencia",            aliases: ["bloqueo", "lock", "concurren", "aislamiento"]}
+      - {id: jsonb,         texto: "Tipos avanzados (JSONB, arreglos)",  aliases: ["jsonb", "json", "array"]}
+    preguntas_semilla:
+      - "¿Cómo garantizarías en PostgreSQL que dos personas no compren el último producto del inventario al mismo tiempo?"
+      - "Una consulta en PostgreSQL tarda mucho; ¿qué pasos seguirías para encontrar la causa?"
+    guia: "Habla de transacciones, SELECT … FOR UPDATE o una restricción CHECK, y de cómo usar EXPLAIN ANALYZE e índices para diagnosticar la lentitud."
+    consejo_entrevista:
+      titulo: "Bases de datos relacionales"
+      texto: "Si usaste MySQL u otra base, explica transacciones e índices: los conceptos son los mismos en PostgreSQL."
+    plan_brecha:
+      accion: "Practica transacciones, índices y EXPLAIN ANALYZE en PostgreSQL con un conjunto de datos grande."
+      mini_proyecto: "Esquema de inventario en PostgreSQL con restricciones, índices justificados y un script de carga de datos."
+
+  - id: mysql
+    nombre: "MySQL / MariaDB"
+    etiqueta: "MySQL"
+    area: bd
+    peso_base: 0.8
+    aliases: ["mysql", "mariadb", "my sql"]
+    implica: ["sql"]
+    relacionadas: ["sqlite"]
+    conceptos_clave:
+      - {id: motores,       texto: "Motores de almacenamiento (InnoDB)", aliases: ["innodb", "myisam", "motor"]}
+      - {id: indices,       texto: "Índices y EXPLAIN",                  aliases: ["indice", "index", "explain"]}
+      - {id: transacciones, texto: "Transacciones",                      aliases: ["transaccion", "commit", "rollback"]}
+      - {id: respaldo,      texto: "Respaldos con mysqldump",            aliases: ["mysqldump", "respaldo", "backup"]}
+    preguntas_semilla:
+      - "¿Por qué en MySQL se recomienda InnoDB y cómo respaldarías una base de datos en producción?"
+    guia: "Menciona transacciones y llaves foráneas en InnoDB, y respaldos con mysqldump o réplicas."
+    consejo_entrevista:
+      titulo: "Bases de datos relacionales"
+      texto: "Si conoces PostgreSQL, explica las diferencias principales y lo que se mantiene igual: SQL, índices y transacciones."
+    plan_brecha:
+      accion: "Practica índices, transacciones y respaldos en MySQL 8."
+      mini_proyecto: "Base de datos de una biblioteca en MySQL con procedimientos de respaldo documentados."
+
+  - id: sqlite
+    nombre: "SQLite"
+    area: bd
+    peso_base: 0.5
+    aliases: ["sqlite", "sqlite3"]
+    implica: ["sql"]
+    conceptos_clave:
+      - {id: embebida,     texto: "Base de datos embebida en un archivo",   aliases: ["archivo", "embebid", "sin servidor"]}
+      - {id: concurrencia, texto: "Límites de escritura concurrente",       aliases: ["concurren", "bloqueo", "wal"]}
+      - {id: uso,          texto: "Cuándo usarla (pruebas, apps locales)",  aliases: ["prueba", "local", "movil", "prototipo"]}
+    preguntas_semilla:
+      - "¿En qué casos usarías SQLite y en cuáles preferirías un servidor como PostgreSQL?"
+    guia: "Compara la simplicidad de un archivo con los límites de escritura concurrente y menciona su uso en pruebas."
+    consejo_entrevista:
+      titulo: "Elección de base de datos"
+      texto: "Justifica tus elecciones: por qué SQLite en un prototipo y por qué un servidor en producción."
+    plan_brecha:
+      accion: "Compara SQLite y PostgreSQL con la misma aplicación y documenta las diferencias."
+      mini_proyecto: "Aplicación de notas que use SQLite en pruebas y PostgreSQL en producción con el mismo ORM."
+
+  - id: mongodb
+    nombre: "MongoDB"
+    area: bd
+    peso_base: 0.6
+    aliases: ["mongodb", "mongo", "mongoose"]
+    relacionadas: ["redis"]
+    conceptos_clave:
+      - {id: documentos,  texto: "Documentos y colecciones",              aliases: ["documento", "coleccion", "bson"]}
+      - {id: modelado,    texto: "Embeber o referenciar",                 aliases: ["embeb", "referencia", "desnormaliz"]}
+      - {id: indices,     texto: "Índices",                               aliases: ["indice", "index"]}
+      - {id: agregacion,  texto: "Pipeline de agregación",                aliases: ["aggregate", "agregacion", "pipeline", "$group", "$match"]}
+    preguntas_semilla:
+      - "¿Cuándo embeberías un documento dentro de otro en MongoDB y cuándo usarías una referencia?"
+    guia: "Explica que embebes datos que se leen juntos y no crecen sin límite, y referencias cuando se comparten o crecen mucho."
+    consejo_entrevista:
+      titulo: "Bases NoSQL"
+      texto: "Compara el modelado de documentos con el relacional que ya conoces: qué ganas y qué pierdes."
+    plan_brecha:
+      accion: "Practica modelado de documentos, índices y el pipeline de agregación."
+      mini_proyecto: "API de comentarios con MongoDB que use agregaciones para estadísticas por publicación."
+
+  - id: redis
+    nombre: "Redis"
+    area: bd
+    peso_base: 0.6
+    aliases: ["redis"]
+    conceptos_clave:
+      - {id: cache,       texto: "Caché e invalidación",                  aliases: ["cache", "invalida"]}
+      - {id: ttl,         texto: "Expiración con TTL",                    aliases: ["ttl", "expire", "expira"]}
+      - {id: estructuras, texto: "Estructuras (hash, listas, sets)",      aliases: ["hash", "lista", "set", "sorted set"]}
+      - {id: pubsub,      texto: "Pub/Sub y colas",                       aliases: ["pub/sub", "pubsub", "cola", "queue"]}
+    preguntas_semilla:
+      - "¿Cómo usarías Redis como caché de una consulta lenta y cómo evitarías mostrar datos viejos?"
+    guia: "Habla del patrón cache-aside, del TTL y de invalidar la llave cuando el dato cambia."
+    consejo_entrevista:
+      titulo: "Caché"
+      texto: "Explica qué consulta de tu proyecto pondrías en caché y cuánto tiempo, aunque no hayas usado Redis."
+    plan_brecha:
+      accion: "Implementa el patrón cache-aside con TTL e invalidación en una API."
+      mini_proyecto: "Caché con Redis para un endpoint lento de tu API, con medición del tiempo antes y después."
+
+  - id: sqlalchemy
+    nombre: "ORM con SQLAlchemy"
+    etiqueta: "SQLAlchemy"
+    area: bd
+    peso_base: 0.8
+    aliases: ["sqlalchemy", "sql alchemy", "alembic"]
+    implica: ["sql", "python"]
+    conceptos_clave:
+      - {id: sesion,      texto: "Sesión y unidad de trabajo",             aliases: ["session", "sesion", "commit", "unidad de trabajo"]}
+      - {id: relaciones,  texto: "Relaciones entre modelos",               aliases: ["relationship", "relacion", "foreignkey", "llave foranea"]}
+      - {id: carga,       texto: "Carga diferida y N+1",                   aliases: ["lazy", "joinedload", "selectinload", "n+1", "diferida"]}
+      - {id: migraciones, texto: "Migraciones con Alembic",                aliases: ["alembic", "migracion"]}
+    preguntas_semilla:
+      - "En SQLAlchemy, ¿qué es la sesión y cómo evitarías el problema de consultas N+1 al cargar relaciones?"
+    guia: "Explica la sesión como unidad de trabajo, cuándo haces commit y el uso de joinedload o selectinload."
+    consejo_entrevista:
+      titulo: "Acceso a datos"
+      texto: "Prepárate para explicar qué SQL genera tu ORM: los entrevistadores revisan que no lo uses como caja negra."
+    plan_brecha:
+      accion: "Practica relaciones, estrategias de carga y migraciones con Alembic."
+      mini_proyecto: "Agrega migraciones con Alembic y pruebas de repositorio a tu API escolar."
+
+  - id: modelado_relacional
+    nombre: "Modelado relacional y normalización"
+    etiqueta: "Modelado relacional"
+    area: bd
+    peso_base: 0.8
+    aliases: ["modelado relacional", "bases de datos relacionales", "base de datos relacional", "modelo relacional",
+              "normalizacion", "modelo entidad relacion", "entidad relacion", "esquemas relacionales", "diagrama er"]
+    implica: ["sql"]
+    conceptos_clave:
+      - {id: formas,      texto: "Formas normales",                        aliases: ["forma normal", "normaliz", "1fn", "2fn", "3fn"]}
+      - {id: llaves,      texto: "Llaves primarias y foráneas",            aliases: ["llave primaria", "llave foranea", "primary key", "foreign key"]}
+      - {id: cardinalidad,texto: "Cardinalidad (1:N, N:M)",                aliases: ["uno a muchos", "muchos a muchos", "cardinalidad", "tabla intermedia"]}
+      - {id: integridad,  texto: "Integridad referencial",                 aliases: ["integridad", "cascada", "restriccion"]}
+    preguntas_semilla:
+      - "¿Cómo modelarías alumnos, materias e inscripciones en tablas relacionales?"
+    guia: "Identifica la relación muchos a muchos, la tabla intermedia de inscripciones con sus llaves foráneas y las restricciones de unicidad."
+    consejo_entrevista:
+      titulo: "Modelado de datos"
+      texto: "Dibuja mentalmente el diagrama entidad-relación de tu proyecto y explícalo tabla por tabla."
+    plan_brecha:
+      accion: "Repasa formas normales y modelado entidad-relación con ejercicios de casos reales."
+      mini_proyecto: "Diagrama ER y esquema SQL de un sistema de reservas, con la justificación de cada tabla en el README."
+
+  # ===================================================================== CALIDAD
+  - id: pytest
+    nombre: "Pruebas unitarias automatizadas (pytest)"
+    etiqueta: "pytest"
+    area: pruebas
+    peso_base: 1.0
+    aliases: ["pytest", "py.test", "pytest-cov", "pruebas unitarias", "unit tests", "unit testing", "tests unitarios"]
+    implica: ["python", "pruebas"]
+    relacionadas: ["unittest", "jest"]
+    conceptos_clave:
+      - {id: fixtures,        texto: "Fixtures y conftest.py",                    aliases: ["fixture", "conftest"]}
+      - {id: mocking,         texto: "Simulación de dependencias externas",       aliases: ["mock", "monkeypatch", "patch", "stub"]}
+      - {id: casos_limite,    texto: "Casos límite y códigos de error (400/401)", aliases: ["caso límite", "400", "401", "422", "error"]}
+      - {id: unit_vs_integ,   texto: "Diferencia entre unitarias e integración",  aliases: ["integración", "unitaria", "aislad"]}
+      - {id: cliente_pruebas, texto: "TestClient de FastAPI/Starlette",           aliases: ["testclient", "cliente de pruebas"]}
+    preguntas_semilla:
+      - "¿Cómo estructurarías las pruebas para un endpoint crítico de autenticación y qué diferencias ves entre pruebas unitarias e integrales?"
+      - "¿Para qué sirven las fixtures de pytest y cómo aislarías la base de datos en tus pruebas?"
+    guia: "Menciona fixtures de pytest, simulación de la base de datos o servicios externos y cobertura de casos límite (códigos 400 y 401)."
+    consejo_entrevista:
+      titulo: "Fundamentos de calidad"
+      texto: "Aunque no tengas pytest en tu CV, explica cómo validas entradas y menciona la pirámide de pruebas (unitarias, integración, E2E)."
+    plan_brecha:
+      accion: "Aprende fixtures, monkeypatching y cobertura con pytest-cov."
+      mini_proyecto: "Añade una suite de 25 o más pruebas a tu API escolar con pytest-cov y publica el reporte en el README."
+
+  - id: pruebas
+    nombre: "Pruebas de software (unitarias e integración)"
+    etiqueta: "Pruebas de software"
+    area: pruebas
+    peso_base: 0.9
+    aliases: ["pruebas automatizadas", "pruebas de integracion", "pruebas de software", "testing", "tdd",
+              "pruebas e2e", "pruebas end to end", "pruebas funcionales", "qa"]
+    conceptos_clave:
+      - {id: piramide,   texto: "Pirámide de pruebas",                       aliases: ["piramide", "unitaria", "integracion", "e2e", "end to end"]}
+      - {id: aislamiento,texto: "Aislamiento y dobles de prueba",            aliases: ["mock", "stub", "doble", "aislad", "fake"]}
+      - {id: aaa,        texto: "Estructura arrange-act-assert",              aliases: ["arrange", "assert", "preparar", "verificar"]}
+      - {id: cobertura,  texto: "Cobertura y casos límite",                   aliases: ["cobertura", "coverage", "caso limite", "borde"]}
+      - {id: regresion,  texto: "Pruebas de regresión en CI",                 aliases: ["regresion", "ci", "pipeline", "automatic"]}
+    preguntas_semilla:
+      - "¿Qué diferencia hay entre una prueba unitaria y una de integración, y cuántas de cada una escribirías para una API?"
+    guia: "Explica la pirámide de pruebas, el aislamiento con dobles de prueba y por qué las pruebas deben correr en cada cambio."
+    consejo_entrevista:
+      titulo: "Cultura de pruebas"
+      texto: "Cuenta cómo verificabas que tu código funcionaba (aunque fuera a mano) y cómo lo automatizarías."
+    plan_brecha:
+      accion: "Estudia la pirámide de pruebas y escribe pruebas unitarias y de integración para un mismo módulo."
+      mini_proyecto: "Suite de pruebas unitarias e integración para un servicio con base de datos, ejecutada en GitHub Actions."
+
+  - id: unittest
+    nombre: "unittest de Python"
+    etiqueta: "unittest"
+    area: pruebas
+    peso_base: 0.6
+    aliases: ["unittest", "unittest.mock"]
+    implica: ["python", "pruebas"]
+    conceptos_clave:
+      - {id: testcase,  texto: "Clases TestCase y aserciones",            aliases: ["testcase", "assertequal", "asercion"]}
+      - {id: setup,     texto: "setUp y tearDown",                        aliases: ["setup", "teardown"]}
+      - {id: mock,      texto: "unittest.mock",                           aliases: ["mock", "patch", "magicmock"]}
+    preguntas_semilla:
+      - "¿Cómo probarías con unittest una función que llama a un servicio externo sin depender de la red?"
+    guia: "Menciona unittest.mock.patch para sustituir la llamada externa y aserciones sobre lo que recibió el mock."
+    consejo_entrevista:
+      titulo: "Pruebas en Python"
+      texto: "Si conoces pytest, explica que unittest es la biblioteca estándar y que pytest también ejecuta esas pruebas."
+    plan_brecha:
+      accion: "Escribe pruebas con unittest y unittest.mock para un módulo con dependencias externas."
+      mini_proyecto: "Cliente de una API pública con pruebas unittest que simulen las respuestas HTTP."
+
+  - id: jest
+    nombre: "Pruebas con Jest"
+    etiqueta: "Jest"
+    area: pruebas
+    peso_base: 0.6
+    aliases: ["jest", "vitest", "supertest"]
+    implica: ["javascript", "pruebas"]
+    conceptos_clave:
+      - {id: describe,  texto: "describe, test y expect",                 aliases: ["describe", "expect", "tobe"]}
+      - {id: mocks,     texto: "Mocks de módulos",                        aliases: ["jest.mock", "mock", "spy"]}
+      - {id: async,     texto: "Pruebas asíncronas",                      aliases: ["async", "await", "resolves"]}
+      - {id: cobertura, texto: "Cobertura",                               aliases: ["coverage", "cobertura"]}
+    preguntas_semilla:
+      - "¿Cómo probarías con Jest una función asíncrona que consulta una API?"
+    guia: "Habla de async/await en la prueba, de simular fetch o el módulo cliente con jest.mock y de verificar también el caso de error."
+    consejo_entrevista:
+      titulo: "Pruebas en JavaScript"
+      texto: "Si conoces pytest, traduce los conceptos: fixtures ≈ beforeEach, monkeypatch ≈ jest.mock."
+    plan_brecha:
+      accion: "Practica Jest con funciones asíncronas, mocks de módulos y cobertura."
+      mini_proyecto: "Pruebas con Jest y supertest para una API de Express, con reporte de cobertura."
+
+  - id: ci_cd
+    nombre: "Integración continua (GitHub Actions)"
+    etiqueta: "CI/CD"
+    area: despliegue
+    peso_base: 0.8
+    aliases: ["ci/cd", "ci cd", "github actions", "gitlab ci", "jenkins", "integracion continua", "despliegue continuo", "pipelines"]
+    implica: ["git"]
+    conceptos_clave:
+      - {id: workflow,  texto: "Workflows y disparadores",               aliases: ["workflow", "on push", "pull request", "disparador", "trigger"]}
+      - {id: etapas,    texto: "Etapas: lint, pruebas, build",           aliases: ["lint", "prueba", "build", "etapa", "job"]}
+      - {id: secretos,  texto: "Secretos y variables",                   aliases: ["secret", "secreto", "variable de entorno"]}
+      - {id: artefactos,texto: "Artefactos y caché",                     aliases: ["artefacto", "artifact", "cache"]}
+    preguntas_semilla:
+      - "¿Qué pasos pondrías en un pipeline de integración continua para una API en Python?"
+    guia: "Menciona disparar en cada push o pull request, instalar dependencias con caché, correr lint y pruebas, y nunca poner secretos en el repositorio."
+    consejo_entrevista:
+      titulo: "Automatización de calidad"
+      texto: "Explica qué revisarías automáticamente antes de unir un cambio a la rama principal."
+    plan_brecha:
+      accion: "Configura GitHub Actions con lint, pruebas y caché de dependencias."
+      mini_proyecto: "Workflow de GitHub Actions para tu API que corra ruff y pytest en cada pull request con insignia en el README."
+
+  # ===================================================================== DESPLIEGUE
   - id: docker
-    nombre: "Docker"
+    nombre: "Contenerización con Docker"
+    etiqueta: "Docker"
     area: despliegue
     peso_base: 0.9
-    aliases: ["docker", "dockerfile", "contenedores", "contenedor", "containers"]
-    alias_estrictos: []
+    aliases: ["docker", "dockerfile", "dockerfiles", "contenedores", "contenedor", "containers", "contenerizacion"]
     implica: ["linux"]
     relacionadas: ["docker_compose", "kubernetes"]
     conceptos_clave:
-      - {id: imagen_vs_contenedor, texto: "Diferencia entre imagen y contenedor",    aliases: ["imagen", "contenedor", "instancia"]}
-      - {id: capas,                texto: "Capas y caché del Dockerfile",            aliases: ["capa", "caché", "cache", "layer"]}
+      - {id: imagen_vs_contenedor, texto: "Diferencia entre imagen y contenedor",       aliases: ["imagen", "contenedor", "instancia"]}
+      - {id: capas,                texto: "Capas y caché del Dockerfile",               aliases: ["capa", "caché", "cache", "layer"]}
       - {id: multietapa,           texto: "Construcción multietapa y tamaño de imagen", aliases: ["multietapa", "multi-stage", "slim", "alpine"]}
-      - {id: volumenes,            texto: "Volúmenes y persistencia",                aliases: ["volumen", "volume", "persistencia"]}
-      - {id: redes_puertos,        texto: "Puertos y redes entre contenedores",      aliases: ["puerto", "-p", "network", "red"]}
+      - {id: volumenes,            texto: "Volúmenes y persistencia",                   aliases: ["volumen", "volume", "persistencia"]}
+      - {id: redes_puertos,        texto: "Puertos y redes entre contenedores",         aliases: ["puerto", "expose", "network", "red"]}
     preguntas_semilla:
       - "¿Cómo escribirías un Dockerfile para una API en Python y qué harías para que la imagen sea pequeña y se construya rápido?"
     guia: "Habla del orden de las instrucciones para aprovechar la caché, de imágenes base slim o construcción multietapa y de cómo expones el puerto y persistes datos con volúmenes."
@@ -90,6 +760,428 @@ competencias:
     plan_brecha:
       accion: "Practica Dockerfiles con construcción multietapa y Docker Compose con una base de datos."
       mini_proyecto: "Conteneriza tu API escolar con Docker Compose (API + PostgreSQL) y documenta en el README cómo levantarla con un solo comando."
+
+  - id: docker_compose
+    nombre: "Docker Compose"
+    area: despliegue
+    peso_base: 0.7
+    aliases: ["docker compose", "docker-compose", "compose.yaml", "docker-compose.yml"]
+    implica: ["docker"]
+    relacionadas: ["kubernetes"]
+    conceptos_clave:
+      - {id: servicios,     texto: "Servicios y dependencias",          aliases: ["servicio", "depends_on", "service"]}
+      - {id: redes,         texto: "Red interna y nombres de servicio", aliases: ["red", "network", "nombre del servicio", "dns"]}
+      - {id: volumenes,     texto: "Volúmenes",                         aliases: ["volumen", "volume"]}
+      - {id: variables,     texto: "Variables de entorno y .env",       aliases: [".env", "variable de entorno", "environment"]}
+      - {id: healthcheck,   texto: "Healthchecks",                      aliases: ["healthcheck", "salud", "listo"]}
+    preguntas_semilla:
+      - "¿Cómo levantarías con Docker Compose una API y su base de datos para que la API espere a que la base esté lista?"
+    guia: "Menciona dos servicios, la red interna por nombre de servicio, un volumen para los datos, variables en .env y un healthcheck con depends_on."
+    consejo_entrevista:
+      titulo: "Entornos locales"
+      texto: "Describe cómo levantas tu proyecto con su base de datos y qué automatizarías con un archivo de Compose."
+    plan_brecha:
+      accion: "Escribe un compose.yaml con API, base de datos, volúmenes y healthchecks."
+      mini_proyecto: "Entorno completo de tu proyecto (API, PostgreSQL y Adminer) que se levante con docker compose up."
+
+  - id: kubernetes
+    nombre: "Kubernetes"
+    area: despliegue
+    peso_base: 0.6
+    aliases: ["kubernetes", "k8s", "kubectl", "minikube", "orquestacion de contenedores", "helm"]
+    implica: ["docker"]
+    conceptos_clave:
+      - {id: pods,        texto: "Pods y Deployments",                aliases: ["pod", "deployment", "replica"]}
+      - {id: services,    texto: "Services e Ingress",                aliases: ["service", "ingress", "balanceo"]}
+      - {id: config,      texto: "ConfigMaps y Secrets",              aliases: ["configmap", "secret"]}
+      - {id: escalado,    texto: "Escalado y probes",                 aliases: ["escala", "hpa", "liveness", "readiness", "probe"]}
+    preguntas_semilla:
+      - "¿Qué diferencia hay entre un Pod, un Deployment y un Service en Kubernetes?"
+    guia: "Explica que el Deployment mantiene las réplicas de los Pods y que el Service les da una dirección estable y balanceo."
+    consejo_entrevista:
+      titulo: "Orquestación"
+      texto: "Si solo conoces Docker, explica qué problemas aparecen al tener muchos contenedores y cómo los resuelve un orquestador."
+    plan_brecha:
+      accion: "Practica con minikube o kind: Deployments, Services, ConfigMaps y probes."
+      mini_proyecto: "Despliega tu API en minikube con dos réplicas, un Service y probes de salud documentadas."
+
+  - id: aws
+    nombre: "Despliegue básico en nube (AWS EC2 / S3)"
+    etiqueta: "AWS"
+    area: despliegue
+    peso_base: 0.8
+    aliases: ["aws", "amazon web services", "ec2", "s3", "rds", "aws ec2", "aws s3"]
+    conceptos_clave:
+      - {id: ec2_vs_s3,  texto: "Cómputo (EC2) frente a almacenamiento de objetos (S3)", aliases: ["ec2", "s3", "instancia", "bucket", "objeto"]}
+      - {id: iam,        texto: "IAM y mínimo privilegio",                aliases: ["iam", "rol", "politica", "minimo privilegio", "permiso"]}
+      - {id: red,        texto: "Grupos de seguridad y VPC",              aliases: ["security group", "grupo de seguridad", "vpc", "puerto", "subred"]}
+      - {id: costos,     texto: "Costos y capa gratuita",                 aliases: ["costo", "capa gratuita", "free tier", "factura"]}
+      - {id: gestionados,texto: "Servicios gestionados (RDS, Lambda)",    aliases: ["rds", "lambda", "gestionad", "serverless"]}
+    preguntas_semilla:
+      - "¿Qué diferencia hay entre EC2 y S3 y cómo desplegarías una API sencilla en AWS?"
+    guia: "Explica EC2 como servidor virtual y S3 como almacenamiento de objetos; menciona grupos de seguridad, IAM con mínimo privilegio y cuidar los costos."
+    consejo_entrevista:
+      titulo: "Conceptos de nube"
+      texto: "Repasa la diferencia entre cómputo (EC2) y almacenamiento de objetos (S3) antes de iniciar, aunque no los hayas usado."
+    plan_brecha:
+      accion: "Completa un despliegue en la capa gratuita de AWS: EC2 con tu API y S3 para archivos estáticos."
+      mini_proyecto: "Despliega tu API en una instancia EC2 con Docker y guarda los archivos subidos en S3 con un rol IAM mínimo."
+
+  - id: nginx
+    nombre: "Nginx y proxy inverso"
+    etiqueta: "Nginx"
+    area: redes
+    peso_base: 0.6
+    aliases: ["nginx", "proxy inverso", "reverse proxy", "servidor web"]
+    implica: ["linux"]
+    conceptos_clave:
+      - {id: proxy,   texto: "Proxy inverso hacia la aplicación",       aliases: ["proxy_pass", "proxy", "upstream"]}
+      - {id: tls,     texto: "HTTPS con certificados",                  aliases: ["https", "tls", "ssl", "certbot", "certificado"]}
+      - {id: static,  texto: "Archivos estáticos y caché",              aliases: ["estatic", "static", "cache"]}
+      - {id: balanceo,texto: "Balanceo de carga",                       aliases: ["balanceo", "load balanc", "upstream"]}
+    preguntas_semilla:
+      - "¿Para qué pondrías Nginx delante de una API de Python y qué configurarías?"
+    guia: "Menciona proxy_pass hacia Uvicorn o Gunicorn, la terminación de HTTPS con certificados, servir estáticos y los encabezados de proxy."
+    consejo_entrevista:
+      titulo: "Servidores web"
+      texto: "Explica el camino de una petición desde el navegador hasta tu aplicación: DNS, servidor web y proceso de la app."
+    plan_brecha:
+      accion: "Configura Nginx como proxy inverso con HTTPS de Let's Encrypt en una máquina virtual."
+      mini_proyecto: "Publica tu API detrás de Nginx con HTTPS y documenta la configuración en el repositorio."
+
+  - id: git
+    nombre: "Control de versiones (Git)"
+    etiqueta: "Git"
+    area: herramientas
+    peso_base: 0.9
+    aliases: ["git", "github", "gitlab", "bitbucket", "control de versiones"]
+    conceptos_clave:
+      - {id: ramas,     texto: "Ramas y flujo de trabajo",               aliases: ["rama", "branch", "git flow", "feature"]}
+      - {id: merge,     texto: "Merge, rebase y conflictos",             aliases: ["merge", "rebase", "conflicto"]}
+      - {id: pr,        texto: "Pull requests y revisión de código",     aliases: ["pull request", "merge request", "revision", "review"]}
+      - {id: commits,   texto: "Commits atómicos y mensajes claros",     aliases: ["commit", "mensaje", "atomic", "convencional"]}
+      - {id: deshacer,  texto: "Deshacer cambios (revert, reset)",       aliases: ["revert", "reset", "stash", "restore"]}
+    preguntas_semilla:
+      - "Si tú y un compañero modifican el mismo archivo en ramas distintas, ¿cómo resolverías el conflicto y cómo lo evitarías?"
+    guia: "Explica ramas por funcionalidad, pull requests con revisión, cómo resuelves un conflicto de merge y la diferencia entre merge y rebase."
+    consejo_entrevista:
+      titulo: "Trabajo en equipo con Git"
+      texto: "Describe el flujo de ramas y revisiones que usaste en un proyecto en equipo, aunque haya sido escolar."
+    plan_brecha:
+      accion: "Practica ramas, rebase interactivo y resolución de conflictos en un repositorio de prueba."
+      mini_proyecto: "Contribuye con un pull request a un proyecto de código abierto siguiendo su guía de contribución."
+
+  # ===================================================================== REDES E INFRAESTRUCTURA
+  - id: linux
+    nombre: "Administración de Linux"
+    etiqueta: "Linux"
+    area: redes
+    peso_base: 0.9
+    aliases: ["linux", "gnu/linux", "ubuntu", "ubuntu server", "debian", "fedora", "centos", "red hat", "rhel", "rocky linux"]
+    conceptos_clave:
+      - {id: permisos,  texto: "Usuarios, grupos y permisos",            aliases: ["chmod", "chown", "permiso", "usuario", "grupo", "sudo"]}
+      - {id: procesos,  texto: "Procesos y servicios (systemd)",         aliases: ["systemd", "systemctl", "proceso", "servicio", "ps", "top"]}
+      - {id: logs,      texto: "Registros del sistema",                  aliases: ["journalctl", "log", "/var/log", "registro"]}
+      - {id: paquetes,  texto: "Gestión de paquetes",                    aliases: ["apt", "dnf", "yum", "paquete"]}
+      - {id: red,       texto: "Diagnóstico de red en terminal",         aliases: ["ss", "netstat", "ping", "curl", "ip a"]}
+    preguntas_semilla:
+      - "Tu API dejó de responder en un servidor Linux; ¿qué comandos usarías para encontrar la causa?"
+      - "¿Cómo configurarías tu aplicación como servicio para que arranque sola al reiniciar el servidor?"
+    guia: "Menciona systemctl status, journalctl, revisar el puerto con ss, el uso de disco y memoria, y crear una unidad de systemd."
+    consejo_entrevista:
+      titulo: "Operación de servidores"
+      texto: "Prepara un ejemplo de un problema que hayas diagnosticado en Linux y los comandos que usaste."
+    plan_brecha:
+      accion: "Practica usuarios, permisos, systemd y journalctl en una máquina virtual con Ubuntu Server."
+      mini_proyecto: "Despliega tu API como servicio de systemd en Ubuntu Server con registros y reinicio automático."
+
+  - id: hardening_linux
+    nombre: "Hardening de Linux"
+    etiqueta: "Hardening"
+    area: seguridad
+    peso_base: 0.7
+    aliases: ["hardening", "bastionado", "endurecimiento", "fail2ban", "selinux", "apparmor"]
+    implica: ["linux"]
+    relacionadas: ["firewalls"]
+    conceptos_clave:
+      - {id: ssh,        texto: "SSH con llaves y sin root",              aliases: ["ssh", "llave", "permitrootlogin", "root"]}
+      - {id: actualiza,  texto: "Actualizaciones de seguridad",           aliases: ["actualiza", "parche", "unattended", "update"]}
+      - {id: minimo,     texto: "Mínimo privilegio y servicios mínimos",  aliases: ["minimo privilegio", "deshabilit", "servicios innecesarios"]}
+      - {id: firewall,   texto: "Firewall y fail2ban",                    aliases: ["firewall", "ufw", "firewalld", "fail2ban"]}
+      - {id: auditoria,  texto: "Auditoría y registros",                  aliases: ["auditd", "log", "auditoria", "registro"]}
+    preguntas_semilla:
+      - "Te entregan un servidor Linux recién instalado y expuesto a internet; ¿qué harías primero para asegurarlo?"
+    guia: "Menciona SSH solo con llaves y sin root, firewall con los puertos mínimos, actualizaciones automáticas, fail2ban y usuarios con mínimo privilegio."
+    consejo_entrevista:
+      titulo: "Seguridad de servidores"
+      texto: "Ordena tus respuestas por riesgo: primero el acceso remoto (SSH), luego puertos abiertos y luego actualizaciones."
+    plan_brecha:
+      accion: "Aplica una guía de hardening (CIS Benchmark básico) a una máquina virtual."
+      mini_proyecto: "Script de hardening para Ubuntu Server (SSH, ufw, fail2ban y actualizaciones) con su lista de verificación."
+
+  - id: tcp_ip
+    nombre: "Redes TCP/IP"
+    etiqueta: "TCP/IP"
+    area: redes
+    peso_base: 0.8
+    aliases: ["tcp/ip", "tcp ip", "modelo osi", "redes de computadoras", "subnetting", "subredes", "direccionamiento ip", "ipv4", "ipv6", "dns", "dhcp"]
+    conceptos_clave:
+      - {id: capas,      texto: "Modelo OSI y TCP/IP",                   aliases: ["osi", "capa", "transporte", "aplicacion"]}
+      - {id: tcp_udp,    texto: "TCP frente a UDP",                      aliases: ["tcp", "udp", "handshake", "orientado a conexion"]}
+      - {id: subredes,   texto: "Subredes y máscaras",                   aliases: ["subred", "mascara", "cidr", "/24"]}
+      - {id: dns,        texto: "Resolución DNS",                        aliases: ["dns", "registro a", "resolucion"]}
+      - {id: dhcp_nat,   texto: "DHCP y NAT",                            aliases: ["dhcp", "nat", "ip privada", "ip publica"]}
+    preguntas_semilla:
+      - "¿Qué pasa en la red desde que escribes una URL en el navegador hasta que ves la página?"
+      - "¿Qué diferencia hay entre TCP y UDP y qué protocolo usarías para una videollamada?"
+    guia: "Recorre la resolución DNS, la conexión TCP con su handshake, TLS y la petición HTTP; menciona capas y puertos."
+    consejo_entrevista:
+      titulo: "Fundamentos de redes"
+      texto: "Prepara la explicación de qué pasa al escribir una URL: es una pregunta clásica para backend e infraestructura."
+    plan_brecha:
+      accion: "Repasa el modelo TCP/IP, subnetting y DNS con laboratorios en Packet Tracer o GNS3."
+      mini_proyecto: "Laboratorio documentado con tres subredes, DHCP y DNS, con capturas de Wireshark explicadas."
+
+  - id: enrutamiento_conmutacion
+    nombre: "Enrutamiento y conmutación"
+    etiqueta: "Enrutamiento y conmutación"
+    area: redes
+    peso_base: 0.7
+    aliases: ["enrutamiento", "conmutacion", "routing", "switching", "vlan", "vlans", "ospf", "rip", "bgp", "ccna"]
+    implica: ["tcp_ip"]
+    conceptos_clave:
+      - {id: vlans,     texto: "VLANs y troncales",                      aliases: ["vlan", "troncal", "trunk", "802.1q"]}
+      - {id: estatico,  texto: "Rutas estáticas y por defecto",          aliases: ["ruta estatica", "ruta por defecto", "gateway", "puerta de enlace"]}
+      - {id: dinamico,  texto: "Enrutamiento dinámico (OSPF)",           aliases: ["ospf", "dinamico", "rip", "eigrp"]}
+      - {id: stp,       texto: "STP y bucles de capa 2",                 aliases: ["stp", "spanning", "bucle"]}
+      - {id: intervlan, texto: "Enrutamiento entre VLANs",               aliases: ["inter vlan", "router on a stick", "subinterfaz", "capa 3"]}
+    preguntas_semilla:
+      - "¿Cómo separarías en una oficina la red de administración de la de invitados y cómo se comunicarían si fuera necesario?"
+    guia: "Menciona VLANs por departamento, enlaces troncales, enrutamiento entre VLANs y listas de acceso para limitar el tráfico de invitados."
+    consejo_entrevista:
+      titulo: "Diseño de redes"
+      texto: "Usa un ejemplo de laboratorio (Packet Tracer o GNS3) para explicar VLANs y rutas paso a paso."
+    plan_brecha:
+      accion: "Practica VLANs, troncales, enrutamiento entre VLANs y OSPF en Packet Tracer."
+      mini_proyecto: "Topología de una pyme con tres VLANs, OSPF entre dos routers y ACL para invitados, documentada."
+
+  - id: cisco
+    nombre: "Equipos Cisco (IOS)"
+    etiqueta: "Cisco"
+    area: redes
+    peso_base: 0.6
+    aliases: ["cisco", "cisco ios", "packet tracer", "catalyst"]
+    implica: ["enrutamiento_conmutacion"]
+    relacionadas: ["mikrotik"]
+    conceptos_clave:
+      - {id: modos,   texto: "Modos de configuración del IOS",           aliases: ["enable", "configure terminal", "modo privilegiado", "conf t"]}
+      - {id: acl,     texto: "Listas de control de acceso",              aliases: ["acl", "access-list", "lista de acceso"]}
+      - {id: guardar, texto: "running-config y startup-config",          aliases: ["running-config", "startup-config", "write memory", "copy run"]}
+      - {id: ssh,     texto: "Acceso remoto seguro por SSH",             aliases: ["ssh", "telnet", "vty"]}
+    preguntas_semilla:
+      - "¿Cómo configurarías el acceso por SSH a un switch Cisco y por qué no usarías Telnet?"
+    guia: "Menciona hostname y dominio, generar llaves RSA, usuario local, transport input ssh en las líneas vty y guardar la configuración."
+    consejo_entrevista:
+      titulo: "Configuración de equipos"
+      texto: "Recuerda los comandos básicos del IOS y explica por qué guardas la configuración después de cada cambio."
+    plan_brecha:
+      accion: "Practica configuración básica, ACL y SSH en Packet Tracer con equipos Cisco."
+      mini_proyecto: "Laboratorio con router y switch Cisco, SSH, ACL y respaldo de configuración, documentado paso a paso."
+
+  - id: mikrotik
+    nombre: "MikroTik RouterOS"
+    etiqueta: "MikroTik"
+    area: redes
+    peso_base: 0.6
+    aliases: ["mikrotik", "routeros", "winbox"]
+    implica: ["enrutamiento_conmutacion"]
+    conceptos_clave:
+      - {id: firewall, texto: "Firewall filter y NAT (masquerade)",      aliases: ["masquerade", "nat", "filter", "firewall"]}
+      - {id: dhcp,     texto: "Servidor DHCP",                           aliases: ["dhcp", "pool"]}
+      - {id: colas,    texto: "Control de ancho de banda (queues)",      aliases: ["queue", "cola", "ancho de banda"]}
+      - {id: acceso,   texto: "Acceso seguro a la administración",       aliases: ["winbox", "ssh", "contrasena", "servicios"]}
+    preguntas_semilla:
+      - "¿Cómo configurarías un MikroTik para dar internet a una red local con DHCP y NAT?"
+    guia: "Menciona la IP de la LAN, el servidor DHCP, la regla masquerade en NAT y proteger el acceso a la administración."
+    consejo_entrevista:
+      titulo: "Equipos de red"
+      texto: "Si solo conoces Cisco, explica los mismos conceptos (NAT, DHCP, firewall) y di cómo los buscarías en RouterOS."
+    plan_brecha:
+      accion: "Practica RouterOS en CHR o GNS3: DHCP, NAT, firewall y colas."
+      mini_proyecto: "Configuración documentada de un MikroTik para una red escolar con DHCP, NAT y límites de ancho de banda."
+
+  - id: firewalls
+    nombre: "Firewalls y segmentación"
+    etiqueta: "Firewalls"
+    area: seguridad
+    peso_base: 0.7
+    aliases: ["firewall", "firewalls", "cortafuegos", "iptables", "nftables", "ufw", "pfsense", "fortinet", "fortigate"]
+    implica: ["tcp_ip"]
+    conceptos_clave:
+      - {id: politica,  texto: "Política por defecto (denegar todo)",    aliases: ["denegar", "deny", "drop", "por defecto"]}
+      - {id: estado,    texto: "Filtrado con estado",                    aliases: ["estado", "stateful", "established", "conntrack"]}
+      - {id: dmz,       texto: "DMZ y segmentación",                     aliases: ["dmz", "segment", "zona"]}
+      - {id: nat,       texto: "NAT y redirección de puertos",           aliases: ["nat", "port forward", "redireccion de puerto"]}
+    preguntas_semilla:
+      - "¿Qué reglas mínimas pondrías en el firewall de un servidor web y en qué orden?"
+    guia: "Explica denegar por defecto, permitir tráfico establecido, abrir solo 80 y 443, y limitar SSH a direcciones de administración."
+    consejo_entrevista:
+      titulo: "Seguridad perimetral"
+      texto: "Piensa en el principio de mínimo privilegio aplicado a puertos: qué abres, para quién y por qué."
+    plan_brecha:
+      accion: "Practica reglas con nftables o ufw y una DMZ en un laboratorio con pfSense."
+      mini_proyecto: "Laboratorio con pfSense, una DMZ con servidor web y reglas documentadas con su justificación."
+
+  - id: owasp
+    nombre: "Seguridad de aplicaciones (OWASP Top 10)"
+    etiqueta: "OWASP"
+    area: seguridad
+    peso_base: 0.8
+    aliases: ["owasp", "owasp top 10", "seguridad web", "seguridad de aplicaciones", "pentesting", "xss", "inyeccion sql", "sql injection"]
+    conceptos_clave:
+      - {id: inyeccion, texto: "Inyección y consultas parametrizadas",   aliases: ["inyeccion", "injection", "parametriz", "preparad"]}
+      - {id: xss,       texto: "XSS y escape de salida",                 aliases: ["xss", "escap", "sanitiz", "innerhtml"]}
+      - {id: acceso,    texto: "Control de acceso roto",                 aliases: ["control de acceso", "idor", "autoriza", "permiso"]}
+      - {id: secretos,  texto: "Manejo de secretos y configuración",     aliases: ["secreto", "variable de entorno", ".env", "credencial"]}
+      - {id: dependencias, texto: "Dependencias vulnerables",           aliases: ["dependencia", "cve", "audit", "dependabot"]}
+    preguntas_semilla:
+      - "¿Cómo protegerías una API contra inyección SQL y contra que un usuario vea datos de otro?"
+    guia: "Menciona consultas parametrizadas u ORM, validación de entrada, verificar en cada endpoint que el recurso pertenece al usuario (IDOR) y no exponer secretos."
+    consejo_entrevista:
+      titulo: "Seguridad desde el código"
+      texto: "Elige dos riesgos del OWASP Top 10 y explica cómo los evitaste o cómo los evitarías en tu proyecto."
+    plan_brecha:
+      accion: "Estudia el OWASP Top 10 y practica en un laboratorio como OWASP Juice Shop."
+      mini_proyecto: "Revisión de seguridad de tu API con OWASP ZAP y corrección documentada de los hallazgos."
+
+  # ===================================================================== FRONTEND BÁSICO
+  - id: html_css
+    nombre: "HTML y CSS"
+    etiqueta: "HTML/CSS"
+    area: frontend
+    peso_base: 0.6
+    aliases: ["html", "html5", "css", "css3", "tailwind", "tailwindcss", "bootstrap", "sass"]
+    conceptos_clave:
+      - {id: semantica,     texto: "HTML semántico",                     aliases: ["semantic", "header", "main", "article", "nav"]}
+      - {id: layout,        texto: "Flexbox y Grid",                     aliases: ["flexbox", "flex", "grid"]}
+      - {id: responsivo,    texto: "Diseño responsivo",                  aliases: ["responsiv", "media query", "movil", "breakpoint"]}
+      - {id: accesibilidad, texto: "Accesibilidad básica",               aliases: ["accesib", "aria", "alt", "contraste", "teclado"]}
+    preguntas_semilla:
+      - "¿Cómo harías que un formulario sea accesible y se vea bien en celular?"
+    guia: "Menciona etiquetas label asociadas, HTML semántico, contraste, navegación con teclado y Flexbox o Grid con media queries."
+    consejo_entrevista:
+      titulo: "Bases del frontend"
+      texto: "Aunque el puesto sea de backend, muestra que entiendes cómo el frontend consume tu API y qué necesita de ella."
+    plan_brecha:
+      accion: "Repasa HTML semántico, Flexbox, Grid y accesibilidad con los cursos gratuitos de MDN."
+      mini_proyecto: "Página responsiva y accesible para tu proyecto, validada con Lighthouse y publicada en GitHub Pages."
+
+  - id: react
+    nombre: "React"
+    area: frontend
+    peso_base: 0.6
+    aliases: ["react", "react.js", "reactjs", "next.js", "nextjs"]
+    implica: ["javascript", "html_css"]
+    relacionadas: ["astro"]
+    conceptos_clave:
+      - {id: estado,      texto: "Estado y props",                     aliases: ["state", "estado", "props", "usestate"]}
+      - {id: efectos,     texto: "Efectos y ciclo de vida",            aliases: ["useeffect", "efecto", "dependencias"]}
+      - {id: render,      texto: "Renderizado y keys",                 aliases: ["render", "key", "virtual dom"]}
+      - {id: datos,       texto: "Consumo de APIs",                    aliases: ["fetch", "axios", "react query", "carga"]}
+    preguntas_semilla:
+      - "¿Cómo consumirías una API en un componente de React y cómo mostrarías los estados de carga y error?"
+    guia: "Habla de useState para datos, carga y error, de useEffect con sus dependencias o de una biblioteca como React Query."
+    consejo_entrevista:
+      titulo: "Interfaces con componentes"
+      texto: "Relaciona los componentes de React con la API que construiste: qué datos pide cada pantalla."
+    plan_brecha:
+      accion: "Construye componentes con estado, efectos y consumo de una API con React Query."
+      mini_proyecto: "Interfaz en React para tu API con listado paginado, formulario validado y manejo de errores."
+
+  - id: astro
+    nombre: "Astro"
+    area: frontend
+    peso_base: 0.5
+    aliases: ["astro", "astro.js", "astrojs"]
+    implica: ["html_css"]
+    conceptos_clave:
+      - {id: estatico,    texto: "Generación estática",                aliases: ["estatic", "static", "build", "ssg"]}
+      - {id: islas,       texto: "Islas de interactividad",            aliases: ["isla", "island", "client:load", "hidrat"]}
+      - {id: componentes, texto: "Componentes .astro",                 aliases: ["componente", "frontmatter", "props"]}
+    preguntas_semilla:
+      - "¿Qué ventaja tiene generar un sitio estático con Astro y cuándo agregarías interactividad en el cliente?"
+    guia: "Explica que Astro envía HTML sin JavaScript por defecto y que solo hidrata las islas que lo necesitan."
+    consejo_entrevista:
+      titulo: "Sitios estáticos"
+      texto: "Explica cuándo conviene un sitio estático y cuándo una aplicación con más JavaScript en el cliente."
+    plan_brecha:
+      accion: "Sigue el tutorial oficial de Astro y agrega una isla interactiva."
+      mini_proyecto: "Sitio de documentación de tu API con Astro, publicado como sitio estático."
+
+  # ===================================================================== TRANSVERSALES
+  - id: ingles_tecnico
+    nombre: "Inglés técnico"
+    etiqueta: "Inglés"
+    area: transversales
+    categoria: idioma
+    peso_base: 0.7
+    aliases: ["ingles", "ingles tecnico", "english", "toefl"]
+    conceptos_clave:
+      - {id: lectura,      texto: "Lectura de documentación",            aliases: ["documentacion", "leer", "lectura", "docs"]}
+      - {id: comunicacion, texto: "Comunicación escrita en equipo",      aliases: ["issue", "pull request", "correo", "escrib"]}
+      - {id: vocabulario,  texto: "Vocabulario técnico",                 aliases: ["vocabulario", "terminos", "glosario"]}
+    preguntas_semilla:
+      - "¿Cómo usas el inglés en tu trabajo diario de programación? Cuéntame de alguna documentación o recurso en inglés que te haya resuelto un problema."
+    guia: "Da un ejemplo concreto: documentación oficial, un issue de GitHub o una respuesta en un foro que leíste o escribiste en inglés."
+    consejo_entrevista:
+      titulo: "Inglés en el trabajo"
+      texto: "Ten preparada una breve presentación tuya en inglés: algunas entrevistas cambian de idioma sin avisar."
+    plan_brecha:
+      accion: "Lee documentación oficial en inglés a diario y practica explicaciones técnicas en voz alta."
+      mini_proyecto: "Escribe el README de tu proyecto principal en inglés, con instalación, uso y arquitectura."
+
+  - id: agil
+    nombre: "Metodologías ágiles (Scrum/Kanban)"
+    etiqueta: "Scrum"
+    area: transversales
+    peso_base: 0.5
+    aliases: ["scrum", "kanban", "agile", "agil", "metodologias agiles", "metodologia agil", "sprint", "sprints", "jira", "trello"]
+    conceptos_clave:
+      - {id: roles,       texto: "Roles de Scrum",                      aliases: ["product owner", "scrum master", "rol"]}
+      - {id: ceremonias,  texto: "Ceremonias (daily, retrospectiva)",   aliases: ["daily", "retrospectiva", "planning", "review"]}
+      - {id: historias,   texto: "Historias de usuario y estimación",   aliases: ["historia de usuario", "estimacion", "puntos", "backlog"]}
+      - {id: tablero,     texto: "Tablero y límites de trabajo",        aliases: ["tablero", "board", "wip", "columna"]}
+    preguntas_semilla:
+      - "¿Cómo organizaban el trabajo en tu último proyecto en equipo y qué harías si una tarea se atrasa a mitad del sprint?"
+    guia: "Menciona el tablero, la daily para detectar bloqueos, avisar pronto y renegociar el alcance con el product owner."
+    consejo_entrevista:
+      titulo: "Trabajo en equipo"
+      texto: "Cuenta cómo se repartían tareas en tus proyectos escolares y cómo daban seguimiento al avance."
+    plan_brecha:
+      accion: "Repasa la Guía de Scrum y aplica un tablero Kanban en tu siguiente proyecto."
+      mini_proyecto: "Organiza tu proyecto en GitHub Projects con historias de usuario, estimaciones y una retrospectiva escrita."
+
+  - id: formacion_afin
+    nombre: "Formación afín en computación"
+    etiqueta: "Formación afín"
+    area: transversales
+    categoria: formacion
+    entrevistable: false
+    peso_base: 0.8
+    aliases: ["formacion afin", "carrera afin", "titulo universitario", "licenciatura afin"]
+    conceptos_clave:
+      - {id: carrera,    texto: "Carrera relacionada con el puesto",     aliases: ["carrera", "ingenieria", "licenciatura"]}
+      - {id: materias,   texto: "Materias relevantes cursadas",          aliases: ["materia", "curso", "asignatura"]}
+      - {id: proyectos,  texto: "Proyectos académicos aplicados",        aliases: ["proyecto", "residencia", "servicio social"]}
+    preguntas_semilla:
+      - "¿Qué materias o proyectos de tu carrera se relacionan más con este puesto?"
+    guia: "Relaciona dos o tres materias o proyectos de tu carrera con las tareas del puesto."
+    consejo_entrevista:
+      titulo: "Tu formación cuenta"
+      texto: "Si tu carrera no es de computación, destaca cursos, certificaciones y proyectos que demuestren las habilidades del puesto."
+    plan_brecha:
+      accion: "Complementa tu formación con cursos o certificaciones verificables del área (por ejemplo, de la plataforma del TecNM o de proveedores reconocidos)."
+      mini_proyecto: "Portafolio con dos proyectos técnicos documentados que muestren las habilidades que pide la vacante."
 
 # Entrada especial para la pregunta abierta final (no es competencia catalogada para R01–R03).
 proyecto:
