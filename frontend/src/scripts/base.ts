@@ -100,7 +100,7 @@ salud()
   });
 
 // ---------- Stepper: solo son enlaces los pasos alcanzados ----------
-const DESTINOS: Record<string, string> = { "1": "/", "2": "/entrevista", "3": "/resultados" };
+const DESTINOS: Record<string, string> = { "1": "/", "2": "/entrevista/", "3": "/resultados/" };
 
 export function actualizarStepper(estado: EstadoSesion | null): void {
   const alcanzados = new Set(["1"]);

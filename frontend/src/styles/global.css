@@ -524,7 +524,11 @@ main {
   }
   .footer__enlaces {
     flex-direction: column;
+    align-items: flex-start;
     gap: 0;
+  }
+  .footer__enlaces .enlace-header {
+    min-height: 44px;
   }
 }
 

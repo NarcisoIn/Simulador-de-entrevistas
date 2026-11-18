@@ -9,7 +9,7 @@
 | 0. Reconocimiento y entorno | Terminada | `7f67877` (kit inicial) |
 | 1. Contrato y plan | Terminada y aprobada por el usuario | `56b7187` |
 | 2. Construcción en paralelo (3 agentes) | Terminada | ver `git log` |
-| 3. Integración y e2e en modo simulado | Pendiente | — |
+| 3. Integración y e2e en modo simulado | Terminada | ver `git log` |
 | 4. Prueba real con GPU | Pendiente (Ollama ya está levantado) | — |
 | 5. Revisión independiente | Pendiente | — |
 | 6. Documentación y demo | Pendiente | — |
@@ -124,6 +124,16 @@ Pendientes para la Fase 3:
 ### Variación del porcentaje (comprobado)
 
 Mismo CV de prueba contra 5 vacantes: backend 91 % y 89 %, frontend 63 %, Java 23 %, redes 25 %. Límites: vacantes con menos de 300 caracteres o 3 requisitos se rechazan; en mock solo se reconocen las 52 competencias del YAML (sin datos ni móvil).
+
+## Fase 3. Integración, catálogo de TI y fidelidad visual (2026-11-18)
+
+- **Catálogo:** 108 competencias y 16 áreas (datos e IA, móvil, frontend, C/C++/Rust, nube y DevOps, Oracle/SQL Server, QA, ciberseguridad, soporte, SAP, IoT, Unity, microservicios). El normalizador descarta coincidencias cortas dentro de otra más larga ("React Native" no cuenta como React; "SQL Server" sí implica SQL).
+- **No catalogados:** en modo heurístico, las viñetas bajo "Requisitos"/"Deseable" que no están en el catálogo se vuelven requisitos libres (máx. 10) y R05 los evalúa con cita literal. Riesgo: depende de mayúsculas.
+- **Porcentajes con el CV de ejemplo:** par de ejemplo 74 %, datos 30 %, móvil 35 %, soporte 40 %, ciberseguridad 29 %.
+- **Agregación:** un área al 100 % con una respuesta es correcta (§3.8: promedio de sus preguntas).
+- **STT simulado:** `duracion_s` es la duración real del audio (PyAV en memoria); audio ilegible → `stt_fallo`.
+- **Frontend:** transcripción llena la columna; micrófono bloqueado azul con `aria-disabled`; bandeja móvil medida con `ResizeObserver`; enlaces con barra final (sin 307); ajustes móviles en Analizar, Diagnóstico y pie.
+- **Pruebas:** `pytest` 121/121, `astro check` 0 errores, `make e2e` 5 pasan + 1 omitida.
 
 ## Siguientes pasos
 

@@ -190,7 +190,11 @@ function pintar(): void {
 
   // Micrófono
   const grabando = v === "grabando";
-  el.mic.disabled = sinMicrofono || !(grabando || puedeResponder(v));
+  el.mic.disabled = !(grabando || puedeResponder(v));
+  // Sin permiso el botón conserva su aspecto (captura 05) pero se anuncia como no disponible;
+  // al activarlo se explica qué hacer en lugar de grabar.
+  if (sinMicrofono && !el.mic.disabled) el.mic.setAttribute("aria-disabled", "true");
+  else el.mic.removeAttribute("aria-disabled");
   el.mic.setAttribute("aria-pressed", String(grabando));
   el.micTiempo.hidden = !grabando;
   el.micSpinner.hidden = v !== "transcribiendo";
@@ -443,11 +447,16 @@ function animarMedidor(medidor: HTMLElement, alto: number, minimo: number): void
   const paso = () => {
     if (!analizador) return;
     analizador.getByteFrequencyData(datos);
+    // Onda simétrica como en la captura 06: el centro muestra las frecuencias graves (voz) y los
+    // extremos las agudas. Cada mitad reparte las mismas bandas reales del analizador.
     const util = Math.floor(datos.length * 0.6);
-    const porBarra = Math.max(1, Math.floor(util / barras.length));
+    const mitad = Math.ceil(barras.length / 2);
+    const porBarra = Math.max(1, Math.floor(util / mitad));
+    const centro = (barras.length - 1) / 2;
     barras.forEach((b, i) => {
+      const banda = Math.min(mitad - 1, Math.floor(Math.abs(i - centro)));
       let suma = 0;
-      for (let j = 0; j < porBarra; j++) suma += datos[i * porBarra + j] ?? 0;
+      for (let j = 0; j < porBarra; j++) suma += datos[banda * porBarra + j] ?? 0;
       const nivel = suma / porBarra / 255;
       b.style.height = `${Math.round(minimo + nivel * (alto - minimo))}px`;
     });
@@ -619,7 +628,7 @@ function conectar(modo: ModoInicio): void {
       return;
     }
     if (ev.code === 4409) {
-      location.replace("/diagnostico");
+      location.replace("/diagnostico/");
       return;
     }
     if (ev.code === 4429) texto = "La entrevista ya está abierta en otra pestaña. Ciérrala y vuelve a intentarlo.";
@@ -700,7 +709,7 @@ function mostrarTerminada(): void {
   el.volverEmpezar.hidden = n > 0;
   if (n > 0) {
     el.terminadaTexto.textContent = `Respondiste ${plural(n, "pregunta", "preguntas")}. Te llevaremos a los resultados en unos segundos.`;
-    window.setTimeout(() => location.assign("/resultados"), ESPERA_RESULTADOS_MS);
+    window.setTimeout(() => location.assign("/resultados/"), ESPERA_RESULTADOS_MS);
   } else {
     el.terminadaTexto.textContent = "No respondiste ninguna pregunta, así que no hay nada que evaluar. Puedes volver a empezar cuando quieras.";
   }
@@ -712,7 +721,7 @@ function mostrarTerminada(): void {
 function terminarEntrevista(): void {
   el.modalTerminar.close();
   if (!conectado()) {
-    location.assign(respondidas > 0 ? "/resultados" : "/diagnostico");
+    location.assign(respondidas > 0 ? "/resultados/" : "/diagnostico/");
     return;
   }
   cerrandoPorUsuario = true;
@@ -827,12 +836,20 @@ el.reintentarMic.addEventListener("click", async () => {
   el.reintentarMic.disabled = false;
   aviso(ok ? "Micrófono listo." : "El navegador sigue bloqueando el micrófono. Revisa el permiso en el icono junto a la dirección.");
 });
-el.volverEmpezar.addEventListener("click", () => location.assign("/entrevista?modo=nueva"));
+el.volverEmpezar.addEventListener("click", () => location.assign("/entrevista/?modo=nueva"));
 
 // Push-to-talk con puntero; modo táctil por toque.
+function micBloqueado(): boolean {
+  if (!sinMicrofono || grabador?.state === "recording") return false;
+  aviso("El micrófono está bloqueado. Usa «Reintentar permiso» o responde por escrito.");
+  el.reintentarMic.focus();
+  return true;
+}
+
 el.mic.addEventListener("pointerdown", (e) => {
   if (el.mic.disabled || e.button !== 0) return;
   e.preventDefault();
+  if (micBloqueado()) return;
   if (tactil || e.pointerType === "touch") {
     if (grabador?.state === "recording") terminarGrabacion();
     else empezarGrabacion();
@@ -850,7 +867,7 @@ el.mic.addEventListener("pointercancel", soltar);
 el.mic.addEventListener("contextmenu", (e) => e.preventDefault());
 // Activación por teclado (Enter) en el botón: alterna.
 el.mic.addEventListener("click", (e) => {
-  if (e.detail !== 0) return;
+  if (e.detail !== 0 || el.mic.disabled || micBloqueado()) return;
   if (grabador?.state === "recording") terminarGrabacion();
   else empezarGrabacion();
 });
@@ -924,5 +941,12 @@ window.addEventListener("blur", () => {
 window.addEventListener("pagehide", () => {
   if (!cerrandoPorUsuario) ws?.close();
 });
+
+// En móvil la bandeja del micrófono es fija y cambia de alto según el estado: la tarjeta reserva
+// ese espacio abajo para que su final nunca quede tapado.
+new ResizeObserver(([entrada]) => {
+  const alto = entrada?.borderBoxSize?.[0]?.blockSize ?? el.zonaMic.offsetHeight;
+  document.documentElement.style.setProperty("--bandeja-alto", `${Math.ceil(alto)}px`);
+}).observe(el.zonaMic);
 
 void iniciar();

@@ -181,17 +181,18 @@ function pintarVacante(): void {
   const n = valor.length;
   el.contador.textContent = plural(n, "carácter", "caracteres");
   vaciar(el.indicador);
+  const sep = () => h("span", { class: "vacante__separador", "aria-hidden": "true" }, " • ");
   const vigente = vacante !== null && textoDetectado === valor;
 
   if (detectando) {
-    el.indicador.append(" • ", h("span", { class: "indicador-ok" }, h("span", { class: "spinner" }), "Detectando requisitos…"));
+    el.indicador.append(sep(), h("span", { class: "indicador-ok" }, h("span", { class: "spinner" }), "Detectando requisitos…"));
   } else if (errorVacante) {
-    el.indicador.append(" • ", h("span", { class: "indicador-error" }, errorVacante));
+    el.indicador.append(sep(), h("span", { class: "indicador-error" }, errorVacante));
   } else if (n > 0 && (n < MIN_SUFICIENTE || (vigente && vacante && !vacante.suficiente))) {
-    el.indicador.append(" • ", h("span", { class: "indicador-aviso" }, "Agrega más detalle para un análisis confiable"));
+    el.indicador.append(sep(), h("span", { class: "indicador-aviso" }, "Agrega más detalle para un análisis confiable"));
   } else if (vigente && vacante?.suficiente) {
     el.indicador.append(
-      " • ",
+      sep(),
       h("span", { class: "indicador-ok" }, h("span", { class: "punto", "aria-hidden": "true" }), "Información suficiente para un análisis confiable"),
     );
   }
@@ -297,7 +298,7 @@ async function analizar(): Promise<void> {
   pintarBoton();
   try {
     await api.diagnosticar(sesion);
-    location.assign("/diagnostico");
+    location.assign("/diagnostico/");
   } catch (e) {
     await manejarSesionPerdida(e);
     mostrarErrorAcciones(mensajeDe(e));

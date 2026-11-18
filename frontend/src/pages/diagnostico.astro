@@ -79,7 +79,7 @@ import Icono from "../components/Icono.astro";
         <p class="mono acciones__paso"><Icono nombre="check" tam={16} />Paso 1 de 3 completado · Siguiente: entrevista por voz</p>
         <div class="acciones__botones">
           <button type="button" class="boton boton--secundario boton--grande" id="otra-vacante">Analizar otra vacante</button>
-          <a class="boton boton--primario boton--grande" href="/entrevista" id="iniciar">Iniciar entrevista por voz<Icono nombre="arrow-right" tam={18} /></a>
+          <a class="boton boton--primario boton--grande" href="/entrevista/" id="iniciar">Iniciar entrevista por voz<Icono nombre="arrow-right" tam={18} /></a>
         </div>
       </section>
     </div>
@@ -265,6 +265,17 @@ import Icono from "../components/Icono.astro";
     .rejilla-2 {
       grid-template-columns: 1fr;
     }
+    /* Captura 04: sin subbarra; cumplidos y faltantes como tarjetas sueltas, sin panel contenedor. */
+    .subbarra {
+      display: none;
+    }
+    .lista-conclusiones,
+    .consejos {
+      background: none;
+      border: 0;
+      padding: 0;
+      gap: 12px;
+    }
     .consejos__rejilla {
       display: none;
     }
@@ -410,6 +421,12 @@ import Icono from "../components/Icono.astro";
     white-space: pre-wrap;
   }
   @media (max-width: 767.98px) {
+    .lista-conclusiones .conclusion {
+      background: var(--panel);
+      border: 1px solid var(--linea);
+      border-radius: var(--r-panel);
+      padding: var(--e-3);
+    }
     .traza__paso {
       grid-template-columns: 44px minmax(0, 1fr);
     }

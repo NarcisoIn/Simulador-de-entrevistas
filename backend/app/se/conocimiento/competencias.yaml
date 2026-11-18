@@ -24,6 +24,12 @@ areas:
   herramientas:  {nombre: "Herramientas de desarrollo",   descripcion: "Git, control de versiones y colaboración"}
   frontend:      {nombre: "Frontend",                     descripcion: "HTML, CSS y frameworks de interfaz"}
   transversales: {nombre: "Competencias transversales",   descripcion: "Inglés técnico, metodologías y formación"}
+  datos:         {nombre: "Datos e inteligencia artificial", descripcion: "Análisis, visualización y aprendizaje automático"}
+  movil:         {nombre: "Desarrollo móvil",             descripcion: "Android, iOS y multiplataforma"}
+  soporte:       {nombre: "Soporte y operación de TI",    descripcion: "Mesa de ayuda, servidores Windows y servicios"}
+  analisis:      {nombre: "Análisis y diseño",            descripcion: "Requisitos, UML, experiencia de usuario y ERP"}
+  embebidos:     {nombre: "Sistemas embebidos e IoT",     descripcion: "Microcontroladores, sensores y comunicación"}
+  videojuegos:   {nombre: "Desarrollo de videojuegos",    descripcion: "Motores de juego, escenas y física"}
   # "comunicacion" (Comunicación técnica) NO va aquí: se calcula con métricas de habla (§3.9).
 
 competencias:
@@ -54,7 +60,7 @@ competencias:
     nombre: "JavaScript"
     area: lenguajes
     peso_base: 0.8
-    aliases: ["javascript", "ecmascript", "es6", "vanilla js"]
+    aliases: ["javascript", "ecmascript", "es6", "vanilla js", "jquery"]
     alias_estrictos: ["JS"]
     conceptos_clave:
       - {id: asincronia,  texto: "Promesas y async/await",                    aliases: ["promesa", "promise", "async", "await", "callback"]}
@@ -179,7 +185,7 @@ competencias:
     nombre: "SQL"
     area: bd
     peso_base: 0.9
-    aliases: ["sql", "t-sql", "pl/sql", "consultas sql", "lenguaje sql"]
+    aliases: ["sql", "consultas sql", "lenguaje sql"]
     conceptos_clave:
       - {id: joins,         texto: "JOINs entre tablas",                    aliases: ["join", "inner", "left join"]}
       - {id: agregacion,    texto: "GROUP BY y funciones de agregación",    aliases: ["group by", "count", "sum", "having", "agrega"]}
@@ -201,7 +207,8 @@ competencias:
     etiqueta: "Bash"
     area: redes
     peso_base: 0.6
-    aliases: ["bash", "shell scripting", "scripts de shell", "scripting en bash", "zsh", "shell"]
+    aliases: ["bash", "shell scripting", "scripts de shell", "scripting en bash", "zsh", "shell", "linux scripting",
+              "scripting en linux", "scripts en linux", "crontab"]
     implica: ["linux"]
     conceptos_clave:
       - {id: tuberias,   texto: "Tuberías y redirecciones",           aliases: ["pipe", "tuberia", "redireccion", "grep", "awk"]}
@@ -311,12 +318,12 @@ competencias:
       mini_proyecto: "API de notas con Flask, blueprints, Flask-SQLAlchemy y pruebas con pytest."
 
   - id: express
-    nombre: "Node.js y Express"
-    etiqueta: "Node.js"
+    nombre: "Express y NestJS (Node.js)"
+    etiqueta: "Express"
     area: apis
     peso_base: 0.8
-    aliases: ["node.js", "nodejs", "node", "express", "express.js", "expressjs"]
-    implica: ["javascript", "apis_rest"]
+    aliases: ["express", "express.js", "expressjs", "nestjs", "nest.js"]
+    implica: ["node", "apis_rest"]
     relacionadas: ["flask"]
     conceptos_clave:
       - {id: middleware, texto: "Middleware",                         aliases: ["middleware", "next"]}
@@ -540,7 +547,7 @@ competencias:
     nombre: "MongoDB"
     area: bd
     peso_base: 0.6
-    aliases: ["mongodb", "mongo", "mongoose"]
+    aliases: ["mongodb", "mongo", "mongoose", "nosql"]
     relacionadas: ["redis"]
     conceptos_clave:
       - {id: documentos,  texto: "Documentos y colecciones",              aliases: ["documento", "coleccion", "bson"]}
@@ -653,8 +660,7 @@ competencias:
     etiqueta: "Pruebas de software"
     area: pruebas
     peso_base: 0.9
-    aliases: ["pruebas automatizadas", "pruebas de integracion", "pruebas de software", "testing", "tdd",
-              "pruebas e2e", "pruebas end to end", "pruebas funcionales", "qa"]
+    aliases: ["pruebas automatizadas", "pruebas de integracion", "pruebas de software", "testing", "tdd"]
     conceptos_clave:
       - {id: piramide,   texto: "Pirámide de pruebas",                       aliases: ["piramide", "unitaria", "integracion", "e2e", "end to end"]}
       - {id: aislamiento,texto: "Aislamiento y dobles de prueba",            aliases: ["mock", "stub", "doble", "aislad", "fake"]}
@@ -924,7 +930,8 @@ competencias:
     etiqueta: "TCP/IP"
     area: redes
     peso_base: 0.8
-    aliases: ["tcp/ip", "tcp ip", "modelo osi", "redes de computadoras", "subnetting", "subredes", "direccionamiento ip", "ipv4", "ipv6", "dns", "dhcp"]
+    aliases: ["tcp/ip", "tcp ip", "modelo osi", "redes de computadoras", "subnetting", "subredes", "direccionamiento ip", "ipv4", "ipv6", "dns", "dhcp",
+              "redes lan", "lan/wan"]
     conceptos_clave:
       - {id: capas,      texto: "Modelo OSI y TCP/IP",                   aliases: ["osi", "capa", "transporte", "aplicacion"]}
       - {id: tcp_udp,    texto: "TCP frente a UDP",                      aliases: ["tcp", "udp", "handshake", "orientado a conexion"]}
@@ -1015,7 +1022,8 @@ competencias:
     etiqueta: "Firewalls"
     area: seguridad
     peso_base: 0.7
-    aliases: ["firewall", "firewalls", "cortafuegos", "iptables", "nftables", "ufw", "pfsense", "fortinet", "fortigate"]
+    aliases: ["firewall", "firewalls", "cortafuegos", "iptables", "nftables", "ufw", "pfsense", "fortinet", "fortigate", "vpn", "vpns", "ipsec",
+              "openvpn", "wireguard"]
     implica: ["tcp_ip"]
     conceptos_clave:
       - {id: politica,  texto: "Política por defecto (denegar todo)",    aliases: ["denegar", "deny", "drop", "por defecto"]}
@@ -1037,7 +1045,7 @@ competencias:
     etiqueta: "OWASP"
     area: seguridad
     peso_base: 0.8
-    aliases: ["owasp", "owasp top 10", "seguridad web", "seguridad de aplicaciones", "pentesting", "xss", "inyeccion sql", "sql injection"]
+    aliases: ["owasp", "owasp top 10", "seguridad web", "seguridad de aplicaciones", "xss", "inyeccion sql", "sql injection"]
     conceptos_clave:
       - {id: inyeccion, texto: "Inyección y consultas parametrizadas",   aliases: ["inyeccion", "injection", "parametriz", "preparad"]}
       - {id: xss,       texto: "XSS y escape de salida",                 aliases: ["xss", "escap", "sanitiz", "innerhtml"]}
@@ -1060,7 +1068,7 @@ competencias:
     etiqueta: "HTML/CSS"
     area: frontend
     peso_base: 0.6
-    aliases: ["html", "html5", "css", "css3", "tailwind", "tailwindcss", "bootstrap", "sass"]
+    aliases: ["html", "html5", "css", "css3", "bootstrap", "sass"]
     conceptos_clave:
       - {id: semantica,     texto: "HTML semántico",                     aliases: ["semantic", "header", "main", "article", "nav"]}
       - {id: layout,        texto: "Flexbox y Grid",                     aliases: ["flexbox", "flex", "grid"]}
@@ -1080,7 +1088,7 @@ competencias:
     nombre: "React"
     area: frontend
     peso_base: 0.6
-    aliases: ["react", "react.js", "reactjs", "next.js", "nextjs"]
+    aliases: ["react", "react.js", "reactjs"]
     implica: ["javascript", "html_css"]
     relacionadas: ["astro"]
     conceptos_clave:
@@ -1182,6 +1190,1323 @@ competencias:
     plan_brecha:
       accion: "Complementa tu formación con cursos o certificaciones verificables del área (por ejemplo, de la plataforma del TecNM o de proveedores reconocidos)."
       mini_proyecto: "Portafolio con dos proyectos técnicos documentados que muestren las habilidades que pide la vacante."
+
+  # ===================================================================== LENGUAJES DE SISTEMAS
+  - id: c_lenguaje
+    nombre: "Lenguaje C"
+    etiqueta: "C"
+    area: lenguajes
+    peso_base: 0.6
+    # "C" suelto daría falsos positivos (iniciales, "Plan C"): solo frases compuestas. "C/C++" va
+    # como alias estricto para que el token "c++" siga contando también como C++.
+    aliases: ["lenguaje c", "programacion en c", "en c", "ansi c", "c ansi", "c99", "c11"]
+    alias_estrictos: ["C/C++", "C, C++", "C y C++"]
+    relacionadas: ["cpp"]
+    conceptos_clave:
+      - {id: punteros,  texto: "Punteros y direcciones de memoria",       aliases: ["puntero", "pointer", "direccion de memoria", "desreferenc"]}
+      - {id: memoria,   texto: "Memoria dinámica (malloc/free)",          aliases: ["malloc", "free", "calloc", "memoria dinamica", "fuga de memoria"]}
+      - {id: arreglos,  texto: "Arreglos y cadenas terminadas en nulo",   aliases: ["arreglo", "array", "cadena", "terminador", "nulo"]}
+      - {id: compilar,  texto: "Compilación y enlazado",                  aliases: ["gcc", "compila", "enlaza", "makefile", "header", "cabecera"]}
+    preguntas_semilla:
+      - "¿Qué es un puntero en C y qué problemas aparecen si reservas memoria con malloc y olvidas liberarla?"
+    guia: "Explica que un puntero guarda una dirección, que malloc reserva en el heap, que cada malloc necesita su free y qué es una fuga de memoria o un puntero colgante."
+    consejo_entrevista:
+      titulo: "Memoria a bajo nivel"
+      texto: "Ten a la mano un ejemplo de una práctica escolar en C donde hayas usado punteros o estructuras dinámicas, como una lista ligada."
+    plan_brecha:
+      accion: "Repasa punteros, arreglos, structs y memoria dinámica; compila con -Wall y revisa fugas con Valgrind."
+      mini_proyecto: "Lista ligada genérica en C con pruebas, Makefile y un reporte de Valgrind sin fugas."
+
+  - id: cpp
+    nombre: "C++"
+    area: lenguajes
+    peso_base: 0.6
+    aliases: ["c++", "cpp", "c plus plus", "c++11", "c++17", "c++20", "stl"]
+    relacionadas: ["c_lenguaje", "rust"]
+    conceptos_clave:
+      - {id: raii,       texto: "RAII y punteros inteligentes",           aliases: ["raii", "unique_ptr", "shared_ptr", "puntero inteligente", "smart pointer", "destructor"]}
+      - {id: stl,        texto: "Contenedores de la STL",                 aliases: ["vector", "map", "unordered_map", "stl", "contenedor"]}
+      - {id: referencias,texto: "Referencias y paso por valor",           aliases: ["referencia", "por valor", "const", "copia"]}
+      - {id: poo,        texto: "Clases, herencia y métodos virtuales",   aliases: ["clase", "herencia", "virtual", "polimorfismo"]}
+    preguntas_semilla:
+      - "¿Qué ventaja tiene usar std::vector y punteros inteligentes en lugar de new y delete en C++?"
+    guia: "Habla de RAII: el destructor libera el recurso al salir del alcance, así unique_ptr y vector evitan fugas aunque haya excepciones."
+    consejo_entrevista:
+      titulo: "C++ moderno"
+      texto: "Si solo usaste C++ en la escuela, menciona qué partes de la STL dominas y cómo evitarías fugas de memoria."
+    plan_brecha:
+      accion: "Estudia C++ moderno: RAII, punteros inteligentes, la STL y paso por referencia."
+      mini_proyecto: "Gestor de inventario en consola con C++17, clases, std::vector, pruebas con GoogleTest y CMake."
+
+  - id: rust
+    nombre: "Rust"
+    area: lenguajes
+    peso_base: 0.5
+    aliases: ["rust", "rustlang", "rust lang"]
+    relacionadas: ["cpp"]
+    conceptos_clave:
+      - {id: ownership,  texto: "Propiedad (ownership) y movimiento",     aliases: ["ownership", "propiedad", "dueno", "move", "movimiento"]}
+      - {id: prestamo,   texto: "Préstamos y tiempos de vida",            aliases: ["borrow", "prestamo", "lifetime", "tiempo de vida", "&mut"]}
+      - {id: errores,    texto: "Result y Option",                        aliases: ["result", "option", "unwrap", "operador ?", "match"]}
+      - {id: cargo,      texto: "Cargo y crates",                         aliases: ["cargo", "crate", "cargo.toml"]}
+    preguntas_semilla:
+      - "¿Cómo evita Rust los errores de memoria sin recolector de basura?"
+    guia: "Explica ownership: cada valor tiene un dueño, se libera al salir del alcance y el compilador valida los préstamos (una referencia mutable o varias inmutables)."
+    consejo_entrevista:
+      titulo: "Seguridad de memoria"
+      texto: "Compara el modelo de Rust con lo que conoces de C o de lenguajes con recolector de basura."
+    plan_brecha:
+      accion: "Lee los capítulos de ownership, préstamos y manejo de errores de The Rust Programming Language."
+      mini_proyecto: "Herramienta de línea de comandos en Rust que cuente palabras de archivos, con manejo de errores con Result."
+
+  - id: poo
+    nombre: "Programación orientada a objetos y patrones de diseño"
+    etiqueta: "POO"
+    area: lenguajes
+    peso_base: 0.7
+    aliases: ["poo", "programacion orientada a objetos", "orientada a objetos", "oop", "object oriented programming",
+              "patrones de diseno", "design patterns", "principios solid"]
+    conceptos_clave:
+      - {id: encapsulamiento, texto: "Encapsulamiento",                   aliases: ["encapsula", "privado", "atributo", "getter"]}
+      - {id: herencia,        texto: "Herencia y composición",            aliases: ["herencia", "hereda", "composicion", "subclase"]}
+      - {id: polimorfismo,    texto: "Polimorfismo e interfaces",         aliases: ["polimorfismo", "interfaz", "interface", "abstracta", "sobrescrib"]}
+      - {id: solid,           texto: "Principios SOLID",                  aliases: ["solid", "responsabilidad unica", "abierto cerrado", "inversion de dependencias"]}
+      - {id: patrones,        texto: "Patrones de diseño comunes",        aliases: ["patron", "singleton", "factory", "fabrica", "observer", "strategy", "repositorio"]}
+    preguntas_semilla:
+      - "¿Cuándo preferirías composición sobre herencia? Dame un ejemplo de un sistema que hayas hecho."
+      - "¿Qué patrón de diseño has usado en un proyecto y qué problema te resolvió?"
+    guia: "Explica que la herencia acopla y que la composición permite cambiar comportamientos; apóyate en un ejemplo y en un principio SOLID concreto."
+    consejo_entrevista:
+      titulo: "Diseño orientado a objetos"
+      texto: "Lleva un ejemplo de tu código donde una interfaz o una clase abstracta te permitió agregar un caso nuevo sin tocar lo existente."
+    plan_brecha:
+      accion: "Repasa los cuatro pilares de la POO, los principios SOLID y tres patrones: Strategy, Factory y Repository."
+      mini_proyecto: "Sistema de cobro con varios métodos de pago usando Strategy, con pruebas que agreguen un método nuevo sin modificar los existentes."
+
+  - id: estructuras_datos
+    nombre: "Estructuras de datos y algoritmos"
+    etiqueta: "Algoritmos"
+    area: lenguajes
+    peso_base: 0.7
+    aliases: ["estructuras de datos", "estructura de datos", "data structures", "algoritmos", "algorithms",
+              "complejidad algoritmica", "programacion competitiva", "leetcode"]
+    conceptos_clave:
+      - {id: complejidad, texto: "Complejidad temporal (notación O)",     aliases: ["big o", "o de n", "complejidad", "logaritm", "cuadratic", "lineal"]}
+      - {id: hash,        texto: "Tablas hash y diccionarios",            aliases: ["hash", "diccionario", "hashmap", "tabla hash"]}
+      - {id: arboles,     texto: "Árboles y grafos",                      aliases: ["arbol", "grafo", "bfs", "dfs", "nodo"]}
+      - {id: ordenamiento,texto: "Ordenamiento y búsqueda binaria",       aliases: ["ordenamiento", "sort", "quicksort", "merge sort", "busqueda binaria"]}
+      - {id: pilas,       texto: "Pilas y colas",                         aliases: ["pila", "stack", "cola", "queue"]}
+    preguntas_semilla:
+      - "¿Cómo encontrarías si hay elementos repetidos en una lista grande y cuál sería la complejidad de tu solución?"
+    guia: "Compara la solución con dos ciclos, O(n²), contra usar un conjunto o tabla hash, O(n), y menciona el costo en memoria."
+    consejo_entrevista:
+      titulo: "Piensa en voz alta"
+      texto: "En problemas de algoritmos, di primero la solución sencilla y su complejidad, y después cómo la mejorarías."
+    plan_brecha:
+      accion: "Practica 30 ejercicios de arreglos, tablas hash, pilas, árboles y búsqueda binaria, anotando la complejidad de cada uno."
+      mini_proyecto: "Repositorio con soluciones explicadas a 20 problemas clásicos, cada una con pruebas y su análisis de complejidad."
+
+  # ===================================================================== BACKEND (ARQUITECTURA)
+  - id: node
+    nombre: "Node.js"
+    etiqueta: "Node.js"
+    area: apis
+    peso_base: 0.8
+    aliases: ["node.js", "nodejs", "node", "node js", "npm"]
+    implica: ["javascript"]
+    conceptos_clave:
+      - {id: event_loop, texto: "Ciclo de eventos y E/S no bloqueante",   aliases: ["event loop", "ciclo de eventos", "no bloqueante", "asincron", "un solo hilo"]}
+      - {id: modulos,    texto: "Módulos (CommonJS y ES modules)",        aliases: ["require", "import", "module", "modulo", "commonjs"]}
+      - {id: npm,        texto: "npm y package.json",                     aliases: ["npm", "package.json", "dependencia", "node_modules"]}
+      - {id: entorno,    texto: "Variables de entorno y configuración",   aliases: ["process.env", "dotenv", "variable de entorno", ".env"]}
+    preguntas_semilla:
+      - "¿Por qué Node.js puede atender muchas peticiones con un solo hilo y qué pasa si una petición hace un cálculo pesado?"
+    guia: "Explica el ciclo de eventos y la E/S no bloqueante; un cálculo pesado bloquea a todos, así que se manda a worker threads u otro servicio."
+    consejo_entrevista:
+      titulo: "JavaScript en el servidor"
+      texto: "Relaciona el ciclo de eventos de Node con async/await de Python: ambos brillan cuando el trabajo es de entrada y salida."
+    plan_brecha:
+      accion: "Estudia el ciclo de eventos, los módulos y el manejo de errores asíncronos en Node.js."
+      mini_proyecto: "Servicio en Node.js que lea un archivo grande con streams y exponga estadísticas por HTTP, con variables de entorno."
+
+  - id: microservicios
+    nombre: "Arquitectura de microservicios"
+    etiqueta: "Microservicios"
+    area: apis
+    peso_base: 0.6
+    aliases: ["microservicios", "microservicio", "microservices", "arquitectura de microservicios", "api gateway",
+              "arquitectura distribuida", "sistemas distribuidos"]
+    relacionadas: ["colas_mensajes"]
+    conceptos_clave:
+      - {id: limites,     texto: "Límites de cada servicio y datos propios", aliases: ["dominio", "responsabilidad", "base de datos propia", "acoplamiento", "independiente"]}
+      - {id: comunicacion,texto: "Comunicación síncrona y asíncrona",      aliases: ["http", "rest", "grpc", "evento", "cola", "mensaje"]}
+      - {id: fallas,      texto: "Tolerancia a fallas",                    aliases: ["timeout", "reintento", "circuit breaker", "tolerancia", "falla"]}
+      - {id: observa,     texto: "Trazabilidad y monitoreo",               aliases: ["log", "traza", "tracing", "monitoreo", "correlation"]}
+      - {id: monolito,    texto: "Cuándo conviene un monolito",            aliases: ["monolito", "monolitico", "complejidad"]}
+    preguntas_semilla:
+      - "¿Cuándo dividirías un sistema en microservicios y qué problemas nuevos aparecen al hacerlo?"
+    guia: "Menciona que cada servicio tiene su propio dominio y datos, que la red falla (timeouts, reintentos) y que para un equipo pequeño un monolito bien modular suele bastar."
+    consejo_entrevista:
+      titulo: "Arquitectura con criterio"
+      texto: "No vendas microservicios como solución universal: explica los costos de operarlos y cuándo empezarías con un monolito."
+    plan_brecha:
+      accion: "Estudia los patrones de comunicación entre servicios, API gateway y tolerancia a fallas."
+      mini_proyecto: "Dos servicios pequeños (usuarios y pedidos) con Docker Compose, comunicados por HTTP y por una cola de mensajes."
+
+  - id: colas_mensajes
+    nombre: "Colas de mensajes (RabbitMQ/Kafka)"
+    etiqueta: "Colas de mensajes"
+    area: apis
+    peso_base: 0.5
+    aliases: ["rabbitmq", "kafka", "apache kafka", "colas de mensajes", "cola de mensajes", "message broker", "message queue",
+              "celery", "pub/sub", "amazon sqs", "sqs"]
+    conceptos_clave:
+      - {id: productor,   texto: "Productores, consumidores y broker",     aliases: ["productor", "consumidor", "producer", "consumer", "broker"]}
+      - {id: entrega,     texto: "Garantías de entrega y confirmación",    aliases: ["ack", "confirmacion", "al menos una vez", "exactly once", "reintento"]}
+      - {id: idempotencia,texto: "Consumidores idempotentes",             aliases: ["idempoten", "duplicad"]}
+      - {id: desacople,   texto: "Desacoplamiento y procesamiento asíncrono", aliases: ["desacopl", "asincron", "segundo plano", "background"]}
+    preguntas_semilla:
+      - "¿Para qué pondrías una cola de mensajes entre dos servicios y qué pasa si un mensaje se procesa dos veces?"
+    guia: "Explica que la cola desacopla y absorbe picos, que la entrega suele ser 'al menos una vez' y que por eso el consumidor debe ser idempotente."
+    consejo_entrevista:
+      titulo: "Procesos en segundo plano"
+      texto: "Piensa en una tarea lenta de tu proyecto (enviar correos, generar reportes) y explica cómo la moverías a una cola."
+    plan_brecha:
+      accion: "Practica productores y consumidores con RabbitMQ o Celery con Redis, incluyendo reintentos."
+      mini_proyecto: "API que encola el envío de correos con Celery o RabbitMQ y un trabajador idempotente con reintentos."
+
+  # ===================================================================== BASES DE DATOS (COMERCIALES)
+  - id: sql_server
+    nombre: "SQL Server"
+    etiqueta: "SQL Server"
+    area: bd
+    peso_base: 0.7
+    aliases: ["sql server", "microsoft sql server", "ms sql server", "mssql", "t-sql", "tsql", "transact-sql", "ssms"]
+    implica: ["sql"]
+    relacionadas: ["postgresql", "mysql", "oracle"]
+    conceptos_clave:
+      - {id: procedimientos, texto: "Procedimientos almacenados y funciones", aliases: ["procedimiento almacenado", "stored procedure", "store procedure", "funcion"]}
+      - {id: indices,        texto: "Índices y planes de ejecución",          aliases: ["indice", "index", "plan de ejecucion", "execution plan", "clustered"]}
+      - {id: transacciones,  texto: "Transacciones y aislamiento",            aliases: ["transaccion", "begin tran", "commit", "rollback", "aislamiento"]}
+      - {id: respaldos,      texto: "Respaldos y restauración",               aliases: ["respaldo", "backup", "restaur", "recovery"]}
+    preguntas_semilla:
+      - "¿Para qué usarías un procedimiento almacenado en SQL Server y cómo revisarías por qué una consulta es lenta?"
+    guia: "Menciona que el procedimiento encapsula lógica y parámetros, y que el plan de ejecución en SSMS muestra si falta un índice o hay un escaneo completo."
+    consejo_entrevista:
+      titulo: "Bases de datos empresariales"
+      texto: "Si usaste otro motor, explica que el SQL estándar es el mismo y que lo que cambia son T-SQL, las herramientas y la administración."
+    plan_brecha:
+      accion: "Instala SQL Server Developer en Docker y practica T-SQL, procedimientos almacenados e índices."
+      mini_proyecto: "Base de datos de ventas en SQL Server con procedimientos almacenados, índices justificados y un plan de respaldo."
+
+  - id: oracle
+    nombre: "Oracle Database y PL/SQL"
+    etiqueta: "Oracle"
+    area: bd
+    peso_base: 0.6
+    aliases: ["oracle", "oracle database", "oracle db", "base de datos oracle", "pl/sql", "plsql"]
+    implica: ["sql"]
+    relacionadas: ["sql_server", "postgresql"]
+    conceptos_clave:
+      - {id: plsql,      texto: "Bloques PL/SQL, procedimientos y paquetes", aliases: ["bloque", "procedimiento", "paquete", "package", "begin"]}
+      - {id: cursores,   texto: "Cursores",                                aliases: ["cursor"]}
+      - {id: secuencias, texto: "Secuencias y llaves",                     aliases: ["secuencia", "sequence", "llave primaria", "identity"]}
+      - {id: triggers,   texto: "Disparadores (triggers)",                 aliases: ["trigger", "disparador"]}
+    preguntas_semilla:
+      - "¿Qué es un procedimiento PL/SQL y en qué caso usarías un cursor?"
+    guia: "Explica que PL/SQL agrega variables, control de flujo y excepciones al SQL, y que un cursor recorre filas una por una cuando no se puede resolver en una sola sentencia."
+    consejo_entrevista:
+      titulo: "Oracle en empresas"
+      texto: "Oracle es común en banca y gobierno: relaciona lo que sabes de SQL y procedimientos con su sintaxis."
+    plan_brecha:
+      accion: "Practica PL/SQL en Oracle Live SQL o en la imagen gratuita de Oracle Database Free."
+      mini_proyecto: "Paquete PL/SQL de nómina con procedimientos, un cursor, un trigger de auditoría y manejo de excepciones."
+
+  # ===================================================================== DATOS E IA
+  - id: pandas
+    nombre: "Análisis de datos con pandas"
+    etiqueta: "pandas"
+    area: datos
+    peso_base: 0.8
+    aliases: ["pandas", "dataframe", "dataframes", "matplotlib", "seaborn", "jupyter", "jupyter notebook", "notebooks de jupyter"]
+    implica: ["python"]
+    relacionadas: ["numpy", "analisis_datos"]
+    conceptos_clave:
+      - {id: limpieza,   texto: "Limpieza de datos (nulos y duplicados)",  aliases: ["nulo", "null", "nan", "dropna", "fillna", "duplicad", "limpieza"]}
+      - {id: agrupar,    texto: "Agrupación y agregación",                 aliases: ["groupby", "agrup", "agregac", "pivot"]}
+      - {id: unir,       texto: "Uniones de tablas (merge/join)",          aliases: ["merge", "join", "concat", "unir", "union"]}
+      - {id: filtrado,   texto: "Selección y filtrado (loc/iloc)",         aliases: ["loc", "iloc", "filtr", "mascara", "query"]}
+      - {id: graficas,   texto: "Visualización de resultados",             aliases: ["grafica", "matplotlib", "seaborn", "plot", "histograma"]}
+    preguntas_semilla:
+      - "Si recibes un CSV con valores vacíos y filas repetidas, ¿cómo lo limpiarías con pandas antes de analizarlo?"
+      - "¿Cómo obtendrías las ventas totales por mes y por sucursal a partir de un DataFrame de transacciones?"
+    guia: "Menciona revisar con info() o isna(), decidir entre eliminar o imputar nulos, drop_duplicates, convertir tipos de fecha y luego groupby con una agregación."
+    consejo_entrevista:
+      titulo: "Datos sucios"
+      texto: "Explica las decisiones que tomaste al limpiar datos reales: qué eliminaste, qué imputaste y por qué."
+    plan_brecha:
+      accion: "Practica limpieza, groupby, merge y gráficas con un conjunto de datos abierto del gobierno de México (datos.gob.mx)."
+      mini_proyecto: "Notebook que limpie y analice un conjunto de datos abiertos, con cinco hallazgos explicados y gráficas."
+
+  - id: numpy
+    nombre: "NumPy"
+    area: datos
+    peso_base: 0.6
+    aliases: ["numpy", "scipy"]
+    implica: ["python"]
+    conceptos_clave:
+      - {id: arreglos,      texto: "Arreglos n-dimensionales y forma",     aliases: ["ndarray", "arreglo", "array", "shape", "forma", "dimension"]}
+      - {id: vectorizacion, texto: "Vectorización en lugar de ciclos",     aliases: ["vectoriz", "sin ciclos", "ciclo for", "rapido"]}
+      - {id: broadcasting,  texto: "Broadcasting",                         aliases: ["broadcast", "difusion"]}
+      - {id: algebra,       texto: "Operaciones de álgebra lineal",        aliases: ["matriz", "producto punto", "dot", "transpuesta", "algebra"]}
+    preguntas_semilla:
+      - "¿Por qué una operación vectorizada en NumPy es más rápida que un ciclo for en Python puro?"
+    guia: "Explica que NumPy opera sobre arreglos contiguos en memoria con código en C, sin el costo del intérprete por elemento, y menciona broadcasting."
+    consejo_entrevista:
+      titulo: "Cómputo numérico"
+      texto: "Prepara un ejemplo donde reemplazaste un ciclo por una operación vectorizada y mediste la diferencia."
+    plan_brecha:
+      accion: "Practica creación de arreglos, indexado, broadcasting y operaciones matriciales con NumPy."
+      mini_proyecto: "Implementa una regresión lineal con NumPy (sin scikit-learn) y compara su resultado con la de scikit-learn."
+
+  - id: analisis_datos
+    nombre: "Análisis de datos"
+    etiqueta: "Análisis de datos"
+    area: datos
+    peso_base: 0.7
+    aliases: ["analisis de datos", "data analysis", "analitica de datos", "data analytics", "analisis exploratorio",
+              "analista de datos", "data analyst", "kpis"]
+    relacionadas: ["pandas", "power_bi", "excel_avanzado"]
+    conceptos_clave:
+      - {id: pregunta,  texto: "Pregunta de negocio y métrica",           aliases: ["pregunta de negocio", "objetivo", "metrica", "kpi", "indicador"]}
+      - {id: calidad,   texto: "Calidad y limpieza de los datos",         aliases: ["limpieza", "calidad", "nulo", "duplicad", "atipic", "outlier"]}
+      - {id: explora,   texto: "Exploración y estadística descriptiva",   aliases: ["promedio", "mediana", "distribucion", "descriptiv", "exploratori"]}
+      - {id: comunica,  texto: "Comunicación de hallazgos",               aliases: ["grafica", "tablero", "dashboard", "hallazgo", "recomendacion", "presentar"]}
+    preguntas_semilla:
+      - "Te piden explicar por qué bajaron las ventas el último trimestre. ¿Cómo abordarías el análisis paso a paso?"
+    guia: "Define la métrica y el periodo, revisa la calidad de los datos, segmenta (región, producto, canal), compara contra el periodo anterior y cierra con hallazgos accionables."
+    consejo_entrevista:
+      titulo: "Del dato a la decisión"
+      texto: "No te quedes en la herramienta: explica qué pregunta respondiste y qué decisión permitió tu análisis."
+    plan_brecha:
+      accion: "Practica el ciclo completo: pregunta, limpieza, exploración y presentación con un conjunto de datos público."
+      mini_proyecto: "Reporte de análisis de un conjunto de datos abierto con tres preguntas de negocio, gráficas y conclusiones."
+
+  - id: power_bi
+    nombre: "Power BI y visualización de datos"
+    etiqueta: "Power BI"
+    area: datos
+    peso_base: 0.7
+    aliases: ["power bi", "powerbi", "power query", "dax", "tableau", "looker studio", "google data studio",
+              "visualizacion de datos", "tableros de control", "business intelligence", "inteligencia de negocios"]
+    relacionadas: ["excel_avanzado", "analisis_datos"]
+    conceptos_clave:
+      - {id: modelo,       texto: "Modelo de datos (estrella, relaciones)",   aliases: ["modelo estrella", "estrella", "relacion", "tabla de hechos", "dimension"]}
+      - {id: dax,          texto: "Medidas con DAX",                          aliases: ["dax", "medida", "calculate", "sumx", "columna calculada"]}
+      - {id: power_query,  texto: "Transformación con Power Query",           aliases: ["power query", "transforma", "limpieza", "etl"]}
+      - {id: visual,       texto: "Diseño del tablero y filtros",             aliases: ["tablero", "dashboard", "segmentador", "filtro", "visual", "grafica"]}
+      - {id: actualizacion,texto: "Actualización y publicación",              aliases: ["actualizacion", "refresh", "gateway", "publicar", "servicio"]}
+    preguntas_semilla:
+      - "¿Cómo armarías un tablero de ventas en Power BI a partir de varias hojas de Excel y qué medidas crearías?"
+    guia: "Menciona limpiar en Power Query, armar un modelo estrella con una tabla de hechos y dimensiones, medidas DAX como ventas totales y variación contra el mes anterior, y filtros por fecha."
+    consejo_entrevista:
+      titulo: "Tableros que se usan"
+      texto: "Cuenta quién usaba tu tablero y qué decisión tomaba con él; eso pesa más que el número de gráficas."
+    plan_brecha:
+      accion: "Toma la ruta gratuita de Microsoft Learn para Power BI (PL-300) y practica DAX y modelado estrella."
+      mini_proyecto: "Tablero de ventas con modelo estrella, cinco medidas DAX y una página de análisis por región, publicado como PDF o imagen en tu portafolio."
+
+  - id: excel_avanzado
+    nombre: "Excel avanzado"
+    etiqueta: "Excel"
+    area: datos
+    peso_base: 0.5
+    # "excel" como token completo: no coincide con "excelente" (el barrido es por palabras).
+    aliases: ["excel", "excel avanzado", "microsoft excel", "ms excel", "tablas dinamicas", "tabla dinamica", "buscarv",
+              "vlookup", "xlookup", "macros de excel", "vba", "google sheets"]
+    relacionadas: ["power_bi"]
+    conceptos_clave:
+      - {id: busquedas,  texto: "Funciones de búsqueda (BUSCARV/XLOOKUP)",  aliases: ["buscarv", "vlookup", "buscarx", "xlookup", "indice", "coincidir"]}
+      - {id: dinamicas,  texto: "Tablas dinámicas",                         aliases: ["tabla dinamica", "pivot", "dinamica"]}
+      - {id: condicion,  texto: "Funciones condicionales y de resumen",     aliases: ["sumar.si", "contar.si", "sumif", "countif", "condicional"]}
+      - {id: macros,     texto: "Macros y VBA",                             aliases: ["macro", "vba", "automatiz"]}
+    preguntas_semilla:
+      - "Tienes dos hojas, una de ventas con clave de producto y otra de catálogo con precios. ¿Cómo las cruzarías y resumirías por categoría?"
+    guia: "Menciona BUSCARV o XLOOKUP para traer el precio, el manejo de claves no encontradas y una tabla dinámica para resumir por categoría."
+    consejo_entrevista:
+      titulo: "Hojas de cálculo con método"
+      texto: "Describe un reporte que hayas automatizado en Excel y cuánto tiempo ahorraba."
+    plan_brecha:
+      accion: "Practica búsquedas, tablas dinámicas, funciones condicionales y una macro sencilla."
+      mini_proyecto: "Libro de Excel de control de inventario con validación de datos, XLOOKUP, tabla dinámica y una macro de reporte."
+
+  - id: estadistica
+    nombre: "Estadística aplicada"
+    etiqueta: "Estadística"
+    area: datos
+    peso_base: 0.6
+    aliases: ["estadistica", "estadistica aplicada", "estadistica descriptiva", "estadistica inferencial",
+              "probabilidad y estadistica", "analisis estadistico", "pruebas de hipotesis", "spss", "minitab"]
+    relacionadas: ["analisis_datos", "machine_learning"]
+    conceptos_clave:
+      - {id: tendencia,   texto: "Media, mediana y dispersión",            aliases: ["media", "mediana", "moda", "desviacion", "varianza", "dispersion"]}
+      - {id: hipotesis,   texto: "Pruebas de hipótesis y valor p",         aliases: ["hipotesis", "valor p", "p value", "significancia", "nula"]}
+      - {id: correlacion, texto: "Correlación frente a causalidad",        aliases: ["correlacion", "causalidad", "causa"]}
+      - {id: muestreo,    texto: "Muestreo y tamaño de muestra",           aliases: ["muestra", "muestreo", "sesgo", "poblacion"]}
+      - {id: regresion,   texto: "Regresión lineal",                       aliases: ["regresion", "pendiente", "r cuadrada", "minimos cuadrados"]}
+    preguntas_semilla:
+      - "¿Cuándo usarías la mediana en lugar de la media y por qué una correlación no prueba causalidad?"
+    guia: "Explica que la mediana resiste valores atípicos (como sueldos) y que dos variables pueden moverse juntas por una tercera causa; da un ejemplo."
+    consejo_entrevista:
+      titulo: "Estadística con ejemplos"
+      texto: "Relaciona cada concepto con un caso de tus materias o proyectos; evita fórmulas sin contexto."
+    plan_brecha:
+      accion: "Repasa estadística descriptiva, pruebas de hipótesis y regresión con ejercicios en Python o en una hoja de cálculo."
+      mini_proyecto: "Análisis de una prueba A/B simulada: hipótesis, prueba estadística, valor p e interpretación escrita."
+
+  - id: machine_learning
+    nombre: "Aprendizaje automático (machine learning)"
+    etiqueta: "Machine learning"
+    area: datos
+    peso_base: 0.7
+    aliases: ["machine learning", "aprendizaje automatico", "aprendizaje de maquina", "scikit-learn", "scikit learn",
+              "sklearn", "modelos predictivos", "xgboost", "ciencia de datos", "data science"]
+    relacionadas: ["estadistica", "pandas"]
+    conceptos_clave:
+      - {id: division,    texto: "Entrenamiento, validación y prueba",     aliases: ["entrenamiento", "train", "prueba", "test", "validacion cruzada", "cross validation"]}
+      - {id: sobreajuste, texto: "Sobreajuste y regularización",           aliases: ["sobreajuste", "overfitting", "regulariz", "subajuste", "underfitting"]}
+      - {id: metricas,    texto: "Métricas (precisión, recall, F1, RMSE)", aliases: ["precision", "recall", "exhaustividad", "f1", "exactitud", "accuracy", "rmse", "matriz de confusion"]}
+      - {id: features,    texto: "Preparación de características",         aliases: ["caracteristica", "feature", "escalado", "normaliz", "one hot", "codificacion"]}
+      - {id: supervisado, texto: "Supervisado frente a no supervisado",    aliases: ["supervisado", "clasificacion", "regresion", "clustering", "agrupamiento", "k-means"]}
+    preguntas_semilla:
+      - "¿Cómo sabrías si tu modelo está sobreajustado y qué harías para corregirlo?"
+      - "Si tu modelo detecta fraude y solo el 1 % de los casos son fraude, ¿por qué la exactitud no basta como métrica?"
+    guia: "Compara el error en entrenamiento contra validación; corrige con más datos, regularización, un modelo más simple o validación cruzada. En clases desbalanceadas usa precisión, recall y F1."
+    consejo_entrevista:
+      titulo: "Modelos explicables"
+      texto: "Describe el flujo completo de un modelo que hayas entrenado: datos, división, métrica elegida y por qué."
+    plan_brecha:
+      accion: "Practica el flujo completo con scikit-learn: división de datos, pipeline, validación cruzada y métricas."
+      mini_proyecto: "Clasificador con scikit-learn sobre un conjunto de datos público, con pipeline, validación cruzada y un reporte de métricas."
+
+  - id: deep_learning
+    nombre: "Aprendizaje profundo (TensorFlow/PyTorch)"
+    etiqueta: "Deep learning"
+    area: datos
+    peso_base: 0.6
+    aliases: ["deep learning", "aprendizaje profundo", "redes neuronales", "red neuronal", "tensorflow", "pytorch", "keras",
+              "vision por computadora", "vision artificial", "computer vision", "opencv"]
+    implica: ["machine_learning"]
+    conceptos_clave:
+      - {id: capas,        texto: "Capas, activaciones y pérdida",          aliases: ["capa", "activacion", "relu", "softmax", "funcion de perdida", "loss"]}
+      - {id: entrenamiento,texto: "Retropropagación y optimizador",         aliases: ["retropropagacion", "backpropagation", "gradiente", "optimizador", "adam", "tasa de aprendizaje", "learning rate"]}
+      - {id: sobreajuste,  texto: "Dropout, aumento de datos y validación", aliases: ["dropout", "aumento de datos", "data augmentation", "early stopping", "validacion"]}
+      - {id: arquitecturas,texto: "Arquitecturas (CNN, RNN, transformers)", aliases: ["convolucional", "cnn", "recurrente", "transformer", "atencion"]}
+      - {id: transferencia,texto: "Aprendizaje por transferencia",          aliases: ["transfer learning", "transferencia", "preentrenad", "fine tuning", "ajuste fino"]}
+    preguntas_semilla:
+      - "Si tienes pocas imágenes para entrenar un clasificador, ¿qué técnicas usarías para obtener un buen modelo?"
+    guia: "Menciona aprendizaje por transferencia con un modelo preentrenado, aumento de datos, dropout y vigilar la pérdida de validación para detener a tiempo."
+    consejo_entrevista:
+      titulo: "Redes neuronales en la práctica"
+      texto: "Habla del hardware y los tiempos de entrenamiento que manejaste y de cómo evaluaste el modelo, no solo de la arquitectura."
+    plan_brecha:
+      accion: "Sigue un curso práctico de PyTorch o Keras y entrena una red con aprendizaje por transferencia."
+      mini_proyecto: "Clasificador de imágenes con un modelo preentrenado ajustado a un conjunto de datos propio, con matriz de confusión."
+
+  - id: ia_generativa
+    nombre: "IA generativa y modelos de lenguaje (LLM)"
+    etiqueta: "IA generativa"
+    area: datos
+    peso_base: 0.6
+    aliases: ["llm", "llms", "modelos de lenguaje", "ia generativa", "inteligencia artificial generativa", "genai",
+              "prompt engineering", "ingenieria de prompts", "langchain", "llamaindex", "rag", "openai api", "ollama",
+              "hugging face", "huggingface", "nlp", "procesamiento de lenguaje natural"]
+    relacionadas: ["machine_learning"]
+    conceptos_clave:
+      - {id: prompts,      texto: "Diseño de instrucciones (prompts)",      aliases: ["prompt", "instruccion", "few shot", "ejemplos", "rol del sistema"]}
+      - {id: rag,          texto: "Recuperación aumentada (RAG) y embeddings", aliases: ["rag", "embedding", "vector", "recuperacion", "busqueda semantica", "contexto"]}
+      - {id: alucinacion,  texto: "Alucinaciones y validación de salida",   aliases: ["alucina", "validar", "validacion", "json schema", "verificar", "fuente"]}
+      - {id: tokens,       texto: "Tokens, contexto y costo",               aliases: ["token", "ventana de contexto", "costo", "latencia", "temperatura"]}
+      - {id: seguridad,    texto: "Inyección de instrucciones y privacidad", aliases: ["prompt injection", "inyeccion", "privacidad", "datos sensibles"]}
+    preguntas_semilla:
+      - "¿Cómo construirías un asistente que responda preguntas sobre los documentos internos de una empresa sin inventar respuestas?"
+    guia: "Explica RAG: dividir documentos, generar embeddings, recuperar los fragmentos relevantes y pedir al modelo que responda solo con ellos, citando la fuente y validando la salida."
+    consejo_entrevista:
+      titulo: "IA con los pies en la tierra"
+      texto: "Habla de cómo mediste la calidad de las respuestas y de cómo controlaste alucinaciones, no solo del modelo que usaste."
+    plan_brecha:
+      accion: "Practica llamadas a un LLM local con Ollama, salidas estructuradas con JSON Schema y un flujo RAG sencillo."
+      mini_proyecto: "Buscador de preguntas frecuentes con RAG sobre tus apuntes, con citas a la fuente y un conjunto de pruebas de respuestas esperadas."
+
+  - id: etl
+    nombre: "ETL y pipelines de datos"
+    etiqueta: "ETL"
+    area: datos
+    peso_base: 0.6
+    aliases: ["etl", "elt", "pipelines de datos", "pipeline de datos", "data pipeline", "data pipelines", "airflow",
+              "apache airflow", "ssis", "pentaho", "talend", "data warehouse", "almacen de datos", "ingenieria de datos",
+              "data engineer", "dbt", "snowflake"]
+    relacionadas: ["spark", "sql"]
+    conceptos_clave:
+      - {id: etapas,       texto: "Extracción, transformación y carga",     aliases: ["extrac", "transforma", "carga", "load"]}
+      - {id: incremental,  texto: "Cargas completas frente a incrementales", aliases: ["incremental", "carga completa", "delta", "marca de tiempo", "watermark"]}
+      - {id: calidad,      texto: "Calidad y validación de datos",          aliases: ["calidad", "validacion", "nulo", "duplicad", "regla"]}
+      - {id: orquestacion, texto: "Orquestación y reintentos",              aliases: ["orquesta", "dag", "programad", "reintento", "airflow", "cron"]}
+      - {id: modelado,     texto: "Modelo dimensional del almacén",         aliases: ["dimension", "tabla de hechos", "estrella", "data warehouse", "almacen"]}
+    preguntas_semilla:
+      - "¿Cómo diseñarías un proceso diario que cargue las ventas de un sistema a un almacén de datos sin duplicar registros?"
+    guia: "Menciona extracción incremental por fecha de modificación, validaciones, carga idempotente (upsert o llaves únicas), orquestación con reintentos y alertas."
+    consejo_entrevista:
+      titulo: "Datos confiables"
+      texto: "Explica cómo detectarías que un proceso de carga falló o trajo datos incompletos antes de que lo note el negocio."
+    plan_brecha:
+      accion: "Construye un pipeline incremental con Python y SQL y orquéstalo con Airflow o cron."
+      mini_proyecto: "Pipeline que descargue datos abiertos cada día, los valide y los cargue de forma idempotente en PostgreSQL, con un DAG de Airflow."
+
+  - id: spark
+    nombre: "Apache Spark"
+    etiqueta: "Spark"
+    area: datos
+    peso_base: 0.5
+    aliases: ["spark", "apache spark", "pyspark", "spark sql", "databricks", "hadoop", "big data"]
+    relacionadas: ["etl", "pandas"]
+    conceptos_clave:
+      - {id: distribuido,  texto: "Procesamiento distribuido y particiones", aliases: ["distribuid", "particion", "cluster", "nodo", "executor"]}
+      - {id: lazy,         texto: "Evaluación perezosa: transformaciones y acciones", aliases: ["perezos", "lazy", "transformacion", "accion", "collect"]}
+      - {id: shuffle,      texto: "Shuffle y joins costosos",               aliases: ["shuffle", "join", "broadcast", "sesgo", "skew"]}
+      - {id: dataframes,   texto: "DataFrames y Spark SQL",                 aliases: ["dataframe", "spark sql", "esquema", "parquet"]}
+    preguntas_semilla:
+      - "¿Qué diferencia hay entre una transformación y una acción en Spark y por qué importa para el rendimiento?"
+    guia: "Explica que las transformaciones solo arman el plan y las acciones lo ejecutan; así Spark optimiza, y conviene evitar collect() y shuffles innecesarios."
+    consejo_entrevista:
+      titulo: "Datos a gran escala"
+      texto: "Si solo usaste pandas, explica cuándo un conjunto de datos deja de caber en memoria y por qué ahí entra Spark."
+    plan_brecha:
+      accion: "Practica PySpark en local o en Databricks Community: DataFrames, joins, particiones y formato Parquet."
+      mini_proyecto: "Procesa con PySpark un conjunto de datos de varios millones de filas y compara tiempos y resultados contra pandas."
+
+  # ===================================================================== MÓVIL
+  - id: kotlin
+    nombre: "Kotlin"
+    area: movil
+    peso_base: 0.7
+    aliases: ["kotlin", "kotlin coroutines"]
+    relacionadas: ["java", "swift"]
+    conceptos_clave:
+      - {id: nulos,       texto: "Seguridad ante nulos (? y ?.)",          aliases: ["nulo", "null", "nullable", "safe call", "elvis"]}
+      - {id: data_class,  texto: "Data classes e inmutabilidad",           aliases: ["data class", "val", "var", "inmutable", "copy"]}
+      - {id: corrutinas,  texto: "Corrutinas",                             aliases: ["corrutina", "coroutine", "suspend", "launch", "dispatcher"]}
+      - {id: extension,   texto: "Funciones de extensión y lambdas",       aliases: ["extension", "lambda", "let", "apply", "funcion de orden superior"]}
+    preguntas_semilla:
+      - "¿Cómo ayuda Kotlin a evitar errores por valores nulos en comparación con Java?"
+    guia: "Explica los tipos anulables con ?, la llamada segura ?., el operador Elvis ?: y por qué evitar !! salvo que estés seguro."
+    consejo_entrevista:
+      titulo: "Kotlin frente a Java"
+      texto: "Si vienes de Java, compara una clase con getters y setters contra una data class de Kotlin."
+    plan_brecha:
+      accion: "Completa los Kotlin Koans y practica corrutinas con un ejemplo de llamadas de red."
+      mini_proyecto: "Programa de consola en Kotlin que consuma una API con corrutinas y modele las respuestas con data classes."
+
+  - id: android
+    nombre: "Desarrollo Android"
+    etiqueta: "Android"
+    area: movil
+    peso_base: 0.8
+    aliases: ["android", "android studio", "jetpack compose", "android sdk", "android nativo", "apps android",
+              "aplicaciones android", "room database", "android jetpack"]
+    relacionadas: ["kotlin", "java", "flutter", "react_native"]
+    conceptos_clave:
+      - {id: ciclo_vida,  texto: "Ciclo de vida de actividades y fragmentos", aliases: ["ciclo de vida", "lifecycle", "oncreate", "onresume", "actividad", "activity", "fragment"]}
+      - {id: arquitectura,texto: "Arquitectura MVVM y ViewModel",          aliases: ["mvvm", "viewmodel", "repositorio", "livedata", "stateflow"]}
+      - {id: ui,          texto: "Interfaz con Compose o XML",             aliases: ["compose", "composable", "xml", "layout", "recyclerview"]}
+      - {id: datos,       texto: "Persistencia local y red",               aliases: ["room", "retrofit", "sqlite", "datastore", "shared preferences"]}
+      - {id: permisos,    texto: "Permisos en tiempo de ejecución",        aliases: ["permiso", "permission", "manifest"]}
+    preguntas_semilla:
+      - "¿Qué pasa con los datos de una pantalla de Android cuando el usuario gira el teléfono y cómo evitas perderlos?"
+    guia: "Explica que la actividad se recrea al rotar, que el ViewModel sobrevive a ese cambio y que el estado de la interfaz se expone con StateFlow o LiveData."
+    consejo_entrevista:
+      titulo: "Apps que no se rompen"
+      texto: "Lleva una app publicada o un APK de demostración y explica su arquitectura, aunque sea sencilla."
+    plan_brecha:
+      accion: "Sigue el curso oficial Android Basics with Compose y aplica MVVM con Room y Retrofit."
+      mini_proyecto: "App de lista de tareas en Android con Compose, ViewModel, Room y sincronización con una API."
+
+  - id: swift
+    nombre: "Swift"
+    area: movil
+    peso_base: 0.6
+    aliases: ["swift", "swift 5"]
+    relacionadas: ["kotlin"]
+    conceptos_clave:
+      - {id: opcionales,  texto: "Opcionales y desenvolvimiento seguro",   aliases: ["opcional", "optional", "if let", "guard let", "nil"]}
+      - {id: valor_ref,   texto: "Structs frente a clases",                aliases: ["struct", "clase", "valor", "referencia", "copia"]}
+      - {id: protocolos,  texto: "Protocolos y extensiones",               aliases: ["protocolo", "protocol", "extension"]}
+      - {id: concurrencia,texto: "async/await y actores",                  aliases: ["async", "await", "actor", "task", "main thread"]}
+    preguntas_semilla:
+      - "¿Qué es un opcional en Swift y por qué es más seguro usar guard let que forzar el desenvolvimiento?"
+    guia: "Explica que un opcional puede ser nil, que guard let sale temprano si no hay valor y que el ! provoca un cierre de la app si es nil."
+    consejo_entrevista:
+      titulo: "Swift seguro"
+      texto: "Compara los opcionales de Swift con los tipos anulables de Kotlin o TypeScript si conoces alguno."
+    plan_brecha:
+      accion: "Completa la guía oficial The Swift Programming Language en Playgrounds."
+      mini_proyecto: "Playground o app de consola en Swift que modele un carrito de compras con structs, protocolos y opcionales."
+
+  - id: ios
+    nombre: "Desarrollo iOS"
+    etiqueta: "iOS"
+    area: movil
+    peso_base: 0.7
+    # "iOS" es estricto (mayúsculas exactas) para no confundirse con "Cisco IOS".
+    aliases: ["desarrollo ios", "apps ios", "aplicaciones ios", "swiftui", "uikit", "xcode", "cocoapods", "testflight"]
+    alias_estrictos: ["iOS"]
+    implica: ["swift"]
+    relacionadas: ["android", "flutter", "react_native"]
+    conceptos_clave:
+      - {id: ui,          texto: "Interfaz con SwiftUI o UIKit",           aliases: ["swiftui", "uikit", "vista", "view", "storyboard"]}
+      - {id: estado,      texto: "Estado y flujo de datos",                aliases: ["@state", "@binding", "observable", "estado", "binding"]}
+      - {id: ciclo_vida,  texto: "Ciclo de vida de la app y vistas",       aliases: ["ciclo de vida", "lifecycle", "viewdidload", "onappear", "scene"]}
+      - {id: red,         texto: "Red y persistencia",                     aliases: ["urlsession", "codable", "core data", "swiftdata", "userdefaults"]}
+      - {id: publicacion, texto: "Firma y publicación",                    aliases: ["app store", "testflight", "certificado", "provisioning", "firma"]}
+    preguntas_semilla:
+      - "¿Cómo manejas en SwiftUI una pantalla que muestra datos descargados de una API y se actualiza cuando llegan?"
+    guia: "Menciona un modelo observable con el estado de carga, URLSession con async/await, Codable para decodificar y que la vista se redibuja al cambiar el estado."
+    consejo_entrevista:
+      titulo: "Ecosistema Apple"
+      texto: "Si no tienes Mac, cuéntalo con naturalidad y explica qué practicaste (Swift Playgrounds, cursos) y qué harías para cerrar la brecha."
+    plan_brecha:
+      accion: "Sigue los tutoriales oficiales de SwiftUI de Apple y practica consumo de APIs con Codable."
+      mini_proyecto: "App en SwiftUI que muestre un listado desde una API pública, con estados de carga y error y favoritos guardados localmente."
+
+  - id: flutter
+    nombre: "Flutter y Dart"
+    etiqueta: "Flutter"
+    area: movil
+    peso_base: 0.7
+    aliases: ["flutter", "dart", "flutterflow"]
+    relacionadas: ["react_native", "android", "ios"]
+    conceptos_clave:
+      - {id: widgets,    texto: "Widgets con y sin estado",               aliases: ["widget", "statelesswidget", "statefulwidget", "setstate", "build"]}
+      - {id: estado,     texto: "Gestión de estado (Provider, Riverpod, Bloc)", aliases: ["provider", "riverpod", "bloc", "getx", "gestion de estado"]}
+      - {id: async,      texto: "Futures y async/await en Dart",          aliases: ["future", "async", "await", "futurebuilder", "stream"]}
+      - {id: navegacion, texto: "Navegación entre pantallas",             aliases: ["navigator", "ruta", "go_router", "navegacion"]}
+    preguntas_semilla:
+      - "¿Cuándo usarías un StatefulWidget y cuándo una solución de gestión de estado como Provider o Riverpod?"
+    guia: "Explica que setState sirve para estado local de un widget y que el estado compartido entre pantallas conviene sacarlo a Provider, Riverpod o Bloc."
+    consejo_entrevista:
+      titulo: "Multiplataforma"
+      texto: "Muestra una app que corra en Android y en web o iOS y explica qué ajustaste para cada plataforma."
+    plan_brecha:
+      accion: "Sigue el codelab oficial de Flutter y agrega gestión de estado con Riverpod."
+      mini_proyecto: "App en Flutter de gastos personales con Riverpod, persistencia local y gráficas por categoría."
+
+  - id: react_native
+    nombre: "React Native"
+    area: movil
+    peso_base: 0.6
+    aliases: ["react native", "react-native", "expo go"]
+    implica: ["javascript"]
+    relacionadas: ["react", "flutter", "android", "ios"]
+    conceptos_clave:
+      - {id: componentes, texto: "Componentes nativos (View, Text, FlatList)", aliases: ["view", "text", "flatlist", "componente", "stylesheet"]}
+      - {id: hooks,       texto: "Estado y efectos con hooks",              aliases: ["usestate", "useeffect", "hook", "estado"]}
+      - {id: navegacion,  texto: "Navegación",                              aliases: ["react navigation", "navegacion", "stack", "tabs"]}
+      - {id: puente,      texto: "Diferencias con la web y módulos nativos", aliases: ["nativo", "modulo nativo", "puente", "bridge", "expo"]}
+    preguntas_semilla:
+      - "¿Cómo mostrarías una lista larga de productos en React Native sin que la app se vuelva lenta?"
+    guia: "Menciona FlatList, que solo renderiza lo visible, el uso de keyExtractor, evitar re-renderizados con memo y cargar por páginas."
+    consejo_entrevista:
+      titulo: "De la web al móvil"
+      texto: "Si conoces React, explica qué se transfiere (componentes, hooks) y qué cambia (estilos, navegación, permisos)."
+    plan_brecha:
+      accion: "Crea una app con Expo, React Navigation y consumo de una API."
+      mini_proyecto: "Catálogo de productos en React Native con FlatList paginada, detalle y carrito persistido localmente."
+
+  - id: firebase
+    nombre: "Firebase"
+    area: movil
+    peso_base: 0.5
+    aliases: ["firebase", "firestore", "firebase auth", "firebase authentication", "cloud firestore", "firebase cloud messaging", "supabase"]
+    relacionadas: ["mongodb"]
+    conceptos_clave:
+      - {id: firestore,   texto: "Modelo de documentos de Firestore",       aliases: ["documento", "coleccion", "firestore", "subcoleccion"]}
+      - {id: reglas,      texto: "Reglas de seguridad",                     aliases: ["reglas de seguridad", "security rules", "regla", "request.auth"]}
+      - {id: auth,        texto: "Autenticación de usuarios",               aliases: ["auth", "autenticacion", "inicio de sesion", "google sign"]}
+      - {id: tiempo_real, texto: "Sincronización en tiempo real y sin conexión", aliases: ["tiempo real", "listener", "snapshot", "offline", "sin conexion"]}
+    preguntas_semilla:
+      - "Si tu app guarda datos en Firestore, ¿cómo te aseguras de que un usuario no pueda leer los datos de otro?"
+    guia: "Explica que el cliente habla directo con la base, así que la protección está en las reglas de seguridad, comparando request.auth.uid con el dueño del documento."
+    consejo_entrevista:
+      titulo: "Backend como servicio"
+      texto: "Destaca que entiendes que las reglas de seguridad son tu backend: es el error más común en proyectos con Firebase."
+    plan_brecha:
+      accion: "Practica Firestore, Authentication y reglas de seguridad con el emulador local de Firebase."
+      mini_proyecto: "App de notas con Firebase Auth, Firestore y reglas de seguridad probadas con el emulador."
+
+  # ===================================================================== FRONTEND (FRAMEWORKS)
+  - id: vue
+    nombre: "Vue.js"
+    etiqueta: "Vue"
+    area: frontend
+    peso_base: 0.6
+    aliases: ["vue", "vue.js", "vuejs", "vue 3", "nuxt", "nuxt.js", "pinia", "vuex"]
+    implica: ["javascript", "html_css"]
+    relacionadas: ["react", "angular"]
+    conceptos_clave:
+      - {id: reactividad, texto: "Reactividad (ref, reactive, computed)",   aliases: ["ref", "reactive", "computed", "reactividad", "watch"]}
+      - {id: componentes, texto: "Componentes, props y eventos",            aliases: ["componente", "props", "emit", "evento", "slot"]}
+      - {id: directivas,  texto: "Directivas (v-if, v-for, v-model)",       aliases: ["v-if", "v-for", "v-model", "directiva"]}
+      - {id: estado,      texto: "Estado global con Pinia",                 aliases: ["pinia", "vuex", "store", "estado global"]}
+    preguntas_semilla:
+      - "¿Qué diferencia hay entre una propiedad computada y un watcher en Vue y cuándo usarías cada uno?"
+    guia: "Explica que computed deriva un valor y se cachea según sus dependencias, mientras que watch ejecuta efectos (como llamar a una API) cuando algo cambia."
+    consejo_entrevista:
+      titulo: "Interfaces reactivas"
+      texto: "Si conoces React, compara props y eventos de Vue con props y callbacks de React."
+    plan_brecha:
+      accion: "Sigue el tutorial oficial de Vue 3 con la Composition API y agrega Pinia."
+      mini_proyecto: "Panel de tareas en Vue 3 con componentes, Pinia, rutas y consumo de una API REST."
+
+  - id: angular
+    nombre: "Angular"
+    area: frontend
+    peso_base: 0.6
+    aliases: ["angular", "angularjs", "angular 17", "rxjs", "ngrx"]
+    implica: ["typescript", "html_css"]
+    relacionadas: ["react", "vue"]
+    conceptos_clave:
+      - {id: componentes, texto: "Componentes y plantillas",                aliases: ["componente", "plantilla", "template", "@component", "binding"]}
+      - {id: servicios,   texto: "Servicios e inyección de dependencias",   aliases: ["servicio", "inyeccion", "injectable", "dependency injection"]}
+      - {id: rxjs,        texto: "Observables con RxJS",                    aliases: ["observable", "rxjs", "subscribe", "pipe", "operador"]}
+      - {id: modulos,     texto: "Rutas, módulos y componentes standalone", aliases: ["router", "ruta", "modulo", "standalone", "lazy"]}
+      - {id: formularios, texto: "Formularios reactivos",                   aliases: ["formulario", "reactive form", "formgroup", "validador"]}
+    preguntas_semilla:
+      - "¿Para qué sirve un servicio en Angular y cómo lo usarías para compartir datos de una API entre componentes?"
+    guia: "Explica que el servicio se inyecta con DI, encapsula las llamadas HttpClient, devuelve observables y los componentes se suscriben (o usan el pipe async)."
+    consejo_entrevista:
+      titulo: "Aplicaciones empresariales"
+      texto: "Angular es común en empresas grandes: destaca orden, tipado con TypeScript y separación entre componentes y servicios."
+    plan_brecha:
+      accion: "Sigue el tutorial oficial de Angular y practica servicios, RxJS y formularios reactivos."
+      mini_proyecto: "Aplicación Angular de inventario con rutas, un servicio HTTP, formularios reactivos validados y pruebas de un componente."
+
+  - id: nextjs
+    nombre: "Next.js"
+    area: frontend
+    peso_base: 0.5
+    aliases: ["next.js", "nextjs", "next js"]
+    implica: ["react"]
+    relacionadas: ["astro"]
+    conceptos_clave:
+      - {id: render,      texto: "SSR, SSG y renderizado en el cliente",    aliases: ["ssr", "ssg", "servidor", "estatic", "server side", "isr"]}
+      - {id: rutas,       texto: "Enrutamiento basado en archivos",         aliases: ["app router", "pages", "ruta", "carpeta", "layout"]}
+      - {id: server_comp, texto: "Componentes de servidor y de cliente",    aliases: ["server component", "use client", "componente de servidor"]}
+      - {id: datos,       texto: "Obtención de datos y caché",              aliases: ["fetch", "cache", "revalidate", "api route", "route handler"]}
+    preguntas_semilla:
+      - "¿Cuándo renderizarías una página de Next.js en el servidor y cuándo la generarías estática?"
+    guia: "Explica que lo estático sirve para contenido que cambia poco (rápido y cacheable) y el renderizado en servidor para datos por usuario o muy cambiantes."
+    consejo_entrevista:
+      titulo: "Rendimiento web"
+      texto: "Relaciona la elección de renderizado con métricas: tiempo de carga, SEO y carga del servidor."
+    plan_brecha:
+      accion: "Sigue el curso oficial Learn Next.js con el App Router."
+      mini_proyecto: "Blog con Next.js que combine páginas estáticas, una ruta dinámica con revalidación y un formulario con route handler."
+
+  - id: tailwind
+    nombre: "Tailwind CSS"
+    etiqueta: "Tailwind"
+    area: frontend
+    peso_base: 0.4
+    aliases: ["tailwind", "tailwindcss", "tailwind css"]
+    implica: ["html_css"]
+    conceptos_clave:
+      - {id: utilidades, texto: "Clases utilitarias",                     aliases: ["utilitari", "utility", "clase", "utility first"]}
+      - {id: responsive, texto: "Diseño adaptable con prefijos (md:, lg:)", aliases: ["responsive", "adaptable", "breakpoint", "md:", "lg:"]}
+      - {id: config,     texto: "Configuración del tema",                 aliases: ["tailwind.config", "tema", "theme", "config", "token"]}
+      - {id: reutiliza,  texto: "Reutilización con componentes",          aliases: ["componente", "@apply", "reutiliz", "duplicacion"]}
+    preguntas_semilla:
+      - "¿Cómo evitas que las clases de Tailwind se repitan por todo el proyecto y cómo haces un diseño adaptable?"
+    guia: "Menciona extraer componentes reutilizables, configurar colores y espaciados en el tema, y los prefijos sm:, md: y lg: con enfoque mobile first."
+    consejo_entrevista:
+      titulo: "Estilos mantenibles"
+      texto: "Explica cómo mantienes consistente el diseño (colores, espaciados) en todo el proyecto."
+    plan_brecha:
+      accion: "Reconstruye una página de tu portafolio con Tailwind y un tema configurado."
+      mini_proyecto: "Landing adaptable con Tailwind, tema propio, modo oscuro y componentes reutilizables."
+
+  - id: wordpress
+    nombre: "WordPress y CMS"
+    etiqueta: "WordPress"
+    area: frontend
+    peso_base: 0.4
+    aliases: ["wordpress", "woocommerce", "elementor", "cms", "gestor de contenidos", "shopify"]
+    relacionadas: ["php"]
+    conceptos_clave:
+      - {id: temas,      texto: "Temas y temas hijo",                     aliases: ["tema", "theme", "tema hijo", "child theme", "plantilla"]}
+      - {id: plugins,    texto: "Plugins y su mantenimiento",             aliases: ["plugin", "complemento", "actualiza"]}
+      - {id: seguridad,  texto: "Seguridad y respaldos",                  aliases: ["seguridad", "respaldo", "backup", "actualizacion", "contrasena"]}
+      - {id: rendimiento,texto: "Rendimiento y caché",                    aliases: ["cache", "rendimiento", "optimiza", "imagen", "cdn"]}
+    preguntas_semilla:
+      - "Un sitio en WordPress se volvió lento y te piden revisarlo. ¿Qué revisarías primero?"
+    guia: "Menciona plugins innecesarios o desactualizados, imágenes pesadas, un plugin de caché, el hosting y medir con PageSpeed antes y después."
+    consejo_entrevista:
+      titulo: "Sitios para clientes"
+      texto: "Muestra sitios que hayas hecho o mantenido y explica cómo los actualizabas sin romperlos."
+    plan_brecha:
+      accion: "Monta WordPress en local con Docker, crea un tema hijo y aplica buenas prácticas de seguridad y caché."
+      mini_proyecto: "Sitio de un negocio local en WordPress con tema hijo, formulario de contacto, respaldos y una medición de rendimiento documentada."
+
+  # ===================================================================== NUBE Y DEVOPS
+  - id: azure
+    nombre: "Microsoft Azure"
+    etiqueta: "Azure"
+    area: despliegue
+    peso_base: 0.7
+    aliases: ["azure", "microsoft azure", "azure devops", "az-900", "az 900", "azure functions", "app service"]
+    relacionadas: ["aws", "gcp"]
+    conceptos_clave:
+      - {id: recursos,   texto: "Suscripciones y grupos de recursos",     aliases: ["grupo de recursos", "resource group", "suscripcion", "region"]}
+      - {id: computo,    texto: "Cómputo (VM, App Service, Functions)",   aliases: ["maquina virtual", "vm", "app service", "functions", "contenedor"]}
+      - {id: almacen,    texto: "Almacenamiento y bases de datos",        aliases: ["blob", "storage", "azure sql", "cosmos"]}
+      - {id: identidad,  texto: "Identidad y control de acceso (Entra ID, RBAC)", aliases: ["entra", "rbac", "rol", "identidad", "managed identity"]}
+      - {id: costos,     texto: "Costos y monitoreo",                     aliases: ["costo", "presupuesto", "monitor", "alerta"]}
+    preguntas_semilla:
+      - "¿Cómo desplegarías una API web en Azure y cómo controlarías quién puede administrar esos recursos?"
+    guia: "Menciona un grupo de recursos, App Service o un contenedor, variables de configuración fuera del código y roles RBAC con el mínimo privilegio."
+    consejo_entrevista:
+      titulo: "Nube de Microsoft"
+      texto: "Si conoces AWS, mapea los servicios equivalentes (EC2 y máquinas virtuales, S3 y Blob Storage)."
+    plan_brecha:
+      accion: "Prepara la certificación AZ-900 con Microsoft Learn y usa la cuenta para estudiantes de Azure."
+      mini_proyecto: "API desplegada en Azure App Service con base de datos administrada, secretos en Key Vault y una alerta de costos."
+
+  - id: gcp
+    nombre: "Google Cloud Platform"
+    etiqueta: "Google Cloud"
+    area: despliegue
+    peso_base: 0.6
+    aliases: ["gcp", "google cloud", "google cloud platform", "bigquery", "cloud run", "compute engine", "app engine", "cloud functions"]
+    relacionadas: ["aws", "azure"]
+    conceptos_clave:
+      - {id: proyectos,  texto: "Proyectos, regiones e IAM",              aliases: ["proyecto", "iam", "region", "cuenta de servicio", "service account"]}
+      - {id: cloud_run,  texto: "Contenedores sin servidor (Cloud Run)",  aliases: ["cloud run", "contenedor", "sin servidor", "serverless", "escala a cero"]}
+      - {id: bigquery,   texto: "BigQuery y análisis de datos",           aliases: ["bigquery", "consulta", "particion", "costo por consulta"]}
+      - {id: almacen,    texto: "Cloud Storage y bases administradas",    aliases: ["cloud storage", "bucket", "cloud sql", "firestore"]}
+    preguntas_semilla:
+      - "¿Qué ventajas tiene desplegar un contenedor en Cloud Run frente a administrar una máquina virtual?"
+    guia: "Menciona que Cloud Run escala según la demanda (incluso a cero), cobra por uso y evita parches del sistema operativo; con una VM tienes más control pero más mantenimiento."
+    consejo_entrevista:
+      titulo: "Nube de Google"
+      texto: "Relaciona los servicios de GCP con los de otra nube que conozcas y explica el modelo de costos."
+    plan_brecha:
+      accion: "Usa el nivel gratuito de Google Cloud y practica Cloud Run, Cloud Storage e IAM."
+      mini_proyecto: "Contenedor de tu API desplegado en Cloud Run con una cuenta de servicio de permisos mínimos y logs consultables."
+
+  - id: terraform
+    nombre: "Terraform e infraestructura como código"
+    etiqueta: "Terraform"
+    area: despliegue
+    peso_base: 0.6
+    aliases: ["terraform", "infraestructura como codigo", "infrastructure as code", "iac", "opentofu", "cloudformation", "pulumi"]
+    relacionadas: ["ansible"]
+    conceptos_clave:
+      - {id: estado,     texto: "Archivo de estado y backend remoto",     aliases: ["estado", "state", "tfstate", "backend remoto", "bloqueo"]}
+      - {id: plan,       texto: "Ciclo plan y apply",                     aliases: ["plan", "apply", "destroy", "init"]}
+      - {id: modulos,    texto: "Módulos y variables",                    aliases: ["modulo", "module", "variable", "output"]}
+      - {id: proveedores,texto: "Proveedores y recursos",                 aliases: ["provider", "proveedor", "recurso", "resource"]}
+    preguntas_semilla:
+      - "¿Qué es el archivo de estado de Terraform y por qué no conviene que cada persona lo tenga en su computadora?"
+    guia: "Explica que el estado mapea el código con los recursos reales; se guarda en un backend remoto con bloqueo para que dos personas no apliquen cambios a la vez."
+    consejo_entrevista:
+      titulo: "Infraestructura reproducible"
+      texto: "Destaca la ventaja de revisar cambios de infraestructura como código: terraform plan en el pull request antes de aplicar."
+    plan_brecha:
+      accion: "Sigue los tutoriales oficiales de Terraform y crea recursos en la capa gratuita de una nube o con Docker como proveedor."
+      mini_proyecto: "Módulo de Terraform que cree una red, una VM y un bucket, con estado remoto y terraform plan ejecutado en CI."
+
+  - id: ansible
+    nombre: "Ansible y gestión de configuración"
+    etiqueta: "Ansible"
+    area: despliegue
+    peso_base: 0.5
+    aliases: ["ansible", "ansible playbook", "ansible playbooks", "puppet", "saltstack", "gestion de configuracion"]
+    implica: ["linux"]
+    relacionadas: ["terraform"]
+    conceptos_clave:
+      - {id: playbooks,  texto: "Playbooks, tareas y roles",              aliases: ["playbook", "tarea", "task", "rol", "role"]}
+      - {id: inventario, texto: "Inventario de hosts",                    aliases: ["inventario", "inventory", "host", "grupo"]}
+      - {id: idempotencia,texto: "Idempotencia",                          aliases: ["idempoten", "changed", "mismo resultado"]}
+      - {id: secretos,   texto: "Variables y secretos (Vault)",           aliases: ["vault", "secreto", "variable", "plantilla", "jinja"]}
+    preguntas_semilla:
+      - "¿Qué significa que un playbook de Ansible sea idempotente y por qué importa al configurar 20 servidores?"
+    guia: "Explica que ejecutarlo varias veces deja el mismo estado sin efectos extra, gracias a módulos que revisan antes de cambiar, a diferencia de un script de comandos sueltos."
+    consejo_entrevista:
+      titulo: "Automatizar servidores"
+      texto: "Compara un script de Bash con un playbook: qué ganas en legibilidad, repetición segura y manejo de inventarios."
+    plan_brecha:
+      accion: "Practica Ansible contra dos máquinas virtuales o contenedores: inventario, roles y variables cifradas con Vault."
+      mini_proyecto: "Playbook que instale y configure Nginx con un sitio, usuarios y firewall en varios servidores, ejecutado dos veces sin cambios."
+
+  - id: monitoreo
+    nombre: "Monitoreo y observabilidad"
+    etiqueta: "Monitoreo"
+    area: despliegue
+    peso_base: 0.6
+    aliases: ["prometheus", "grafana", "observabilidad", "observability", "zabbix", "nagios", "datadog", "new relic",
+              "monitoreo de servidores", "monitoreo de infraestructura", "monitoreo de red", "monitoreo de redes",
+              "opentelemetry", "prtg"]
+    relacionadas: ["siem"]
+    conceptos_clave:
+      - {id: metricas,  texto: "Métricas, logs y trazas",                 aliases: ["metrica", "log", "traza", "trace", "tres pilares"]}
+      - {id: alertas,   texto: "Alertas accionables y umbrales",          aliases: ["alerta", "umbral", "threshold", "notifica", "guardia"]}
+      - {id: senales,   texto: "Señales clave (latencia, errores, tráfico, saturación)", aliases: ["latencia", "tasa de error", "trafico", "saturacion", "cpu", "memoria"]}
+      - {id: tableros,  texto: "Tableros",                                aliases: ["tablero", "dashboard", "grafana", "panel"]}
+      - {id: slo,       texto: "Objetivos de servicio (SLO)",             aliases: ["slo", "sla", "disponibilidad", "uptime"]}
+    preguntas_semilla:
+      - "¿Qué monitorearías de una API en producción y cuándo debería sonar una alerta a las 3 de la mañana?"
+    guia: "Menciona latencia, tasa de errores, tráfico y saturación; las alertas deben ser accionables y basadas en impacto al usuario, no en cada pico de CPU."
+    consejo_entrevista:
+      titulo: "Ver antes que el usuario"
+      texto: "Cuenta cómo te enterabas de que algo fallaba en tus proyectos y cómo lo harías con métricas y alertas."
+    plan_brecha:
+      accion: "Monta Prometheus y Grafana con Docker Compose y expón métricas de una aplicación."
+      mini_proyecto: "Tablero de Grafana para tu API con latencia, errores y uso de recursos, más una alerta documentada."
+
+  # ===================================================================== CALIDAD (QA)
+  - id: selenium
+    nombre: "Automatización con Selenium"
+    etiqueta: "Selenium"
+    area: pruebas
+    peso_base: 0.6
+    aliases: ["selenium", "selenium webdriver", "webdriver", "appium", "katalon"]
+    implica: ["pruebas"]
+    relacionadas: ["cypress"]
+    conceptos_clave:
+      - {id: localizadores,texto: "Localizadores estables",               aliases: ["localizador", "locator", "selector", "xpath", "css selector", "data-test"]}
+      - {id: esperas,      texto: "Esperas explícitas frente a sleep",    aliases: ["espera explicita", "explicit wait", "webdriverwait", "sleep", "implicit"]}
+      - {id: page_object,  texto: "Patrón Page Object",                   aliases: ["page object", "pom", "pagina", "reutiliz"]}
+      - {id: flaky,        texto: "Pruebas inestables (flaky)",           aliases: ["flaky", "inestable", "intermitente", "aleatori"]}
+    preguntas_semilla:
+      - "Tus pruebas de Selenium fallan a veces y a veces pasan sin cambios en el código. ¿Qué revisarías?"
+    guia: "Menciona esperas explícitas en lugar de sleep, localizadores estables (ids o atributos de prueba), datos independientes por prueba y el patrón Page Object."
+    consejo_entrevista:
+      titulo: "Automatización confiable"
+      texto: "Muestra un caso que hayas automatizado y explica cómo lo hiciste estable, no solo cuántas pruebas escribiste."
+    plan_brecha:
+      accion: "Automatiza un flujo de inicio de sesión con Selenium WebDriver usando Page Object y esperas explícitas."
+      mini_proyecto: "Suite de Selenium con Page Object para un sitio de demostración, ejecutada en GitHub Actions en modo headless."
+
+  - id: cypress
+    nombre: "Pruebas end-to-end (Cypress/Playwright)"
+    etiqueta: "Cypress"
+    area: pruebas
+    peso_base: 0.6
+    aliases: ["cypress", "playwright", "pruebas e2e", "pruebas end to end", "pruebas de extremo a extremo", "e2e testing", "testcafe"]
+    implica: ["pruebas"]
+    relacionadas: ["selenium", "jest"]
+    conceptos_clave:
+      - {id: flujo,       texto: "Flujos críticos del usuario",           aliases: ["flujo", "usuario", "critico", "inicio de sesion", "compra"]}
+      - {id: selectores,  texto: "Selectores robustos",                   aliases: ["selector", "data-test", "data-cy", "getbyrole", "rol"]}
+      - {id: red,         texto: "Interceptar o simular la red",          aliases: ["intercept", "mock", "stub", "route", "simula"]}
+      - {id: aserciones,  texto: "Aserciones con reintento automático",   aliases: ["asercion", "expect", "should", "reintento", "auto wait"]}
+    preguntas_semilla:
+      - "¿Qué flujos cubrirías con pruebas end-to-end en una tienda en línea y cuáles dejarías a pruebas unitarias?"
+    guia: "Menciona pocos flujos críticos (registro, inicio de sesión, compra) en E2E porque son lentas, selectores por rol o atributo de prueba, y la lógica fina en pruebas unitarias."
+    consejo_entrevista:
+      titulo: "Pruebas del lado del usuario"
+      texto: "Relaciona las pruebas E2E con la pirámide de pruebas: son valiosas, pero pocas y estables."
+    plan_brecha:
+      accion: "Escribe pruebas E2E con Playwright o Cypress para una app web, con selectores por rol y red simulada."
+      mini_proyecto: "Tres pruebas E2E de los flujos críticos de tu proyecto web, ejecutadas en CI con capturas en caso de falla."
+
+  - id: qa
+    nombre: "Aseguramiento de calidad y pruebas manuales"
+    etiqueta: "QA"
+    area: pruebas
+    peso_base: 0.7
+    aliases: ["qa", "quality assurance", "aseguramiento de calidad", "pruebas manuales", "pruebas funcionales",
+              "casos de prueba", "plan de pruebas", "tester", "testrail", "reporte de bugs", "reporte de defectos", "istqb",
+              "pruebas de regresion", "pruebas de aceptacion"]
+    relacionadas: ["pruebas"]
+    conceptos_clave:
+      - {id: casos,      texto: "Diseño de casos de prueba",              aliases: ["caso de prueba", "precondicion", "paso", "resultado esperado"]}
+      - {id: tecnicas,   texto: "Particiones de equivalencia y valores límite", aliases: ["particion", "equivalencia", "valor limite", "limite", "borde"]}
+      - {id: defectos,   texto: "Reporte de defectos claro",              aliases: ["defecto", "bug", "reproduc", "severidad", "prioridad", "evidencia"]}
+      - {id: regresion,  texto: "Regresión y criterios de aceptación",    aliases: ["regresion", "criterio de aceptacion", "aceptacion", "smoke"]}
+      - {id: ciclo,      texto: "Ciclo de vida del defecto",              aliases: ["ciclo de vida", "abierto", "cerrado", "reabierto", "jira"]}
+    preguntas_semilla:
+      - "¿Qué casos de prueba diseñarías para un campo de edad que acepta valores entre 18 y 65 años?"
+      - "¿Qué debe incluir un buen reporte de defecto para que el desarrollador lo pueda corregir sin preguntarte?"
+    guia: "Usa particiones de equivalencia y valores límite (17, 18, 65, 66, vacío, texto); un reporte incluye pasos para reproducir, resultado esperado y obtenido, evidencia, entorno y severidad."
+    consejo_entrevista:
+      titulo: "Pensar como tester"
+      texto: "Piensa en voz alta los casos raros: vacío, negativo, muy largo, caracteres especiales; eso es lo que se evalúa."
+    plan_brecha:
+      accion: "Estudia el temario ISTQB Foundation y practica diseño de casos con particiones y valores límite."
+      mini_proyecto: "Plan de pruebas de una app pública con 20 casos, cinco reportes de defectos bien documentados y una matriz de trazabilidad."
+
+  # ===================================================================== CIBERSEGURIDAD
+  - id: ciberseguridad
+    nombre: "Fundamentos de ciberseguridad"
+    etiqueta: "Ciberseguridad"
+    area: seguridad
+    peso_base: 0.8
+    aliases: ["ciberseguridad", "seguridad informatica", "cybersecurity", "security+", "comptia security+",
+              "gestion de vulnerabilidades", "analisis de vulnerabilidades", "escaneo de vulnerabilidades", "nessus",
+              "openvas", "respuesta a incidentes"]
+    relacionadas: ["gestion_seguridad"]
+    conceptos_clave:
+      - {id: cia,           texto: "Confidencialidad, integridad y disponibilidad", aliases: ["confidencialidad", "integridad", "disponibilidad", "triada", "cia"]}
+      - {id: amenazas,      texto: "Amenazas comunes (phishing, malware, ransomware)", aliases: ["phishing", "malware", "ransomware", "ingenieria social", "amenaza"]}
+      - {id: vulnerabilidad,texto: "Vulnerabilidad, amenaza y riesgo",        aliases: ["vulnerabilidad", "riesgo", "cve", "cvss", "parche"]}
+      - {id: defensa,       texto: "Defensa en profundidad y mínimo privilegio", aliases: ["defensa en profundidad", "minimo privilegio", "capas", "mfa", "segmentacion"]}
+      - {id: incidentes,    texto: "Respuesta a incidentes",                  aliases: ["incidente", "contencion", "erradica", "recupera", "lecciones aprendidas"]}
+    preguntas_semilla:
+      - "Un empleado reporta que dio clic en un enlace sospechoso de un correo. ¿Qué pasos seguirías?"
+      - "¿Qué diferencia hay entre vulnerabilidad, amenaza y riesgo? Dame un ejemplo."
+    guia: "Sigue el ciclo de respuesta: contener (aislar el equipo, cambiar contraseñas), investigar el alcance, erradicar, recuperar y documentar lecciones; menciona MFA y concientización."
+    consejo_entrevista:
+      titulo: "Seguridad con método"
+      texto: "Responde con pasos ordenados y prioridades; en seguridad se valora más el proceso que memorizar herramientas."
+    plan_brecha:
+      accion: "Estudia el temario de CompTIA Security+ o el curso gratuito de Cisco Networking Academy Introduction to Cybersecurity."
+      mini_proyecto: "Escaneo de vulnerabilidades de un laboratorio propio con OpenVAS o Nessus Essentials y un informe priorizado por riesgo."
+
+  - id: pentesting
+    nombre: "Pruebas de penetración (pentesting)"
+    etiqueta: "Pentesting"
+    area: seguridad
+    peso_base: 0.6
+    aliases: ["pentesting", "pentest", "pentester", "pruebas de penetracion", "hacking etico", "ethical hacking", "kali",
+              "metasploit", "burp suite", "nmap", "ceh", "oscp", "ejpt", "red team"]
+    implica: ["tcp_ip"]
+    relacionadas: ["owasp", "ciberseguridad"]
+    conceptos_clave:
+      - {id: alcance,     texto: "Alcance y autorización por escrito",     aliases: ["alcance", "autorizacion", "permiso", "contrato", "reglas de enfrentamiento"]}
+      - {id: reconocimiento,texto: "Reconocimiento y enumeración",         aliases: ["reconocimiento", "enumeracion", "nmap", "puerto", "osint", "escaneo"]}
+      - {id: explotacion, texto: "Explotación y escalamiento de privilegios", aliases: ["explota", "exploit", "escalamiento", "privilegio", "metasploit"]}
+      - {id: web,         texto: "Pruebas a aplicaciones web",             aliases: ["burp", "inyeccion", "xss", "owasp", "proxy"]}
+      - {id: reporte,     texto: "Informe con hallazgos y remediación",    aliases: ["informe", "reporte", "hallazgo", "remediacion", "severidad"]}
+    preguntas_semilla:
+      - "Describe las fases de una prueba de penetración, desde antes de escanear hasta el informe final."
+    guia: "Empieza por el alcance y la autorización por escrito; luego reconocimiento, enumeración, explotación controlada, post-explotación y un informe con severidad y remediación."
+    consejo_entrevista:
+      titulo: "Hacking con ética"
+      texto: "Menciona siempre la autorización y el alcance; habla de laboratorios (Hack The Box, TryHackMe) que hayas resuelto."
+    plan_brecha:
+      accion: "Practica en plataformas legales como TryHackMe o Hack The Box y prepara la certificación eJPT."
+      mini_proyecto: "Informe profesional de una máquina vulnerable de laboratorio (por ejemplo, Metasploitable) con hallazgos, evidencia y remediación."
+
+  - id: siem
+    nombre: "Monitoreo de seguridad (SIEM/SOC)"
+    etiqueta: "SIEM"
+    area: seguridad
+    peso_base: 0.6
+    aliases: ["siem", "soc", "analista soc", "centro de operaciones de seguridad", "splunk", "qradar", "wazuh",
+              "elastic siem", "sentinel", "microsoft sentinel", "ids/ips", "deteccion de intrusos", "snort", "suricata", "edr"]
+    relacionadas: ["firewalls", "monitoreo"]
+    conceptos_clave:
+      - {id: logs,        texto: "Recolección y correlación de logs",      aliases: ["log", "bitacora", "evento", "correlacion", "normaliza"]}
+      - {id: reglas,      texto: "Reglas de detección y casos de uso",     aliases: ["regla", "deteccion", "caso de uso", "firma", "sigma"]}
+      - {id: triage,      texto: "Triage y falsos positivos",              aliases: ["triage", "falso positivo", "prioriz", "severidad", "escala"]}
+      - {id: mitre,       texto: "MITRE ATT&CK",                           aliases: ["mitre", "att&ck", "tactica", "tecnica"]}
+      - {id: playbook,    texto: "Procedimientos de respuesta (playbooks)", aliases: ["playbook", "procedimiento", "contencion", "ticket"]}
+    preguntas_semilla:
+      - "En el SIEM aparecen 50 intentos fallidos de inicio de sesión de una misma IP en un minuto. ¿Cómo lo investigarías?"
+    guia: "Revisa contra qué cuentas fue, si hubo algún acceso exitoso después, la reputación de la IP y otros eventos relacionados; decide si es fuerza bruta, escala y aplica el playbook (bloqueo, reseteo)."
+    consejo_entrevista:
+      titulo: "Analista de primer nivel"
+      texto: "Explica cómo distingues un falso positivo de un incidente real y qué datos revisarías antes de escalar."
+    plan_brecha:
+      accion: "Instala Wazuh o la versión gratuita de Splunk en un laboratorio y crea reglas para inicios de sesión fallidos."
+      mini_proyecto: "Laboratorio con Wazuh que detecte fuerza bruta por SSH, con la regla, la alerta y un playbook de respuesta documentado."
+
+  - id: gestion_seguridad
+    nombre: "Gestión de la seguridad de la información (ISO 27001)"
+    etiqueta: "ISO 27001"
+    area: seguridad
+    peso_base: 0.6
+    aliases: ["iso 27001", "iso27001", "iso/iec 27001", "sgsi", "seguridad de la informacion", "nist csf", "nist",
+              "gestion de riesgos de ti", "analisis de riesgos", "pci dss", "cis controls", "auditoria de seguridad",
+              "cumplimiento normativo", "gobierno de ti", "cobit"]
+    relacionadas: ["itil", "ciberseguridad"]
+    conceptos_clave:
+      - {id: riesgos,     texto: "Evaluación y tratamiento de riesgos",    aliases: ["riesgo", "probabilidad", "impacto", "tratamiento", "matriz de riesgo"]}
+      - {id: controles,   texto: "Controles del Anexo A",                  aliases: ["control", "anexo a", "declaracion de aplicabilidad", "soa"]}
+      - {id: activos,     texto: "Inventario y clasificación de activos",  aliases: ["activo", "inventario", "clasificacion", "propietario"]}
+      - {id: mejora,      texto: "Ciclo de mejora continua (PDCA)",        aliases: ["pdca", "mejora continua", "planear", "auditoria", "revision"]}
+      - {id: politicas,   texto: "Políticas y concientización",            aliases: ["politica", "procedimiento", "concientiz", "capacitacion"]}
+    preguntas_semilla:
+      - "¿Cómo harías un análisis de riesgos sencillo para los sistemas de una empresa pequeña?"
+    guia: "Inventaria activos, identifica amenazas y vulnerabilidades, estima probabilidad e impacto en una matriz, elige tratamiento (mitigar, transferir, aceptar, evitar) y asigna responsables."
+    consejo_entrevista:
+      titulo: "Seguridad como gestión"
+      texto: "Muestra que entiendes que la seguridad también es documentación, responsables y mejora continua, no solo herramientas."
+    plan_brecha:
+      accion: "Estudia la estructura de ISO/IEC 27001 y el NIST Cybersecurity Framework; existen cursos introductorios gratuitos."
+      mini_proyecto: "Matriz de riesgos y declaración de aplicabilidad para una empresa ficticia, con cinco controles priorizados."
+
+  # ===================================================================== SOPORTE E INFRAESTRUCTURA DE TI
+  - id: soporte_tecnico
+    nombre: "Soporte técnico y mesa de ayuda"
+    etiqueta: "Soporte técnico"
+    area: soporte
+    peso_base: 0.8
+    aliases: ["soporte tecnico", "mesa de ayuda", "help desk", "helpdesk", "service desk", "mesa de servicio",
+              "soporte a usuarios", "soporte de primer nivel", "soporte n1", "soporte n2", "soporte en sitio",
+              "mantenimiento preventivo", "mantenimiento correctivo", "mantenimiento de equipo de computo",
+              "cableado estructurado", "glpi", "servicenow", "freshdesk"]
+    relacionadas: ["itil"]
+    conceptos_clave:
+      - {id: diagnostico, texto: "Diagnóstico ordenado del problema",      aliases: ["diagnostic", "descartar", "reproduc", "causa", "paso a paso", "aislar"]}
+      - {id: tickets,     texto: "Registro y seguimiento de tickets",      aliases: ["ticket", "registro", "seguimiento", "documenta", "base de conocimiento"]}
+      - {id: prioridad,   texto: "Prioridad, impacto y escalamiento",      aliases: ["prioridad", "impacto", "urgencia", "escala", "segundo nivel"]}
+      - {id: usuario,     texto: "Comunicación con el usuario",            aliases: ["usuario", "explicar", "paciencia", "comunica", "lenguaje sencillo"]}
+      - {id: basicos,     texto: "Revisiones básicas de red y equipo",     aliases: ["ping", "ipconfig", "cable", "reinici", "controlador", "driver"]}
+    preguntas_semilla:
+      - "Un usuario te llama porque no tiene internet en su computadora. ¿Cómo diagnosticas el problema paso a paso?"
+      - "Tienes tres tickets al mismo tiempo: la impresora de un área, la contraseña del director y el sistema de ventas caído. ¿Cómo priorizas?"
+    guia: "Ve de lo físico a lo lógico: cable o wifi, IP con ipconfig, ping a la puerta de enlace, DNS; registra todo en el ticket. Prioriza por impacto y urgencia: el sistema de ventas primero."
+    consejo_entrevista:
+      titulo: "Servicio y método"
+      texto: "En soporte se evalúa tu orden para diagnosticar y tu trato con el usuario; cuenta un caso real, aunque sea de tu servicio social."
+    plan_brecha:
+      accion: "Estudia el temario de CompTIA A+ o el Certificado de Soporte de TI de Google y practica diagnósticos en máquinas virtuales."
+      mini_proyecto: "Base de conocimiento con diez guías de solución (red, impresoras, correo, contraseñas) y una mesa de ayuda GLPI de prueba."
+
+  - id: windows_server
+    nombre: "Administración de Windows Server"
+    etiqueta: "Windows Server"
+    area: soporte
+    peso_base: 0.7
+    aliases: ["windows server", "windows server 2016", "windows server 2019", "windows server 2022", "iis",
+              "servidores windows", "administracion de windows", "wsus"]
+    relacionadas: ["linux"]
+    conceptos_clave:
+      - {id: roles,      texto: "Roles y características (DNS, DHCP, archivos)", aliases: ["rol", "caracteristica", "dns", "dhcp", "servidor de archivos"]}
+      - {id: permisos,   texto: "Permisos NTFS y recursos compartidos",   aliases: ["ntfs", "permiso", "recurso compartido", "carpeta compartida", "share"]}
+      - {id: respaldos,  texto: "Respaldos y restauración",               aliases: ["respaldo", "backup", "restaur", "windows server backup"]}
+      - {id: parches,    texto: "Actualizaciones y parches",              aliases: ["actualizacion", "parche", "wsus", "update"]}
+      - {id: eventos,    texto: "Visor de eventos y diagnóstico",         aliases: ["visor de eventos", "event viewer", "evento", "log"]}
+    preguntas_semilla:
+      - "¿Cómo configurarías una carpeta compartida en Windows Server para que solo el área de finanzas pueda modificarla?"
+    guia: "Crea un grupo de finanzas, comparte la carpeta y asigna permisos NTFS de modificación solo a ese grupo; recuerda que se aplica el permiso más restrictivo entre recurso compartido y NTFS."
+    consejo_entrevista:
+      titulo: "Servidores en empresas"
+      texto: "Usa la evaluación gratuita de Windows Server en una máquina virtual y cuenta qué roles configuraste."
+    plan_brecha:
+      accion: "Instala Windows Server de evaluación en una VM y configura DNS, DHCP, carpetas compartidas y respaldos."
+      mini_proyecto: "Laboratorio documentado con Windows Server que ofrezca DHCP, DNS y carpetas por departamento con permisos NTFS."
+
+  - id: active_directory
+    nombre: "Active Directory"
+    etiqueta: "Active Directory"
+    area: soporte
+    peso_base: 0.7
+    aliases: ["active directory", "directorio activo", "ad ds", "ldap", "entra id", "azure ad", "azure active directory",
+              "gpo", "gpos", "politicas de grupo", "directivas de grupo", "controlador de dominio"]
+    implica: ["windows_server"]
+    conceptos_clave:
+      - {id: estructura, texto: "Dominio, unidades organizativas y grupos", aliases: ["dominio", "unidad organizativa", "ou", "grupo", "bosque"]}
+      - {id: gpo,        texto: "Directivas de grupo (GPO)",              aliases: ["gpo", "directiva", "politica de grupo", "group policy"]}
+      - {id: usuarios,   texto: "Alta, baja y desbloqueo de usuarios",    aliases: ["alta", "baja", "desbloque", "restablecer", "contrasena", "cuenta"]}
+      - {id: dns,        texto: "DNS y autenticación (Kerberos)",         aliases: ["dns", "kerberos", "controlador de dominio", "replicacion"]}
+    preguntas_semilla:
+      - "¿Cómo harías que todas las computadoras del área de ventas tengan el mismo fondo de pantalla y bloqueen la sesión tras 10 minutos?"
+    guia: "Coloca los equipos o usuarios en una unidad organizativa de ventas y vincula una GPO con esas configuraciones; luego verifica con gpupdate y gpresult."
+    consejo_entrevista:
+      titulo: "Identidades en la empresa"
+      texto: "Explica el proceso completo de alta y baja de un empleado: cuenta, grupos, accesos y su revocación."
+    plan_brecha:
+      accion: "Monta un controlador de dominio de laboratorio y practica OU, grupos, GPO y unión de equipos al dominio."
+      mini_proyecto: "Dominio de laboratorio con tres OU, grupos por área, dos GPO y un script de PowerShell para dar de alta usuarios desde un CSV."
+
+  - id: powershell
+    nombre: "PowerShell"
+    area: soporte
+    peso_base: 0.5
+    aliases: ["powershell", "power shell", "scripts de powershell", "windows powershell"]
+    relacionadas: ["bash"]
+    conceptos_clave:
+      - {id: cmdlets,    texto: "Cmdlets y la convención Verbo-Sustantivo", aliases: ["cmdlet", "get-", "set-", "verbo", "get-help"]}
+      - {id: objetos,    texto: "Tubería de objetos",                     aliases: ["objeto", "pipeline", "tuberia", "where-object", "select-object"]}
+      - {id: scripts,    texto: "Scripts, parámetros y política de ejecución", aliases: ["script", "parametro", "executionpolicy", "politica de ejecucion", "ps1"]}
+      - {id: remoto,     texto: "Administración remota",                  aliases: ["remoto", "invoke-command", "enter-pssession", "winrm"]}
+    preguntas_semilla:
+      - "¿Cómo usarías PowerShell para encontrar las cuentas que no han iniciado sesión en 90 días?"
+    guia: "Menciona Get-ADUser con la propiedad LastLogonDate, filtrar con Where-Object y exportar con Export-Csv; recalca que PowerShell pasa objetos, no texto."
+    consejo_entrevista:
+      titulo: "Automatizar en Windows"
+      texto: "Cuenta una tarea repetitiva de soporte que hayas automatizado o que automatizarías con un script."
+    plan_brecha:
+      accion: "Practica cmdlets básicos, la tubería de objetos y scripts con parámetros en PowerShell 7."
+      mini_proyecto: "Script de PowerShell que genere un inventario de equipos (sistema, disco, memoria) y lo exporte a CSV."
+
+  - id: itil
+    nombre: "ITIL y gestión de servicios de TI"
+    etiqueta: "ITIL"
+    area: soporte
+    peso_base: 0.5
+    aliases: ["itil", "itil v4", "itil 4", "itsm", "gestion de servicios de ti", "gestion de incidentes",
+              "gestion de cambios", "gestion de problemas", "acuerdos de nivel de servicio"]
+    relacionadas: ["soporte_tecnico"]
+    conceptos_clave:
+      - {id: incidente_problema, texto: "Incidente frente a problema",    aliases: ["incidente", "problema", "causa raiz", "solucion temporal", "workaround"]}
+      - {id: cambios,    texto: "Gestión de cambios",                     aliases: ["cambio", "aprobacion", "cab", "ventana de mantenimiento", "rollback"]}
+      - {id: sla,        texto: "Acuerdos de nivel de servicio",          aliases: ["sla", "nivel de servicio", "tiempo de respuesta", "tiempo de resolucion"]}
+      - {id: solicitudes,texto: "Solicitudes de servicio y catálogo",     aliases: ["solicitud", "catalogo", "requerimiento"]}
+    preguntas_semilla:
+      - "¿Qué diferencia hay entre un incidente y un problema según ITIL? Dame un ejemplo."
+    guia: "El incidente es la interrupción que se restablece rápido (aunque sea con un workaround); el problema es la causa raíz detrás de incidentes repetidos, que se investiga para eliminarla."
+    consejo_entrevista:
+      titulo: "Procesos de servicio"
+      texto: "Relaciona ITIL con algo que hayas vivido: un fallo que se repetía hasta que alguien encontró la causa."
+    plan_brecha:
+      accion: "Estudia los conceptos de ITIL 4 Foundation: prácticas de incidentes, problemas, cambios y niveles de servicio."
+      mini_proyecto: "Diseña el flujo de incidentes y cambios de una mesa de ayuda ficticia con categorías, prioridades y SLA."
+
+  - id: virtualizacion
+    nombre: "Virtualización (VMware/Hyper-V)"
+    etiqueta: "Virtualización"
+    area: soporte
+    peso_base: 0.6
+    aliases: ["virtualizacion", "vmware", "vsphere", "esxi", "vcenter", "hyper-v", "hyperv", "proxmox", "virtualbox",
+              "maquinas virtuales", "kvm", "citrix"]
+    relacionadas: ["docker"]
+    conceptos_clave:
+      - {id: hipervisor,  texto: "Hipervisores tipo 1 y tipo 2",           aliases: ["hipervisor", "hypervisor", "tipo 1", "tipo 2", "bare metal"]}
+      - {id: recursos,    texto: "Asignación de CPU, memoria y disco",     aliases: ["vcpu", "cpu", "memoria", "disco", "aprovisionamiento", "thin"]}
+      - {id: snapshots,   texto: "Snapshots y respaldos",                  aliases: ["snapshot", "instantanea", "respaldo", "backup"]}
+      - {id: redes,       texto: "Redes virtuales",                        aliases: ["switch virtual", "vswitch", "nat", "puente", "bridge", "vlan"]}
+      - {id: alta_disp,   texto: "Migración en vivo y alta disponibilidad", aliases: ["vmotion", "migracion en vivo", "alta disponibilidad", "cluster"]}
+    preguntas_semilla:
+      - "¿Qué diferencia hay entre un snapshot de una máquina virtual y un respaldo, y por qué no conviene dejar snapshots por semanas?"
+    guia: "El snapshot guarda un punto para volver atrás antes de un cambio, pero depende del disco original y crece con el tiempo; el respaldo es una copia independiente para recuperar ante pérdida."
+    consejo_entrevista:
+      titulo: "Infraestructura virtual"
+      texto: "Relaciona máquinas virtuales con contenedores: cuándo usarías cada uno."
+    plan_brecha:
+      accion: "Instala Proxmox o ESXi en una máquina de pruebas (o anidado) y practica redes virtuales, snapshots y respaldos."
+      mini_proyecto: "Laboratorio virtual con tres VM en redes separadas, un procedimiento de snapshot antes de cambios y respaldos programados."
+
+  # ===================================================================== ANÁLISIS, DISEÑO Y SISTEMAS EMPRESARIALES
+  - id: analisis_requisitos
+    nombre: "Análisis de requisitos y UML"
+    etiqueta: "Análisis y UML"
+    area: analisis
+    peso_base: 0.6
+    aliases: ["uml", "diagramas uml", "analisis de requerimientos", "analisis de requisitos", "levantamiento de requerimientos",
+              "levantamiento de requisitos", "requerimientos funcionales", "requisitos funcionales", "casos de uso",
+              "diagrama de casos de uso", "analista de sistemas", "analista funcional", "bpmn", "modelado de procesos"]
+    relacionadas: ["agil", "ux_figma"]
+    conceptos_clave:
+      - {id: funcionales,  texto: "Requisitos funcionales y no funcionales", aliases: ["funcional", "no funcional", "rendimiento", "seguridad", "disponibilidad"]}
+      - {id: entrevistas,  texto: "Levantamiento con usuarios",             aliases: ["entrevista", "usuario", "stakeholder", "interesado", "cuestionario", "observacion"]}
+      - {id: casos_uso,    texto: "Casos de uso y actores",                 aliases: ["caso de uso", "actor", "escenario", "flujo alterno"]}
+      - {id: diagramas,    texto: "Diagramas UML (clases, secuencia, actividades)", aliases: ["diagrama de clases", "secuencia", "actividad", "diagrama", "uml"]}
+      - {id: validacion,   texto: "Validación y criterios de aceptación",   aliases: ["validar", "criterio de aceptacion", "prototipo", "trazabilidad", "ambiguo"]}
+    preguntas_semilla:
+      - "Un cliente te dice que quiere 'un sistema para controlar su inventario'. ¿Cómo levantarías los requisitos antes de programar?"
+    guia: "Identifica usuarios y procesos actuales, entrevista y observa, separa requisitos funcionales y no funcionales, modela casos de uso, valida con un prototipo y define criterios de aceptación."
+    consejo_entrevista:
+      titulo: "Entender antes de construir"
+      texto: "Cuenta cómo aclaraste un requisito ambiguo en un proyecto escolar o de residencia y qué habría pasado si no lo hacías."
+    plan_brecha:
+      accion: "Repasa UML (casos de uso, clases y secuencia) y técnicas de levantamiento de requisitos."
+      mini_proyecto: "Documento de requisitos de un sistema real pequeño con casos de uso, diagrama de clases, de secuencia y criterios de aceptación."
+
+  - id: ux_figma
+    nombre: "Diseño UX/UI con Figma"
+    etiqueta: "UX/Figma"
+    area: analisis
+    peso_base: 0.5
+    aliases: ["figma", "ux", "ui/ux", "ux/ui", "diseno ux", "diseno ui", "experiencia de usuario", "user experience",
+              "diseno de interfaces", "wireframes", "wireframe", "prototipado", "adobe xd", "design thinking", "usabilidad"]
+    relacionadas: ["html_css", "analisis_requisitos"]
+    conceptos_clave:
+      - {id: investigacion,texto: "Investigación con usuarios",             aliases: ["usuario", "entrevista", "persona", "investigacion", "encuesta"]}
+      - {id: prototipo,    texto: "Wireframes y prototipos",               aliases: ["wireframe", "prototipo", "maqueta", "boceto", "baja fidelidad", "alta fidelidad"]}
+      - {id: pruebas,      texto: "Pruebas de usabilidad",                 aliases: ["usabilidad", "prueba con usuarios", "tarea", "observa", "iterac"]}
+      - {id: sistema,      texto: "Sistema de diseño y componentes",       aliases: ["sistema de diseno", "componente", "variante", "auto layout", "estilo"]}
+      - {id: accesibilidad,texto: "Accesibilidad y jerarquía visual",      aliases: ["accesib", "contraste", "jerarquia", "tipografia", "wcag"]}
+    preguntas_semilla:
+      - "¿Cómo validarías que el diseño de una pantalla de registro es fácil de usar antes de que se programe?"
+    guia: "Haz un prototipo en Figma, pide a cinco usuarios reales que completen la tarea mientras observas, anota dónde dudan, corrige e itera; cuida contraste y mensajes de error claros."
+    consejo_entrevista:
+      titulo: "Diseño centrado en usuarios"
+      texto: "Lleva un caso de tu portafolio con el problema, el proceso y qué cambiaste tras probar con usuarios."
+    plan_brecha:
+      accion: "Practica Figma (componentes, auto layout, prototipos) y realiza una prueba de usabilidad sencilla."
+      mini_proyecto: "Caso de estudio de rediseño de una app con investigación, wireframes, prototipo en Figma y resultados de cinco pruebas."
+
+  - id: sap_erp
+    nombre: "SAP y sistemas ERP"
+    etiqueta: "SAP/ERP"
+    area: analisis
+    peso_base: 0.5
+    aliases: ["sap", "sap erp", "sap s/4hana", "s/4hana", "sap hana", "abap", "sap abap", "sap fi", "sap mm", "sap sd",
+              "erp", "sistemas erp", "odoo", "dynamics 365", "oracle netsuite", "netsuite"]
+    conceptos_clave:
+      - {id: modulos,     texto: "Módulos y procesos de negocio",          aliases: ["modulo", "finanzas", "compras", "ventas", "inventario", "proceso"]}
+      - {id: datos_maestros,texto: "Datos maestros",                       aliases: ["dato maestro", "maestro", "catalogo", "cliente", "proveedor", "material"]}
+      - {id: integracion, texto: "Integración entre áreas",                aliases: ["integra", "flujo", "orden de compra", "factura", "contabil"]}
+      - {id: configuracion,texto: "Parametrización frente a desarrollo a la medida", aliases: ["parametriz", "configura", "personaliz", "a la medida", "abap"]}
+    preguntas_semilla:
+      - "¿Qué ventaja tiene para una empresa usar un ERP en lugar de sistemas separados para compras, inventario y contabilidad?"
+    guia: "Explica que un ERP integra los procesos sobre los mismos datos maestros: una orden de compra actualiza inventario y contabilidad sin capturar dos veces, y reduce errores."
+    consejo_entrevista:
+      titulo: "Procesos de negocio"
+      texto: "En vacantes de ERP se valora entender el proceso del área (compras, ventas, finanzas), no solo la herramienta."
+    plan_brecha:
+      accion: "Toma los cursos introductorios gratuitos de SAP Learning o instala Odoo Community para practicar procesos."
+      mini_proyecto: "Implementa en Odoo Community el flujo compra-inventario-venta de un negocio ficticio y documenta la configuración."
+
+  # ===================================================================== EMBEBIDOS Y VIDEOJUEGOS
+  - id: iot_embebidos
+    nombre: "Sistemas embebidos e IoT (Arduino/ESP32)"
+    etiqueta: "IoT y embebidos"
+    area: embebidos
+    peso_base: 0.6
+    aliases: ["arduino", "esp32", "esp8266", "raspberry pi", "raspberry", "iot", "internet de las cosas", "internet of things",
+              "microcontrolador", "microcontroladores", "sistemas embebidos", "embebidos", "embedded", "mqtt", "stm32", "plc", "plcs"]
+    relacionadas: ["c_lenguaje", "cpp"]
+    conceptos_clave:
+      - {id: gpio,        texto: "Entradas y salidas (GPIO, ADC, PWM)",     aliases: ["gpio", "pin", "adc", "pwm", "analogic", "digital"]}
+      - {id: protocolos,  texto: "Protocolos (I2C, SPI, UART)",             aliases: ["i2c", "spi", "uart", "serial", "protocolo"]}
+      - {id: mqtt,        texto: "Comunicación IoT (MQTT, HTTP)",           aliases: ["mqtt", "broker", "publica", "suscrib", "wifi"]}
+      - {id: energia,     texto: "Bajo consumo y sueño profundo",           aliases: ["consumo", "bateria", "deep sleep", "sueno profundo", "energia"]}
+      - {id: tiempo,      texto: "Interrupciones y temporización",          aliases: ["interrupcion", "interrupt", "millis", "delay", "timer", "rtos"]}
+    preguntas_semilla:
+      - "¿Cómo diseñarías un sensor con ESP32 que envíe la temperatura cada 5 minutos y dure semanas con batería?"
+    guia: "Menciona leer el sensor, publicar por MQTT, usar deep sleep entre lecturas, minimizar el tiempo con wifi encendido y reintentar si el broker no responde."
+    consejo_entrevista:
+      titulo: "Hardware y software"
+      texto: "Lleva fotos o un video de un prototipo que hayas armado y explica los problemas reales que resolviste."
+    plan_brecha:
+      accion: "Practica con un ESP32: lectura de sensores, PWM, I2C y publicación por MQTT."
+      mini_proyecto: "Estación de monitoreo con ESP32 que publique por MQTT y un tablero que grafique las lecturas."
+
+  - id: unity
+    nombre: "Desarrollo de videojuegos con Unity"
+    etiqueta: "Unity"
+    area: videojuegos
+    peso_base: 0.6
+    aliases: ["unity", "unity3d", "unity 3d", "unity engine", "motor unity"]
+    implica: ["csharp"]
+    conceptos_clave:
+      - {id: ciclo,       texto: "Ciclo de vida de los scripts (Start, Update)", aliases: ["start", "update", "awake", "fixedupdate", "monobehaviour"]}
+      - {id: fisica,      texto: "Física y colisiones",                     aliases: ["rigidbody", "collider", "colision", "fisica", "trigger"]}
+      - {id: prefabs,     texto: "Prefabs y escenas",                       aliases: ["prefab", "escena", "scene", "gameobject", "componente"]}
+      - {id: rendimiento, texto: "Rendimiento (object pooling, frames)",    aliases: ["pool", "fps", "frame", "profiler", "garbage", "rendimiento"]}
+    preguntas_semilla:
+      - "¿Por qué el movimiento con física se programa en FixedUpdate y no en Update en Unity?"
+    guia: "Explica que Update corre una vez por cuadro (variable) y FixedUpdate a intervalos fijos sincronizados con el motor de física; para lo demás se usa Time.deltaTime."
+    consejo_entrevista:
+      titulo: "Juegos que se pueden jugar"
+      texto: "Lleva un juego publicado en itch.io o un video y explica una mecánica que programaste."
+    plan_brecha:
+      accion: "Sigue las rutas oficiales de Unity Learn (Junior Programmer) y termina un juego pequeño."
+      mini_proyecto: "Juego 2D completo con menú, tres niveles, física, object pooling y publicado en itch.io."
 
 # Entrada especial para la pregunta abierta final (no es competencia catalogada para R01–R03).
 proyecto:

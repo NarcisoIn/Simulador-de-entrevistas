@@ -5,6 +5,18 @@ Heurística de tipo: lo que aparece bajo un encabezado "Deseable", "Plus", "Valo
 obligatorio. Si una competencia aparece en ambos lados (p. ej. Docker en "Responsabilidades" y
 en "Deseable"), gana DESEABLE: la mención explícita es la señal más específica. Las secciones
 "Ofrecemos", "Beneficios" o "Prestaciones" no generan requisitos.
+
+Requisitos no catalogados (modo heurístico): en las secciones de requisitos ("Requisitos",
+"Conocimientos", "Perfil", "Deseable"…), cada elemento de una viñeta que no casa con el catálogo
+se convierte en un requisito con `competencia_id=None` para que R05 lo busque literalmente en el
+CV. Un elemento es lo que queda al partir la línea por comas, punto y coma, dos puntos, " / ", "y", "o"
+("z/OS" o "CI/CD" no se parten);
+se le quitan muletillas iniciales ("Experiencia con", "Conocimientos de", "2 años de") y se acepta
+solo si tiene de 1 a 4 palabras, ninguna es de habilidades blandas o condiciones del puesto
+("liderazgo", "horario", "residir") y alguna parece nombre propio, sigla o versión (mayúscula o
+dígito); el término empieza en esa palabra ("Publicación en Google Play" → "Google Play"). La
+mayúscula inicial de la línea no cuenta (es solo inicio de oración), salvo que el elemento sea una
+sola palabra ("- Salesforce."). Las responsabilidades no generan no catalogados.
 """
 from __future__ import annotations
 
@@ -24,6 +36,25 @@ MIN_REQUISITOS = 3
 MARCAS_DESEABLE = ("deseable", "plus", "valoramos", "nice to have", "se valorara", "se valora",
                    "puntos extra", "opcional")
 MARCAS_OFRECEMOS = ("ofrecemos", "beneficios", "prestaciones", "te ofrecemos", "que ofrecemos")
+MARCAS_REQUISITO = ("requisito", "requisitos", "requerimiento", "requerimientos", "conocimiento", "conocimientos",
+                    "habilidades", "perfil", "indispensable", "competencias", "tecnologias", "stack", "skills",
+                    "requirements", "necesitas", "buscamos", "herramientas", "certificaciones", "experiencia")
+MAX_NO_CATALOGADOS = 10
+# Muletillas que se quitan al inicio o al final de un elemento ("Experiencia con COBOL" → "COBOL").
+_RELLENO = frozenset("""experiencia comprobable con en de del sobre el la los las un una al lo minimo minima
+    conocimiento conocimientos manejo dominio uso usar nociones familiaridad buen buena buenos solido solidos solida
+    basico basicos basica avanzado avanzados avanzada intermedio intermedios deseable indispensable plus
+    herramienta herramientas tecnologia tecnologias lenguaje lenguajes plataforma plataformas practica previa
+    tecnico tecnicos ano anos mes meses nivel etc paqueteria paquete""".split())
+# Palabras que delatan habilidades blandas o condiciones del puesto: el elemento se ignora.
+_NO_TECNICO = frozenset("""capacidad habilidad habilidades trabajo trabajar equipo liderazgo comunicacion proactivo
+    proactiva proactividad responsable responsabilidad disponibilidad actitud iniciativa compromiso puntualidad
+    organizacion organizado organizada analitico analitica creatividad creativo creativa empatia orientacion
+    aprendizaje aprender ganas pasion gusto interes edad sexo residir radicar vivir horario horarios viajar
+    licencia presion resolucion problemas pensamiento critico negociacion atencion cliente clientes espanol
+    titulo cedula estudios escolaridad bachillerato preparatoria nacionalidad persona personas candidato
+    candidata honestidad etica valores excelente presentacion automovil auto propio referencias""".split())
+_SEPARADORES = re.compile(r"[,;:]|\s+/\s+|\s+(?:y/o|y|o|e|u)\s+", re.IGNORECASE)
 _CAMPO = re.compile(r"^\s*(puesto|vacante|empresa|modalidad|ubicaci[oó]n|lugar)\s*:\s*(.+?)\s*$",
                     re.IGNORECASE)
 _VINETA = re.compile(r"^\s*(?:[-•*·▪●◦]|\d+[.)])\s+")
@@ -37,21 +68,28 @@ def _tiene(n: str, marcas: tuple[str, ...]) -> bool:
 
 
 def _es_encabezado(linea: str) -> bool:
+    """Línea corta sin viñeta que termina en ":", o que (sin ":") es solo una marca de sección:
+    "Deseable", "Ofrecemos" o "Requisitos" (hasta 3 palabras y sin tecnologías del catálogo)."""
     s = linea.strip()
     if _VINETA.match(s) or len(s) > 50:
         return False
     n = normalizar(s.rstrip(":"))
-    return s.endswith(":") or _tiene(n, MARCAS_DESEABLE + MARCAS_OFRECEMOS) and len(n.split()) <= 4
+    if s.endswith(":"):
+        return True
+    if _tiene(n, MARCAS_DESEABLE + MARCAS_OFRECEMOS) and len(n.split()) <= 4:
+        return True
+    return _tiene(n, MARCAS_REQUISITO) and len(n.split()) <= 3 and not indice().buscar(s)
 
 
-def lineas_clasificadas(texto: str) -> list[tuple[str, str]]:
-    """[(línea original, tipo)], tipo ∈ {obligatorio, deseable, ofrecemos, campo, encabezado}."""
-    salida, seccion = [], "obligatorio"
+def lineas_con_seccion(texto: str) -> list[tuple[str, str, bool]]:
+    """[(línea original, tipo, en_requisitos)]. `en_requisitos` es True si la línea está bajo un
+    encabezado de requisitos o de deseables; si el texto no tiene encabezados, solo las viñetas."""
+    salida, seccion, en_req = [], "obligatorio", None
     for linea in texto.splitlines():
         if not linea.strip():
             continue
         if _CAMPO.match(linea):
-            salida.append((linea, "campo"))
+            salida.append((linea, "campo", False))
             continue
         n = normalizar(linea)
         if _es_encabezado(linea):
@@ -61,12 +99,56 @@ def lineas_clasificadas(texto: str) -> list[tuple[str, str]]:
                 seccion = "ofrecemos"
             else:
                 seccion = "obligatorio"
-            salida.append((linea, "encabezado"))
+            en_req = seccion == "deseable" or (seccion == "obligatorio" and _tiene(n, MARCAS_REQUISITO))
+            salida.append((linea, "encabezado", False))
             continue
         tipo = seccion
         if tipo == "obligatorio" and _tiene(n, MARCAS_DESEABLE):
             tipo = "deseable"
-        salida.append((linea, tipo))
+        req = en_req if en_req is not None else bool(_VINETA.match(linea))
+        salida.append((linea, tipo, req))
+    return salida
+
+
+def lineas_clasificadas(texto: str) -> list[tuple[str, str]]:
+    """[(línea original, tipo)], tipo ∈ {obligatorio, deseable, ofrecemos, campo, encabezado}."""
+    return [(linea, tipo) for linea, tipo, _ in lineas_con_seccion(texto)]
+
+
+def _parece_nombre_propio(tok: str, inicio_de_linea: bool, unico: bool) -> bool:
+    if re.search(r"\d", tok):
+        return True
+    if inicio_de_linea and not unico:
+        return bool(re.search(r"[A-ZÁÉÍÓÚÑ]", tok[1:]))  # "COBOL", "iOS"; no "Pasión"
+    return bool(re.search(r"[A-ZÁÉÍÓÚÑ]", tok))
+
+
+def terminos_no_catalogados(linea: str) -> list[str]:
+    """Elementos de una línea de requisitos que no están en el catálogo (ver docstring del módulo)."""
+    limpia = re.sub(r"\([^)]*\)", " ", _VINETA.sub("", linea)).strip().rstrip(".")
+    salida: list[str] = []
+    for k, elemento in enumerate(_SEPARADORES.split(limpia)):
+        toks = elemento.split()
+        if not toks or indice().buscar(elemento):
+            continue
+        quitados = 0
+        while toks and (normalizar(toks[0]) in _RELLENO or re.fullmatch(r"\d+\+?", toks[0])):
+            toks.pop(0)
+            quitados += 1
+        while toks and normalizar(toks[-1]) in _RELLENO:
+            toks.pop()
+        if not toks or len(toks) > 4:
+            continue
+        normas = [normalizar(t) for t in toks]
+        if any(not t or t in _NO_TECNICO for t in normas) or not any(re.search(r"[a-z]", t) for t in normas):
+            continue
+        # el término empieza en la primera palabra con aspecto de nombre propio
+        # ("Publicación en Google Play" → "Google Play")
+        unico = len(toks) == 1
+        inicio = next((i for i, t in enumerate(toks)
+                       if _parece_nombre_propio(t, k == 0 and quitados == 0 and i == 0, unico)), None)
+        if inicio is not None:
+            salida.append(recortar(" ".join(toks[inicio:]), 60))
     return salida
 
 
@@ -113,7 +195,8 @@ def requisitos_heuristica(texto: str) -> list[RequisitoVacante]:
         elif tipo == "deseable":
             acumulados[clave]["tipo"] = "deseable"
 
-    for linea, tipo in lineas_clasificadas(texto):
+    no_catalogados = 0
+    for linea, tipo, en_req in lineas_con_seccion(texto):
         if tipo not in ("obligatorio", "deseable"):
             continue
         n = normalizar(linea)
@@ -126,6 +209,14 @@ def requisitos_heuristica(texto: str) -> list[RequisitoVacante]:
         for cid in indice().buscar(linea):
             c = base.competencias[cid]
             agregar(cid, c.nombre_corto, cid, c.categoria, tipo, linea)
+        if en_req and no_catalogados < MAX_NO_CATALOGADOS:
+            for termino in terminos_no_catalogados(linea):
+                clave = "nc:" + normalizar(termino)
+                if clave not in acumulados:
+                    if no_catalogados >= MAX_NO_CATALOGADOS:
+                        break
+                    no_catalogados += 1
+                agregar(clave, termino, None, "tecnico", tipo, linea)
     return [RequisitoVacante(id=f"REQ{i:02d}", termino=d["termino"], competencia_id=d["cid"],
                              tipo=d["tipo"], categoria=d["categoria"], texto_original=d["texto"])
             for i, d in enumerate(acumulados.values(), start=1)]
@@ -153,7 +244,8 @@ def requisitos_llm(ext: ExtraccionVacante, texto: str) -> list[RequisitoVacante]
                              "tipo": r.tipo, "texto": recortar(r.texto_original, 300)}
     for h in requisitos_heuristica(texto):
         clave = h.competencia_id or normalizar(h.termino)
-        if clave not in acumulados and h.categoria not in ("experiencia",):
+        # los no catalogados del barrido no se agregan: el LLM ya extrae términos libres
+        if clave not in acumulados and h.categoria not in ("experiencia",) and h.competencia_id is not None:
             acumulados[clave] = {"termino": h.termino, "cid": h.competencia_id, "categoria": h.categoria,
                                  "tipo": h.tipo, "texto": h.texto_original}
     return [RequisitoVacante(id=f"REQ{i:02d}", termino=d["termino"], competencia_id=d["cid"],

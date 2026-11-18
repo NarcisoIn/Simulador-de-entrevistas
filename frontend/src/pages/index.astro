@@ -615,6 +615,44 @@ import Icono from "../components/Icono.astro";
       flex-wrap: wrap;
       gap: var(--e-2);
     }
+    .vacante__pie {
+      align-items: flex-start;
+    }
+    #limpiar-texto {
+      white-space: nowrap;
+    }
+    .vacante__estado {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+    :global(.vacante__separador) {
+      display: none;
+    }
+    /* Captura 02: puesto y mercado en un solo chip truncado. */
+    .puesto-caja {
+      width: 100%;
+      gap: 6px;
+    }
+    .puesto-caja > div:first-child {
+      flex: 0 1 auto;
+    }
+    .puesto-caja > div:last-of-type {
+      flex: 1 1 0;
+    }
+    .puesto-caja__valor,
+    .puesto-caja__mercado {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .puesto-caja__mercado::before {
+      content: "· ";
+    }
+    /* La institución ya aparece en la formación; en móvil la cabecera queda limpia. */
+    .resumen__cabecera .mono {
+      display: none;
+    }
     .acciones {
       border-radius: 0;
       border-width: 1px 0 0;

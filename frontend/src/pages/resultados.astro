@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import Icono from "../components/Icono.astro";
 import "../styles/resultados.css";
 ---
-<Base titulo="Resultados" paso={3} pantalla="Resultados" regreso="/diagnostico">
+<Base titulo="Resultados" paso={3} pantalla="Resultados" regreso="/diagnostico/">
   <div class="contenedor resultados">
     <section class="tarjeta evaluando" id="evaluando" aria-live="polite" aria-busy="true">
       <p class="evaluando__titulo"><span class="spinner" aria-hidden="true"></span><span id="evaluando-texto">Preparando la evaluación…</span></p>
@@ -16,7 +16,7 @@ import "../styles/resultados.css";
       <div class="alerta__texto">
         <p id="res-error-texto"></p>
       </div>
-      <a class="boton boton--secundario boton--chico" href="/entrevista" id="res-error-accion" hidden>Ir a la entrevista</a>
+      <a class="boton boton--secundario boton--chico" href="/entrevista/" id="res-error-accion" hidden>Ir a la entrevista</a>
       <button type="button" class="boton boton--secundario boton--chico" id="res-reintentar" hidden><Icono nombre="refresh" tam={16} />Reintentar</button>
     </div>
 
@@ -86,7 +86,7 @@ import "../styles/resultados.css";
 
       <section class="res-acciones bandeja-movil no-imprimir" aria-label="Acciones">
         <button type="button" class="boton boton--secundario boton--grande" id="otra-vacante">Analizar otra vacante</button>
-        <a class="boton boton--primario boton--grande" href="/entrevista?modo=nueva">Repetir entrevista<Icono nombre="replay" tam={18} /></a>
+        <a class="boton boton--primario boton--grande" href="/entrevista/?modo=nueva">Repetir entrevista<Icono nombre="replay" tam={18} /></a>
       </section>
       <p class="solo-impresion mono" id="pie-impresion"></p>
     </div>

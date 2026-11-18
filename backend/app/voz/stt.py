@@ -24,6 +24,10 @@ class AudioLargo(Exception):
         self.duracion_s = duracion_s
 
 
+class AudioIlegible(Exception):
+    """El audio no se pudo decodificar (formato no reconocido o flujo corrupto)."""
+
+
 @dataclass(repr=False)
 class ResultadoSTT:
     texto: str = field(repr=False)
@@ -87,8 +91,40 @@ def duracion_wav(audio: bytes) -> float | None:
     return data_len / byte_rate
 
 
+def duracion_audio(audio: bytes, tope_s: float | None = None) -> float | None:
+    """Duración real del audio (wav/webm/ogg) decodificando en memoria con PyAV. None si no se puede medir.
+
+    El webm de MediaRecorder no trae duración en la cabecera, así que se suman las muestras decodificadas.
+    Con `tope_s` se deja de decodificar en cuanto se supera (basta para rechazar audio largo).
+    """
+    dur = duracion_wav(audio)
+    if dur is not None:
+        return dur
+    try:
+        import av
+
+        with av.open(io.BytesIO(audio), mode="r") as cont:
+            if not cont.streams.audio:
+                return None
+            total = 0.0
+            for frame in cont.decode(audio=0):
+                if frame.sample_rate:
+                    total += frame.samples / frame.sample_rate
+                if tope_s is not None and total > tope_s:
+                    break
+        return total if total > 0 else None
+    except Exception as exc:  # noqa: BLE001  (formato no reconocido o flujo corrupto)
+        log.debug("No se pudo medir el audio: %s", type(exc).__name__)
+        return None
+
+
 class FakeSTT:
-    """AI_MODE=mock: devuelve tests/fixtures/respuesta.txt con palabras y tiempos sintéticos."""
+    """AI_MODE=mock: devuelve tests/fixtures/respuesta.txt con palabras y tiempos sintéticos.
+
+    La duración es la real del audio recibido; las marcas de las palabras se escalan a ella para que las
+    métricas de habla sean coherentes. Si el audio no se puede decodificar se lanza AudioIlegible, igual que
+    fallaría faster-whisper con el mismo audio: nunca se inventa una duración.
+    """
 
     etiqueta = "mock"
 
@@ -103,16 +139,22 @@ class FakeSTT:
         return None
 
     def transcribir(self, audio: bytes, initial_prompt: str | None = None) -> ResultadoSTT:
-        dur = duracion_wav(audio)
+        dur = duracion_audio(audio, tope_s=self.s.max_audio_s)
         if dur is not None and dur > self.s.max_audio_s:
             raise AudioLargo(dur)
         if len(audio) < 1000:  # tratamos los fragmentos diminutos como silencio
             return ResultadoSTT(texto="", palabras=[], duracion_s=round(dur or 0.0, 2))
-        palabras, t = [], 0.6
-        for w in self.texto.split():
-            palabras.append(Palabra(texto=w, inicio=round(t, 2), fin=round(t + 0.3, 2)))
-            t += 0.4
-        return ResultadoSTT(texto=self.texto, palabras=palabras, duracion_s=round(dur or t + 0.4, 2))
+        if dur is None:
+            raise AudioIlegible("no se pudo decodificar el audio")
+        dur = round(dur, 2)
+        # Ritmo base (0.6 s de arranque, 0.3 s por palabra, 0.1 s de hueco) escalado a la duración real.
+        tokens = self.texto.split()
+        k = dur / (0.6 + 0.4 * len(tokens) + 0.3)
+        palabras = []
+        for i, w in enumerate(tokens):
+            ini = (0.6 + 0.4 * i) * k
+            palabras.append(Palabra(texto=w, inicio=round(ini, 2), fin=round(min(ini + 0.3 * k, dur), 2)))
+        return ResultadoSTT(texto=self.texto, palabras=palabras, duracion_s=dur)
 
 
 def crear_stt(s: Settings):

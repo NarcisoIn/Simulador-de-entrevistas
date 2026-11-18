@@ -5,6 +5,9 @@
 - Coincidencia de habilidades: n-gramas de 1 a 4 tokens con límites de palabra. Difusa
   (`rapidfuzz.fuzz.ratio ≥ 92`) solo para alias de 5 caracteres o más. Los `alias_estrictos`
   se buscan en el texto ORIGINAL, sensibles a mayúsculas ("Go" sí, "go" no).
+- Solapamiento: una coincidencia contenida en otra más larga de una competencia distinta se
+  descarta, salvo que la larga implique a la corta ("React Native" no es React; "SQL Server" sí
+  es SQL porque sql_server ⇒ sql).
 - Coincidencia de conceptos de la rúbrica (`contiene_alias_concepto`): más laxa, porque se
   aplica a respuestas habladas. Alias de 5+ caracteres valen como prefijo ("aislad" → "aislada");
   los cortos exigen palabra completa con plural opcional ("mock" → "mocks").
@@ -73,6 +76,9 @@ class IndiceAlias:
         self.exactos: dict[str, str] = {}
         self.por_tokens: dict[int, list[str]] = {}
         self.estrictos: list[tuple[re.Pattern[str], str]] = []
+        # cierre transitivo de `implica` (el grafo es acíclico, validado al cargar)
+        self.cierre: dict[str, set[str]] = {k: set(base.implicadas(k, max_saltos=len(base.competencias)))
+                                            for k in base.competencias}
         for c in base.competencias.values():
             if c.categoria == "formacion":
                 continue  # la formación la evalúa R04 con la carrera, no por alias
@@ -84,10 +90,9 @@ class IndiceAlias:
             for a in c.alias_estrictos:
                 self.estrictos.append((patron_estricto(a), c.id))
 
-    def buscar(self, texto: str) -> dict[str, str]:
-        """{competencia_id: alias encontrado} en el texto (orden de primera aparición)."""
-        encontrados: dict[str, tuple[int, str]] = {}
-        toks = tokens(texto)
+    def _coincidencias(self, toks: list[str]) -> list[tuple[int, int, str, str]]:
+        """[(inicio, n_tokens, competencia_id, alias)] de todos los n-gramas que casan."""
+        salida = []
         for n in range(1, 5):
             candidatos = self.por_tokens.get(n, [])
             for i in range(len(toks) - n + 1):
@@ -98,8 +103,32 @@ class IndiceAlias:
                     r = process.extractOne(g, candidatos, scorer=fuzz.ratio, score_cutoff=UMBRAL_DIFUSO)
                     if r:
                         alias, cid = r[0], self.exactos[r[0]]
-                if cid and (cid not in encontrados or i < encontrados[cid][0]):
-                    encontrados[cid] = (i, alias)
+                if cid:
+                    salida.append((i, n, cid, alias))
+        return salida
+
+    def _contenida(self, i: int, n: int, cid: str, todas: list[tuple[int, int, str, str]]) -> bool:
+        """True si la coincidencia (i, n, cid) queda dentro de una más larga de OTRA competencia que
+        no implica a `cid`. Así "React Native" no cuenta como React, ni "SQL injection" como SQL,
+        pero "SQL Server" sí cuenta como SQL (sql_server ⇒ sql) y "Docker Compose" como Docker."""
+        for j, m, otro, _ in todas:
+            if m > n and otro != cid and j <= i and i + n <= j + m and cid not in self.cierre[otro]:
+                return True
+        return False
+
+    def buscar(self, texto: str) -> dict[str, str]:
+        """{competencia_id: alias encontrado} en el texto (orden de primera aparición).
+
+        Una coincidencia corta contenida en una más larga de otra competencia se descarta salvo
+        que la larga implique a la corta (ver `_contenida`)."""
+        encontrados: dict[str, tuple[int, str]] = {}
+        toks = tokens(texto)
+        todas = self._coincidencias(toks)
+        for i, n, cid, alias in todas:
+            if self._contenida(i, n, cid, todas):
+                continue
+            if cid not in encontrados or i < encontrados[cid][0]:
+                encontrados[cid] = (i, alias)
         for patron, cid in self.estrictos:
             m = patron.search(texto)
             if m and cid not in encontrados:

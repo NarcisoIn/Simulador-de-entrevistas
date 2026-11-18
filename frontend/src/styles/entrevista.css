@@ -92,11 +92,15 @@
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: var(--e-4);
-  align-items: start;
+  align-items: stretch;
 }
 
 .sala[data-colapsada] {
   grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.sala[data-colapsada] .transcripcion {
+  align-self: start;
 }
 
 .pregunta {
@@ -296,9 +300,17 @@
   cursor: not-allowed;
 }
 
-.zona-mic[data-vista="pensando"] .mic,
-.zona-mic[data-sin-mic] .mic {
+.zona-mic[data-vista="pensando"] .mic {
   opacity: 0.6;
+}
+
+/* Sin permiso: se ve como en la captura 05 (azul, icono tachado) y se marca con aria-disabled. */
+.mic[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+.mic[aria-disabled="true"]:hover {
+  background: var(--boton-primario);
 }
 
 .zona-mic[data-vista="pensando"] .mic__on,
@@ -414,8 +426,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  position: sticky;
-  top: var(--e-3);
+  min-height: 0;
 }
 
 .hoja__asa,
@@ -447,7 +458,10 @@
 }
 
 .turnos {
-  max-height: 640px;
+  /* Llena la columna a la altura de la tarjeta; el contenido no la estira (scroll interno). */
+  flex: 1 1 0;
+  min-height: 0;
+  contain: size;
   overflow-y: auto;
   padding: var(--e-3);
   display: flex;
@@ -551,8 +565,10 @@
   .sala[data-colapsada] {
     grid-template-columns: minmax(0, 1fr);
   }
-  .transcripcion {
-    position: static;
+  .turnos {
+    contain: none;
+    flex: none;
+    max-height: 480px;
   }
   .pregunta__texto {
     font-size: 24px;
@@ -623,7 +639,7 @@
     padding: var(--e-4) var(--e-3);
     min-height: 0;
     gap: var(--e-3);
-    margin-bottom: 250px;
+    margin-bottom: calc(var(--bandeja-alto, 250px) + var(--e-3));
   }
   .pregunta__texto {
     font-size: 18px;
@@ -713,11 +729,17 @@
   .medidor {
     height: 24px;
   }
-  .medidor > span:nth-child(n + 10) {
+  /* 10 barras centradas: la onda sigue siendo simétrica. */
+  .medidor > span:nth-child(-n + 2),
+  .medidor > span:nth-child(n + 13) {
     display: none;
   }
   .zona-mic[data-vista="grabando"] .medidor {
-    height: 48px;
+    height: 40px;
+  }
+  /* Grabando: la píldora y el tiempo comparten fila (captura 10) para no tapar la tarjeta. */
+  .zona-mic[data-vista="grabando"] .pildora-transcripcion {
+    align-self: flex-start;
   }
   .mic-anillo {
     width: 96px;
@@ -740,7 +762,10 @@
     height: 96px;
   }
   .mic-tiempo {
-    order: -1;
+    position: absolute;
+    top: 12px;
+    right: var(--margen);
+    min-height: 36px;
     margin: 0;
     padding: 4px 12px;
     background: var(--error-fondo);
