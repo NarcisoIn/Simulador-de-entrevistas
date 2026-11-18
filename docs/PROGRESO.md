@@ -12,7 +12,7 @@
 | 3. Integración y e2e en modo simulado | Terminada | ver `git log` |
 | 4. Prueba real con GPU | `make smoke` hecho; falta la prueba del micrófono con el usuario | ver `git log` |
 | 5. Revisión independiente | Terminada (altos corregidos) | ver `git log` |
-| 6. Documentación y demo | Pendiente | — |
+| 6. Documentación y demo | Terminada | ver `git log` |
 
 ## Fase 0. Reconocimiento y entorno
 
@@ -152,6 +152,12 @@ Agente `revisor` con contexto limpio. Sin críticos. Corregidos y con prueba:
 - **B8:** `TTS_PROVIDER` por defecto ahora es `kokoro`; `scripts/e2e.sh` exporta `PORT` y falla si el puerto está ocupado.
 
 Verificado bien por el revisor: subidas, ausencia de escrituras a disco y de datos en logs, XSS (cero `innerHTML`), CORS, `Origin` del WS, `TrustedHost`, candado de GPU, honestidad del texto, explicabilidad y contraste AA. El resto (3 medios, 8 bajos) está en `docs/pendientes.md`.
+
+## Fase 5b y Fase 6 (2026-11-18)
+
+- Medios de la revisión corregidos con prueba: M1 (requisitos del LLM con cita literal en la vacante; con el LLM real se aceptan los 5 de la vacante de ejemplo), M2 (conceptos del LLM solo si la respuesta los menciona), M4 (atajos que no secuestran controles y se pueden desactivar). B5: texto de privacidad corregido.
+- Documentación: `README.md`, `docs/MAPEO_TEMARIO.md`, `docs/GUION_DEMO.md`, `docs/CHECKLIST_DEMO.md`; `docs/metricas.md` ya existía (Fase 4).
+- Pruebas: `make test` 126/126, `astro check` 0 errores, `make e2e` 5 pasan + 1 omitida.
 
 ## Siguientes pasos
 

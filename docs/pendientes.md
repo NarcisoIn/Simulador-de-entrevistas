@@ -14,7 +14,6 @@ Hallazgos bajos de la revisión independiente del 2026-11-18. Los medios (M1–M
 - **B2.** El access log de uvicorn muestra el UUID completo de la sesión. Usar `--no-access-log` o recortar la ruta.
 - **B3.** Cuerpos JSON sin límite de tamaño (un POST de 40 MB se lee completo). Middleware con 413 por encima de ~64 KB salvo `/cv`.
 - **B4.** Sin tope de sesiones activas; una sesión con el WebSocket abierto no caduca. Tope de ~50 y cierre tras ~15 min sin mensajes.
-- **B5.** El aviso de privacidad dice "se borran al cerrar la sesión", pero cerrar la pestaña no borra nada. Cambiar a "con «Borrar mis datos ahora» o tras 2 horas sin actividad".
 - **B6.** Cada tarjeta del diagnóstico no muestra qué reglas la produjeron (la traza global sí). Agregar un chip "R02 · R07".
 - **B7.** Menú con `role="menu"` sin navegación por flechas; micrófono con `aria-pressed` y etiqueta cambiante.
 - **B9.** Sin `Content-Security-Policy` (no hay sumideros XSS; sería defensa en profundidad).
