@@ -10,7 +10,7 @@
 | 1. Contrato y plan | Terminada y aprobada por el usuario | `56b7187` |
 | 2. Construcción en paralelo (3 agentes) | Terminada | ver `git log` |
 | 3. Integración y e2e en modo simulado | Terminada | ver `git log` |
-| 4. Prueba real con GPU | Pendiente (Ollama ya está levantado) | — |
+| 4. Prueba real con GPU | `make smoke` hecho; falta la prueba del micrófono con el usuario | ver `git log` |
 | 5. Revisión independiente | Pendiente | — |
 | 6. Documentación y demo | Pendiente | — |
 
@@ -134,6 +134,10 @@ Mismo CV de prueba contra 5 vacantes: backend 91 % y 89 %, frontend 63 %, Java 2
 - **STT simulado:** `duracion_s` es la duración real del audio (PyAV en memoria); audio ilegible → `stt_fallo`.
 - **Frontend:** transcripción llena la columna; micrófono bloqueado azul con `aria-disabled`; bandeja móvil medida con `ResizeObserver`; enlaces con barra final (sin 307); ajustes móviles en Analizar, Diagnóstico y pie.
 - **Pruebas:** `pytest` 121/121, `astro check` 0 errores, `make e2e` 5 pasan + 1 omitida.
+
+## Fase 4. Prueba real con GPU (2026-11-18)
+
+`make smoke` con `qwen2.5:7b`: 100 % en GPU, JSON válido 3/3, porcentaje 70/70/70, primera oración del LLM 1.30 s, TTS 0.20 s, STT 2.75 s para 29.3 s de audio. Detalle y análisis de las dos metas no cumplidas en `docs/metricas.md`. Se fijó `av<16` por incompatibilidad de PyAV 19 con faster-whisper. Falta: prueba del micrófono real del usuario con `make run`.
 
 ## Siguientes pasos
 
