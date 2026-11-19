@@ -43,6 +43,7 @@ class Sesion:
     textos_pregunta: dict[str, str] = field(default_factory=dict)  # pregunta_id -> lo dicho
     historial: list[dict] = field(default_factory=list)  # mensajes para el LLM
     seq_audio: int = 0
+    semillas_usadas: set[str] = field(default_factory=set)  # para no repetir preguntas al repetir
     # Resultados
     resultados: Resultados | None = None
     evaluando: float = 0.0  # time.monotonic() de inicio; 0 = no

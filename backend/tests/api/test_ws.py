@@ -43,6 +43,11 @@ def tipos(msgs):
     return [m["type"] for m in msgs]
 
 
+def recibir_hasta_tras(ws, mensaje):
+    ws.send_json(mensaje)
+    return recibir_hasta(ws, "fin_turno")
+
+
 def test_flujo_ws_completo_y_evaluacion(client):
     sid, diag = sesion_con_diagnostico(client)
     total = diag["plan"]["total"]
@@ -73,24 +78,29 @@ def test_flujo_ws_completo_y_evaluacion(client):
         tr = next(m for m in msgs if m["type"] == "transcripcion")
         assert tr["origen"] == "voz" and tr["duracion_s"] > 0 and tr["texto"]
         assert next(m for m in msgs if m["type"] == "latencias")["stt_s"] is not None
-        # La respuesta de ejemplo habla de FastAPI, no de los conceptos de la 1.ª pregunta: repregunta
-        rep1 = next(m for m in msgs if m["type"] == "pregunta")
-        assert rep1["es_repregunta"] is True and rep1["indice"] == 1 and rep1["id"] == p1_id
+        # El plan varía en cada entrevista: la respuesta de ejemplo (de FastAPI y pytest) puede o no
+        # cubrir la 1.ª pregunta. Se prueba la regla en ambos casos: máximo una repregunta por pregunta.
+        sig = next(m for m in msgs if m["type"] == "pregunta")
 
-        # Máximo una repregunta: la respuesta corta avanza a la siguiente pregunta
-        ws.send_json({"type": "text_answer", "text": "No estoy seguro."})
-        msgs = recibir_hasta(ws, "fin_turno")
-        tr = next(m for m in msgs if m["type"] == "transcripcion")
-        assert tr["origen"] == "texto" and tr["duracion_s"] is None
-        assert next(m for m in msgs if m["type"] == "latencias")["stt_s"] is None
-        p2 = next(m for m in msgs if m["type"] == "pregunta")
-        assert p2["es_repregunta"] is False and p2["indice"] == 2
+        def corta(texto):
+            ms = recibir_hasta_tras(ws, {"type": "text_answer", "text": texto})
+            tr = next(m for m in ms if m["type"] == "transcripcion")
+            assert tr["origen"] == "texto" and tr["duracion_s"] is None
+            assert next(m for m in ms if m["type"] == "latencias")["stt_s"] is None
+            return next(m for m in ms if m["type"] == "pregunta")
 
-        # Respuesta corta a una pregunta nueva: repregunta con el mismo índice e id
-        ws.send_json({"type": "text_answer", "text": "Tampoco lo sé."})
-        msgs = recibir_hasta(ws, "fin_turno")
-        rep2 = next(m for m in msgs if m["type"] == "pregunta")
-        assert rep2["es_repregunta"] is True and rep2["indice"] == 2 and rep2["id"] == p2["id"]
+        if sig["es_repregunta"]:
+            assert sig["indice"] == 1 and sig["id"] == p1_id
+            p2 = corta("No estoy seguro.")  # ya hubo repregunta: avanza
+            assert p2["es_repregunta"] is False and p2["indice"] == 2
+            rep2 = corta("Tampoco lo sé.")  # respuesta corta a pregunta nueva: repregunta
+            assert rep2["es_repregunta"] is True and rep2["indice"] == 2 and rep2["id"] == p2["id"]
+        else:
+            assert sig["indice"] == 2
+            rep2 = corta("No estoy seguro.")
+            assert rep2["es_repregunta"] is True and rep2["indice"] == 2 and rep2["id"] == sig["id"]
+            p3 = corta("Tampoco lo sé.")
+            assert p3["es_repregunta"] is False and p3["indice"] == 3
 
         ws.send_json({"type": "end"})
         msgs = recibir_hasta(ws, "fin_entrevista")
@@ -255,7 +265,8 @@ def test_ws_llm_falla_usa_pregunta_semilla(monkeypatch, client):
         msgs = recibir_hasta(ws, "fin_turno")
         assert "error" not in tipos(msgs)
         habla = [m["texto"] for m in msgs if m["type"] == "texto_reclutador"]
-        assert habla == [diag["plan"]["preguntas"][0]["pregunta_semilla"]]
+        p = next(m for m in msgs if m["type"] == "pregunta")
+        assert habla == [p["pregunta_semilla"]]
 
 
 def test_evaluacion_error_ndjson(monkeypatch, client):

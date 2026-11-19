@@ -11,6 +11,7 @@ import asyncio
 import contextlib
 import json
 import logging
+import random
 import time
 
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
@@ -168,6 +169,13 @@ class Entrevista:
         s = self.s
         if modo == "nueva" or s.entrevista == "ninguna":
             s.reiniciar_entrevista()
+            # Plan nuevo en cada entrevista: el diagnóstico (y su porcentaje) no cambia, pero el orden y
+            # las preguntas varían y no se repiten las ya hechas en la sesión.
+            d = s.diagnostico
+            plan = se.planificar(d.cumplidos + d.faltantes, s.perfil, d.plan.total or self.v.s.interview_questions,
+                                 azar=random.Random(), evitar=s.semillas_usadas)
+            s.diagnostico = d.model_copy(update={"plan": plan})
+            s.semillas_usadas |= {p.pregunta_semilla for p in plan.preguntas}
         contestadas = {r.pregunta_id for r in s.respuestas}
         pendiente = next((i for i, p in enumerate(self.plan) if p.id not in contestadas), None)
         self.iniciada = True
