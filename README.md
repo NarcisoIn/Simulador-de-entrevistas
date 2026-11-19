@@ -31,6 +31,7 @@ Todo corre en tu máquina. El CV y el audio se procesan en memoria y nunca se es
 - [Estado del proyecto](#estado-del-proyecto)
 - [Solución de problemas](#solución-de-problemas)
 - [Limitaciones conocidas](#limitaciones-conocidas)
+- [Licencia](#licencia)
 
 ## Por qué un sistema experto híbrido
 
@@ -206,7 +207,7 @@ ollama pull qwen2.5:7b
 Los comandos funcionan igual en bash y en fish.
 
 ```bash
-git clone <url-del-repositorio> simulador-entrevistas
+git clone https://github.com/NarcisoIn/Simulador-de-entrevistas.git simulador-entrevistas
 cd simulador-entrevistas
 make setup
 ```
@@ -371,3 +372,7 @@ Siguientes pasos posibles: cerrar los hallazgos bajos de [`docs/pendientes.md`](
 - En modo simulado, una tecnología fuera del catálogo escrita toda en minúsculas no se detecta en la vacante.
 - No hay OCR para PDF escaneados.
 - Diseñado para un solo usuario local; no hay cuentas ni persistencia.
+
+## Licencia
+
+Distribuido bajo la licencia MIT. Ver [`LICENSE`](LICENSE).
