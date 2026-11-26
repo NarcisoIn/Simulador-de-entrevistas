@@ -29,4 +29,4 @@ Ejecutar uv run python ..\scripts\generar_audio_prueba.py
 Set-Location ..\frontend
 Ejecutar npm install
 Set-Location $Raiz
-Write-Host "Listo. Para desarrollo: powershell -ExecutionPolicy Bypass -File scripts\dev.ps1"
+Write-Host "Listo. Para abrir la app: dev.cmd"

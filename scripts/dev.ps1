@@ -9,6 +9,7 @@ try {
     Set-Location "$Raiz\frontend"
     npm run dev -- --host 127.0.0.1 --port 4321
 } finally {
-    taskkill /T /F /PID $backend.Id 2>$null | Out-Null   # /T: también mata a python y al recargador
+    $ErrorActionPreference = "Continue"   # en PowerShell 5.1, stderr de taskkill con "Stop" lanzaría error
+    taskkill /T /F /PID $backend.Id 2>&1 | Out-Null   # /T: también mata a python y al recargador
     Set-Location $Raiz
 }

@@ -264,15 +264,15 @@ Todo se hace en **PowerShell**, sin WSL ni `make`.
    ```powershell
    git clone https://github.com/NarcisoIn/Simulador-de-entrevistas.git simulador-entrevistas
    cd simulador-entrevistas
-   powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
+   .\setup.cmd
    ```
 
-   `setup.ps1` hace lo mismo que `make setup`. `-ExecutionPolicy Bypass` solo aplica a ese comando; no cambia la política del sistema.
+   `setup.cmd` hace lo mismo que `make setup` (también funciona con doble clic en el Explorador). Si ya habías clonado antes, corre `git pull` primero.
 
 4. Levanta la aplicación (backend y frontend juntos; Ctrl+C detiene ambos):
 
    ```powershell
-   powershell -ExecutionPolicy Bypass -File scripts\dev.ps1
+   .\dev.cmd
    ```
 
 5. Abre **http://localhost:4321**.
