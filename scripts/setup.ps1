@@ -27,6 +27,6 @@ if ($LASTEXITCODE -ne 0) { Write-Warning "Falta tests/fixtures/cv_ejemplo.txt" }
 Ejecutar uv run python ..\scripts\generar_audio_prueba.py
 
 Set-Location ..\frontend
-Ejecutar npm install
+Ejecutar npm.cmd install   # npm.cmd, no npm: npm.ps1 truena si se le pasan argumentos desde una función
 Set-Location $Raiz
 Write-Host "Listo. Para abrir la app: dev.cmd"

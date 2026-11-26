@@ -259,9 +259,10 @@ Todo se hace en **PowerShell**, sin WSL ni `make`.
    ollama pull qwen2.5:7b
    ```
 
-3. Clona el repositorio e instala el proyecto:
+3. Clona el repositorio en tu carpeta de usuario (no en `C:\Windows\System32`, donde abre PowerShell como administrador) e instala el proyecto:
 
    ```powershell
+   cd ~
    git clone https://github.com/NarcisoIn/Simulador-de-entrevistas.git simulador-entrevistas
    cd simulador-entrevistas
    .\setup.cmd
