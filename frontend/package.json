@@ -8,7 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "tipos": "openapi-typescript http://127.0.0.1:8000/openapi.json -o src/lib/api-types.ts"
+    "tipos": "npx -y openapi-typescript@7 http://127.0.0.1:8000/openapi.json -o src/lib/api-types.ts"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.3.0",
@@ -19,7 +19,6 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "openapi-typescript": "^7.13.0",
     "typescript": "^6.0.3"
   }
 }
