@@ -4,7 +4,8 @@
 $ErrorActionPreference = "Stop"
 $Raiz = Split-Path -Parent $PSScriptRoot
 $backend = Start-Process uv -ArgumentList "run", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8000",
-    "--reload", "--ws-max-size", "10485760" -WorkingDirectory "$Raiz\backend" -NoNewWindow -PassThru
+    "--reload", "--reload-dir", "app", "--ws-max-size", "10485760" -WorkingDirectory "$Raiz\backend" -NoNewWindow -PassThru
+Write-Host "La app queda en http://localhost:4321 (el puerto 8000 es solo la API)."
 try {
     Set-Location "$Raiz\frontend"
     npm.cmd run dev -- --host 127.0.0.1 --port 4321
