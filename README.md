@@ -234,6 +234,7 @@ Abre **http://localhost:8000**. El puerto 4321 es solo del modo de desarrollo y 
 | `make setup` | Instala dependencias y descarga las voces |
 | `make ollama` | Levanta Ollama con una inferencia y un modelo a la vez |
 | `make run` | Compila el frontend y sirve todo en http://localhost:8000 |
+| `make lan` | Como `make run`, pero en `https://<IP-local>:8000` con certificado autofirmado, para probar desde el teléfono en la misma red |
 | `make dev` | Backend con recarga en :8000 y `astro dev` en :4321 (proxy a `/api` y `/ws`) |
 | `make test` | pytest del backend y chequeo de tipos del frontend |
 | `make e2e` | Playwright con `AI_MODE=mock` y micrófono falso |
@@ -243,6 +244,15 @@ Para probar sin GPU:
 
 ```bash
 AI_MODE=mock make run
+```
+
+### Windows
+
+`make` y los scripts `.sh` necesitan bash. Lo más directo es WSL2 (Ubuntu), donde todo corre igual que en Linux. Sin WSL, con [uv](https://docs.astral.sh/uv/), Node 20+ y Ollama para Windows instalados, desde la raíz del repo en PowerShell:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\setup.ps1   # equivale a make setup
+powershell -ExecutionPolicy Bypass -File scripts\dev.ps1     # equivale a make dev; abre http://localhost:4321
 ```
 
 ## Configuración
