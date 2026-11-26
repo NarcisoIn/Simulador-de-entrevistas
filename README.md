@@ -188,46 +188,100 @@ Un agente revisor independiente auditó el código contra OWASP Top 10 y OWASP L
 
 ## Requisitos
 
-- Linux (probado en Fedora 44), 16 GB de RAM.
+- Linux (probado en Fedora 44) o Windows 10/11, 16 GB de RAM.
 - GPU NVIDIA con 8 GB de VRAM para el LLM (probado con RTX 4060 Laptop). Sin GPU funciona el modo simulado.
-- [Ollama](https://ollama.com) con el modelo `qwen2.5:7b`.
+- [Ollama](https://ollama.com) con el modelo `qwen2.5:7b` (~4.7 GB).
 - [`uv`](https://docs.astral.sh/uv/) (instala Python 3.12 por su cuenta).
 - Node.js 22 o mayor y npm.
-- `make` y `curl`.
-
-En Fedora:
-
-```bash
-sudo dnf install uv nodejs make
-ollama pull qwen2.5:7b
-```
+- Git. En Linux, también `make` y `curl`.
 
 ## Instalación y uso
 
+### Linux
+
 Los comandos funcionan igual en bash y en fish.
 
-```bash
-git clone https://github.com/NarcisoIn/Simulador-de-entrevistas.git simulador-entrevistas
-cd simulador-entrevistas
-make setup
-```
+1. Instala las dependencias del sistema. En Fedora:
 
-`make setup` crea `.env` desde `.env.example`, instala las dependencias del backend y del frontend, descarga las voces de Piper (~100 MB) y Kokoro (~350 MB) en `backend/voces/` y genera los archivos de ejemplo. Whisper `small` (~460 MB) se descarga la primera vez que se usa.
+   ```bash
+   sudo dnf install git uv nodejs make curl
+   curl -fsSL https://ollama.com/install.sh | sh
+   ```
 
-En una terminal, levanta Ollama con una petición y un modelo a la vez:
+   En Ubuntu o Debian, instala `git make curl` con `apt`, uv con `curl -LsSf https://astral.sh/uv/install.sh | sh` y Node 22 desde [nodejs.org](https://nodejs.org) o con `nvm`.
 
-```bash
-make ollama
-# equivale a: OLLAMA_NUM_PARALLEL=1 OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_FLASH_ATTENTION=1 ollama serve
-```
+2. Descarga el modelo:
 
-En otra:
+   ```bash
+   ollama pull qwen2.5:7b
+   ```
 
-```bash
-make run
-```
+3. Clona el repositorio e instala el proyecto:
 
-Abre **http://localhost:8000**. El puerto 4321 es solo del modo de desarrollo y necesita el backend corriendo aparte.
+   ```bash
+   git clone https://github.com/NarcisoIn/Simulador-de-entrevistas.git simulador-entrevistas
+   cd simulador-entrevistas
+   make setup
+   ```
+
+   `make setup` crea `.env` desde `.env.example`, instala las dependencias del backend y del frontend, descarga las voces de Piper (~100 MB) y Kokoro (~350 MB) en `backend/voces/` y genera los archivos de ejemplo. Whisper `small` (~460 MB) se descarga la primera vez que se usa.
+
+4. En una terminal, levanta Ollama con una petición y un modelo a la vez (si Ollama ya corre como servicio de systemd, omite este paso):
+
+   ```bash
+   make ollama
+   # equivale a: OLLAMA_NUM_PARALLEL=1 OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_FLASH_ATTENTION=1 ollama serve
+   ```
+
+5. En otra terminal, dentro de `simulador-entrevistas`:
+
+   ```bash
+   make run
+   ```
+
+6. Abre **http://localhost:8000**.
+
+Para probar sin GPU: `AI_MODE=mock make run` en bash, o `env AI_MODE=mock make run` en fish.
+
+### Windows
+
+Todo se hace en **PowerShell**, sin WSL ni `make`.
+
+1. Instala las dependencias con winget. Al terminar, **cierra y vuelve a abrir PowerShell** para que se actualice el PATH:
+
+   ```powershell
+   winget install Git.Git astral-sh.uv OpenJS.NodeJS.LTS Ollama.Ollama
+   ```
+
+2. Descarga el modelo. La app de Ollama queda corriendo en segundo plano (ícono junto al reloj); si no aparece, ábrela desde el menú Inicio:
+
+   ```powershell
+   ollama pull qwen2.5:7b
+   ```
+
+3. Clona el repositorio e instala el proyecto:
+
+   ```powershell
+   git clone https://github.com/NarcisoIn/Simulador-de-entrevistas.git simulador-entrevistas
+   cd simulador-entrevistas
+   powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
+   ```
+
+   `setup.ps1` hace lo mismo que `make setup`. `-ExecutionPolicy Bypass` solo aplica a ese comando; no cambia la política del sistema.
+
+4. Levanta la aplicación (backend y frontend juntos; Ctrl+C detiene ambos):
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File scripts\dev.ps1
+   ```
+
+5. Abre **http://localhost:4321**.
+
+Para probar sin GPU, antes del paso 4: `$env:AI_MODE = "mock"`.
+
+Si prefieres WSL2 (Ubuntu), sigue los pasos de Linux dentro de WSL y clona el repo en tu carpeta de WSL (`~/`), no en `/mnt/c/`.
+
+### Comandos de make (Linux)
 
 | Comando | Qué hace |
 |---|---|
@@ -239,21 +293,6 @@ Abre **http://localhost:8000**. El puerto 4321 es solo del modo de desarrollo y 
 | `make test` | pytest del backend y chequeo de tipos del frontend |
 | `make e2e` | Playwright con `AI_MODE=mock` y micrófono falso |
 | `make smoke` | Prueba real contra Ollama y la GPU; escribe [`docs/metricas.md`](docs/metricas.md) |
-
-Para probar sin GPU:
-
-```bash
-AI_MODE=mock make run
-```
-
-### Windows
-
-`make` y los scripts `.sh` necesitan bash. Lo más directo es WSL2 (Ubuntu), donde todo corre igual que en Linux. Sin WSL, con [uv](https://docs.astral.sh/uv/), Node 20+ y Ollama para Windows instalados, desde la raíz del repo en PowerShell:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\setup.ps1   # equivale a make setup
-powershell -ExecutionPolicy Bypass -File scripts\dev.ps1     # equivale a make dev; abre http://localhost:4321
-```
 
 ## Configuración
 
