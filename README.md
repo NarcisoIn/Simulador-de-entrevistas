@@ -312,6 +312,25 @@ Variables principales de `.env` (la lista completa y comentada está en [`.env.e
 | `MAX_UPLOAD_MB` / `MAX_PDF_PAGINAS` | `5` / `10` | Límites del CV |
 | `MAX_AUDIO_MB` / `MAX_AUDIO_S` | `10` / `120` | Límites de cada respuesta grabada |
 
+### Equipo sin tarjeta gráfica
+
+Sin GPU, `qwen2.5:7b` corre en CPU a unos 3–8 tokens por segundo y se agotan los tiempos de espera (leer el CV puede tardar más de los 90 s permitidos). Usa un modelo más chico y tiempos más largos en `.env`:
+
+```ini
+OLLAMA_MODEL=qwen2.5:3b          # ~1.9 GB, 2-3 veces más rápido que el 7b
+OLLAMA_NUM_CTX=4096
+TIMEOUT_EXTRACCION_S=300
+TIMEOUT_TURNO_S=120
+TIMEOUT_EVALUACION_S=240
+WHISPER_MODEL=base               # mucho más rápido que small en CPU
+WHISPER_CPU_THREADS=4            # deja hilos libres para Ollama
+TTS_PROVIDER=piper               # más ligero que kokoro
+```
+
+Antes, descarga el modelo con `ollama pull qwen2.5:3b`. Si sigue lento, prueba `qwen2.5:1.5b`. Un modelo más chico extrae peor los datos del CV; el porcentaje y los niveles los sigue calculando el motor de reglas, pero con lo que el modelo haya extraído. Con 8 GB de RAM, el 3b es lo máximo recomendable. Para ver solo la interfaz, `AI_MODE=mock` funciona en cualquier máquina.
+
+Después de editar `.env`, reinicia la app: la configuración se lee solo al arrancar.
+
 ## Pruebas
 
 ```bash
@@ -401,7 +420,18 @@ Siguientes pasos posibles: cerrar los hallazgos bajos de [`docs/pendientes.md`](
 
 **«No hay conexión con el servidor local».** El backend no está corriendo. Usa `make run` (o `make dev`), no solo `npm run dev`.
 
-**El modelo no carga en la GPU o va lento.** Revisa `ollama ps`: la columna PROCESSOR debe decir `100% GPU`. Si dice CPU, cierra otros programas que usen VRAM (`nvidia-smi`) y reinicia `ollama serve`. `make smoke` confirma el estado.
+**«Recurso no encontrado» (404) en `localhost:8000`.** Estás en modo desarrollo (`make dev` o `dev.cmd`): el puerto 8000 es solo la API y la página está en **http://localhost:4321**. Con `make run`, la página sí está en el 8000.
+
+**¿Qué configuración está usando la app?** Con la app corriendo, abre http://localhost:8000/api/salud: muestra el modelo, la voz a texto, la voz del reclutador y si el modelo está en la GPU. Al arrancar, la terminal también imprime `AI_MODE=…, modelo=…`.
+
+**Cambié `.env` y la app no toma los valores.** Reinicia la app (Ctrl+C y vuelve a arrancar). Si sigue igual:
+
+- Debe llamarse `.env` y estar en la raíz del repo. En Windows, el Bloc de notas puede guardarlo como `.env.txt`; revísalo con `Get-ChildItem -Force .env*` y renómbralo con `Move-Item -Force .env.txt .env`.
+- Si existe también `backend\.env`, ganan los valores del `.env` de la raíz.
+- Si lo creaste con `echo` o `>` en PowerShell 5.1, quedó en UTF-16 y Python no lo lee. Conviértelo con `(Get-Content .env) | Set-Content -Encoding UTF8 .env`.
+- Las variables de entorno del sistema ganan sobre `.env`. Revisa con `Get-ChildItem env: | Where-Object Name -match "OLLAMA|WHISPER|TTS|TIMEOUT"`.
+
+**El modelo no carga en la GPU o va lento.** Con la app abierta, corre `ollama ps`: la columna PROCESSOR debe decir `100% GPU`. Si dice `CPU` o un reparto como `40%/60% CPU/GPU`, el modelo no cabe completo en la VRAM: cierra otros programas que la usen (`nvidia-smi`), actualiza el driver de la tarjeta y reinicia Ollama (en Linux, `ollama serve`; en Windows, cierra y abre la app de Ollama). La primera carga desde disco puede tardar más de un minuto; si pasa siempre, revisa lo anterior. `make smoke` confirma el estado. Si la máquina no tiene tarjeta, usa el perfil de [Equipo sin tarjeta gráfica](#equipo-sin-tarjeta-gráfica).
 
 **El micrófono no graba (las barras no se mueven).** El navegador usa una entrada sin señal. En KDE: Configuración del sistema → Sonido → Dispositivos de entrada; habla y marca como predeterminada la entrada cuya barra se mueva. En el navegador: candado de la URL → Configuración del sitio → Micrófono. Recarga la página. Si nada funciona, responde por escrito: siempre está disponible.
 
@@ -412,6 +442,18 @@ Siguientes pasos posibles: cerrar los hallazgos bajos de [`docs/pendientes.md`](
 **`make e2e` dice que el puerto está en uso.** Cierra `make run` o corre `E2E_PORT=8765 make e2e`.
 
 **La voz suena robótica.** Usa `TTS_PROVIDER=kokoro` (por defecto). Piper es más rápido pero menos natural.
+
+### En Windows
+
+**«No se puede cargar el archivo …setup.ps1 porque la ejecución de scripts está deshabilitada».** Usa `.\setup.cmd` y `.\dev.cmd` en lugar de los `.ps1`: ya aplican el permiso solo para ese comando.
+
+**`setup.cmd` falla en `npm install`.** Corre `git pull` y vuelve a ejecutarlo; los pasos que ya terminaron se saltan.
+
+**El backend se reinicia solo una y otra vez.** Versiones anteriores de `dev.ps1` vigilaban también `.venv`, y el antivirus tocaba esos archivos. Corre `git pull`.
+
+**El repo quedó en `C:\Windows\System32`.** Pasa al abrir PowerShell como administrador. Clónalo de nuevo desde tu carpeta de usuario (`cd ~`) y borra la copia de System32.
+
+**Aviso de `HF_TOKEN` de Hugging Face.** Es inofensivo: sale la primera vez que se descarga Whisper.
 
 ## Limitaciones conocidas
 
