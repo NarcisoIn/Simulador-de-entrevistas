@@ -92,6 +92,7 @@ class BaseConocimiento(BaseModel):
     areas: dict[str, Area]
     competencias: dict[str, Competencia]
     proyecto: RubricaProyecto
+    habilidades_blandas: list[str] = []
 
     @model_validator(mode="before")
     @classmethod

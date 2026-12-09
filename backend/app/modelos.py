@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 # --------------------------------------------------------------------------
 # Tipos cerrados
@@ -119,6 +119,12 @@ class ExtraccionVacante(BaseModel):
     ubicacion: str | None = None
     acepta_pasantes: bool = False
     requisitos: list[RequisitoLLM] = Field(default=[], max_length=40)
+
+    @field_validator("requisitos", mode="before")
+    @classmethod
+    def _recortar(cls, v):
+        # Un requisito de más no debe tirar toda la extracción y forzar un reintento de ~1 min.
+        return v[:40] if isinstance(v, list) else v
 
 
 class RespuestaModelo(BaseModel):

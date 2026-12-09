@@ -20,7 +20,7 @@ from app.modelos import PerfilCV, VacanteResumen
 
 from .base_conocimiento import BaseConocimiento, ErrorBaseConocimiento, kb
 from .evaluacion import (agregar_evaluacion, conceptos_por_alias, evaluacion_simulada,
-                         necesita_repregunta)
+                         necesita_repregunta, es_respuesta_vacia)
 from .habla import metricas_habla
 from .inferencia import diagnosticar
 from .normalizador import normalizar
@@ -47,7 +47,7 @@ def terminos_whisper(perfil: PerfilCV | None, vacante: VacanteResumen | None) ->
 
 __all__ = [
     "BaseConocimiento", "ErrorBaseConocimiento", "kb", "normalizar", "barrer_alias", "construir_perfil",
-    "resumir_vacante", "terminos_whisper", "diagnosticar", "planificar", "necesita_repregunta",
+    "resumir_vacante", "terminos_whisper", "diagnosticar", "planificar", "necesita_repregunta", "es_respuesta_vacia",
     "conceptos_por_alias", "evaluacion_simulada", "metricas_habla", "agregar_evaluacion",
     "resumen_plantilla_diagnostico",
 ]

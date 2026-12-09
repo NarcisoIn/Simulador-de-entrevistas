@@ -8,7 +8,10 @@ Orden:
   3. Brechas deseables y, al final, cubiertas deseables.
   4. Sin repetir competencia mientras haya candidatas; solo competencias catalogadas y
      entrevistables (la formación no se pregunta). Si faltan candidatas para llenar N, se
-     repite la secuencia en el mismo orden usando la siguiente pregunta semilla.
+     repite la secuencia en el mismo orden con la siguiente pregunta semilla NO usada en este plan;
+     una competencia sin semillas nuevas se salta. Después se usan las habilidades del CV que la
+     vacante no pide. Si aun así no alcanza, el plan queda más corto: nunca se repite una pregunta.
+  Cada pregunta se califica solo con los conceptos clave que toca su semilla (`conceptos_de_pregunta`).
   5. Si N ≥ 5, la última pregunta es abierta sobre el proyecto más relevante del CV
      (`competencia_id="proyecto"`), que alimenta "Comunicación técnica".
 Si la vacante no tiene competencias catalogadas, se usan las habilidades del CV.
@@ -28,7 +31,7 @@ from itertools import zip_longest
 from app.modelos import Concepto, Conclusion, PerfilCV, PreguntaPlan, PlanEntrevista
 
 from .base_conocimiento import kb
-from .normalizador import indice, mapear_termino
+from .normalizador import contiene_alias_concepto, indice, mapear_termino, normalizar
 
 N_MIN_PROYECTO = 5
 JITTER = 0.15  # ruido sobre peso_base (0.4–1.0) en entrevistas nuevas
@@ -99,11 +102,33 @@ def proyecto_relevante(perfil: PerfilCV, competencias: set[str]):
     return max(enumerate(perfil.proyectos), key=lambda t: (comunes(t[1]), -t[0]))[1]
 
 
-def _elegir(semillas: list[str], uso: int, azar: random.Random | None, evitar: set[str]) -> str:
-    if azar is None:
-        return semillas[uso % len(semillas)]
-    nuevas = [x for x in semillas if x not in evitar]
-    return azar.choice(nuevas or semillas)
+def _elegir(semillas: list[str], uso: int, azar: random.Random | None, evitar: set[str],
+            en_plan: frozenset[str] | set[str] = frozenset()) -> str | None:
+    """Semilla no usada en este plan (obligatorio); entre ellas, mejor una no usada en entrevistas
+    anteriores de la sesión (`evitar`, preferencia). None si la competencia ya no tiene semillas."""
+    libres = [x for x in semillas if x not in en_plan]
+    if not libres:
+        return None
+    nuevas = [x for x in libres if x not in evitar] or libres
+    if azar is None:  # diagnóstico reproducible: la de turno si sigue libre
+        turno = semillas[uso % len(semillas)]
+        return turno if turno in nuevas else nuevas[0]
+    return azar.choice(nuevas)
+
+
+def _significativas(texto: str) -> set[str]:
+    return {w[:6] for w in normalizar(texto).split() if len(w) >= 7}
+
+
+def conceptos_de_pregunta(comp, semilla: str) -> list:
+    """Los conceptos clave que toca la pregunta: los que tienen un alias en ella o comparten una
+    palabra importante con su texto ("dependencias" ↔ "Entornos virtuales y dependencias").
+    Si la pregunta no toca ninguno, se usan todos los de la competencia."""
+    n = normalizar(semilla)
+    palabras = _significativas(semilla)
+    elegidos = [c for c in comp.conceptos_clave
+                if contiene_alias_concepto(n, c.aliases) or _significativas(c.texto) & palabras]
+    return elegidos or list(comp.conceptos_clave)
 
 
 def _pregunta_proyecto(indice_: int, perfil: PerfilCV, competencias: set[str],
@@ -128,24 +153,36 @@ def planificar(conclusiones: list[Conclusion], perfil: PerfilCV, n: int, *,
                azar: random.Random | None = None, evitar: set[str] | None = None) -> PlanEntrevista:
     base = kb()
     evitar = set(evitar or ())
-    orden = secuencia(conclusiones, azar) or _desde_perfil(perfil, azar)
+    orden = secuencia(conclusiones, azar)
+    vistas = {c.competencia_id for c in orden}
+    extra = [c for c in _desde_perfil(perfil, azar) if c.competencia_id not in vistas]
     tecnicas = n - 1 if n >= N_MIN_PROYECTO else n
     preguntas: list[PreguntaPlan] = []
     usos: dict[str, int] = {}
-    for k in range(tecnicas if orden else 0):
-        c = orden[k % len(orden)]
-        comp = base.competencias[c.competencia_id]
-        uso = usos.get(comp.id, 0)
-        usos[comp.id] = uso + 1
-        semilla = _elegir(comp.preguntas_semilla, uso, azar, evitar)
-        evitar.add(semilla)  # en el mismo plan tampoco se repite
-        i = len(preguntas) + 1
-        preguntas.append(PreguntaPlan(
-            indice=i, id=f"Q{i:02d}-{comp.id.upper()}", competencia_id=comp.id, competencia=comp.nombre,
-            area_id=comp.area, objetivo="cubierta" if _cubierta(c) else "brecha", evidencia_cv=c.evidencia,
-            guia=comp.guia, conceptos=[Concepto(id=x.id, texto=x.texto) for x in comp.conceptos_clave],
-            pregunta_semilla=semilla,
-        ))
+    en_plan: set[str] = set()
+    # Primero la vacante (en vueltas, con semillas nuevas); luego las habilidades del CV.
+    for grupo in (orden, extra):
+        activos = list(grupo)
+        while activos and len(preguntas) < tecnicas:
+            for c in list(activos):
+                if len(preguntas) >= tecnicas:
+                    break
+                comp = base.competencias[c.competencia_id]
+                uso = usos.get(comp.id, 0)
+                semilla = _elegir(comp.preguntas_semilla, uso, azar, evitar, en_plan)
+                if semilla is None:
+                    activos.remove(c)  # sin semillas nuevas: no se repite la pregunta
+                    continue
+                usos[comp.id] = uso + 1
+                en_plan.add(semilla)
+                i = len(preguntas) + 1
+                preguntas.append(PreguntaPlan(
+                    indice=i, id=f"Q{i:02d}-{comp.id.upper()}", competencia_id=comp.id, competencia=comp.nombre,
+                    area_id=comp.area, objetivo="cubierta" if _cubierta(c) else "brecha", evidencia_cv=c.evidencia,
+                    guia=comp.guia, pregunta_semilla=semilla,
+                    conceptos=[Concepto(id=x.id, texto=x.texto) for x in conceptos_de_pregunta(comp, semilla)],
+                ))
+    evitar |= en_plan
     if n >= N_MIN_PROYECTO:
         comps = {c.competencia_id for c in conclusiones if c.competencia_id}
         preguntas.append(_pregunta_proyecto(len(preguntas) + 1, perfil, comps, azar, evitar))

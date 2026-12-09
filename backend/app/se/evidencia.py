@@ -8,6 +8,8 @@ Si falla, se usa la evidencia del barrido por alias; si tampoco hay, la habilida
 """
 from __future__ import annotations
 
+import re
+
 from rapidfuzz import fuzz
 
 from .normalizador import fragmento_con, fragmentos, indice, normalizar, recortar
@@ -45,4 +47,15 @@ def verificar(termino: str, cita: str, competencia_id: str | None, texto_cv: str
         return fragmento_literal(cita, texto_cv)
     if competencia_id is not None:
         return fragmento_con(texto_cv, competencia_id, coincidencias)
-    return None
+    return fragmento_con_termino(texto_cv, termino)
+
+
+def fragmento_con_termino(texto_cv: str, termino: str) -> str | None:
+    """Habilidad fuera del catálogo con cita mal copiada ("Sistemas Operativos: Kali Linux"): vale si
+    el término aparece tal cual (palabra completa) en una oración o viñeta del CV."""
+    nt = normalizar(termino)
+    if len(nt) < 2:
+        return None
+    patron = re.compile(r"(?<![a-z0-9])" + re.escape(nt) + r"(?![a-z0-9])")
+    mejores = [f for f in fragmentos(texto_cv) if patron.search(normalizar(f))]
+    return recortar(min(mejores, key=len)) if mejores else None

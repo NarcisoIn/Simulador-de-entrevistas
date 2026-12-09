@@ -172,6 +172,6 @@ def _diagnostico_ejemplo():
 
 def test_porcentaje_fijo_y_determinista_del_ejemplo():
     resultados = [_diagnostico_ejemplo() for _ in range(3)]
-    assert {d.porcentaje for d in resultados} == {74}
-    assert {(d.etiqueta, d.dictamen) for d in resultados} == {("Alta", "Apta")}
+    assert {d.porcentaje for d in resultados} == {67}
+    assert {(d.etiqueta, d.dictamen) for d in resultados} == {("Moderada", "Apta con brechas")}
     assert resultados[0].model_dump() == resultados[2].model_dump()

@@ -3,7 +3,8 @@
 - `normalizar`: minúsculas, sin acentos (NFKD), espacios colapsados; conserva `+ # .` para
   `c++`, `c#`, `node.js`, `.net`. El punto final de una palabra se quita ("FastAPI." → "fastapi").
 - Coincidencia de habilidades: n-gramas de 1 a 4 tokens con límites de palabra. Difusa
-  (`rapidfuzz.fuzz.ratio ≥ 92`) solo para alias de 5 caracteres o más. Los `alias_estrictos`
+  (`rapidfuzz.fuzz.ratio ≥ 92`) solo para alias de 7 caracteres o más y nunca cuando una palabra
+  contiene a la otra salvo por el plural (ver `_difuso_valido`). Los `alias_estrictos`
   se buscan en el texto ORIGINAL, sensibles a mayúsculas ("Go" sí, "go" no).
 - Solapamiento: una coincidencia contenida en otra más larga de una competencia distinta se
   descarta, salvo que la larga implique a la corta ("React Native" no es React; "SQL Server" sí
@@ -100,7 +101,7 @@ class IndiceAlias:
                 cid = self.exactos.get(g)
                 alias = g
                 if cid is None and candidatos and len(g) >= MIN_LARGO_DIFUSO:
-                    r = process.extractOne(g, candidatos, scorer=fuzz.ratio, score_cutoff=UMBRAL_DIFUSO)
+                    r = difuso(g, candidatos)
                     if r:
                         alias, cid = r[0], self.exactos[r[0]]
                 if cid:
@@ -134,6 +135,27 @@ class IndiceAlias:
             if m and cid not in encontrados:
                 encontrados[cid] = (len(toks) + m.start(), m.group(0))
         return {cid: a for cid, (_, a) in sorted(encontrados.items(), key=lambda kv: kv[1][0])}
+
+
+def _difuso_valido(texto: str, alias: str) -> bool:
+    """La coincidencia difusa es para erratas ("kubernets") y plurales ("container"), no para
+    palabras que contienen al alias o están contenidas en él con una letra de más en la orilla:
+    "acentos" no es CentOS, "elemento" no es Elementor, "Studio" no es RStudio. En alias de menos
+    de 7 letras una letra distinta ya es otra palabra ("cientos" ≠ "centos"): ahí solo vale exacto."""
+    if len(alias) < 7:
+        return False
+    corto, largo = sorted((texto, alias), key=len)
+    if largo.startswith(corto):
+        return largo[len(corto):] in ("s", "es")
+    return not largo.endswith(corto)
+
+
+def difuso(texto: str, candidatos: list[str]) -> tuple | None:
+    """El mejor alias con `fuzz.ratio ≥ UMBRAL_DIFUSO` que además pase `_difuso_valido`."""
+    for r in process.extract(texto, candidatos, scorer=fuzz.ratio, score_cutoff=UMBRAL_DIFUSO, limit=5):
+        if _difuso_valido(texto, r[0]):
+            return r
+    return None
 
 
 def patron_estricto(alias: str) -> re.Pattern[str]:
@@ -175,7 +197,7 @@ def mapear_termino(termino: str) -> str | None:
         return next(iter(hallados))
     if len(n) >= MIN_LARGO_DIFUSO:
         todos = [a for lista in idx.por_tokens.values() for a in lista]
-        r = process.extractOne(n, todos, scorer=fuzz.ratio, score_cutoff=UMBRAL_DIFUSO)
+        r = difuso(n, todos)
         if r:
             return idx.exactos[r[0]]
     return None

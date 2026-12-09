@@ -64,6 +64,9 @@ class SpeechToText:
             raise AudioIlegible()
         if dur > self.s.max_audio_s:
             raise AudioLargo(dur)
+        if dur < SIN_PROMPT_BAJO_S:
+            # Con medio segundo de audio, el prompt de términos domina: "Sí" salía como "SIEM".
+            initial_prompt = None
         model = self.cargar()
         segments, info = model.transcribe(
             io.BytesIO(audio), language="es", beam_size=self.s.whisper_beam_size, vad_filter=True,
@@ -78,6 +81,9 @@ class SpeechToText:
                 if t:
                     palabras.append(Palabra(texto=t, inicio=round(w.start, 2), fin=round(w.end, 2)))
         return ResultadoSTT(texto=" ".join(textos).strip(), palabras=palabras, duracion_s=round(info.duration, 2))
+
+
+SIN_PROMPT_BAJO_S = 2.0
 
 
 def duracion_wav(audio: bytes) -> float | None:

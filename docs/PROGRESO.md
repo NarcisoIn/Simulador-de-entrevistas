@@ -1,6 +1,6 @@
 # Progreso del MVP
 
-Última actualización: 2026-11-18. Rama: `mvp`.
+Última actualización: 2026-11-25. Rama: `mvp`.
 
 ## Resumen
 
@@ -159,6 +159,33 @@ Verificado bien por el revisor: subidas, ausencia de escrituras a disco y de dat
 - Documentación: `README.md`, `docs/MAPEO_TEMARIO.md`, `docs/GUION_DEMO.md`, `docs/CHECKLIST_DEMO.md`; `docs/metricas.md` ya existía (Fase 4).
 - Pruebas: `make test` 126/126, `astro check` 0 errores, `make e2e` 5 pasan + 1 omitida.
 
+## Prueba con CV y vacante reales (2026-11-25)
+
+Antes de la revisión del profesor se probó el sistema completo en modo real (Ollama `qwen2.5:7b` en GPU, Whisper, Kokoro y el sistema experto) con un CV real de un integrante y una vacante pública de SOC (Deloitte, Cyber Monitoring SOC Threat Specialist). Un cliente de prueba manejó el flujo por HTTP y WebSocket y respondió por voz. Se hicieron varias corridas contestando "Sí" a todo y una con respuestas de unas 30 palabras.
+
+### Problemas encontrados y corrección
+
+| Problema | Causa | Corrección |
+|---|---|---|
+| Con "Sí" la entrevista entraba en bucle: la misma pregunta reformulada una y otra vez | El LLM no seguía el plan y además tenía la regla "si no tiene sentido, pide que repita" | Respuesta vacía (3 palabras o menos): se reformula una vez desde otro ángulo; al segundo "sí" se cierra el tema ("Entiendo, lo dejamos aquí y seguimos con la siguiente pregunta"). Con 4 vacías seguidas (`MAX_VACIAS_SEGUIDAS` en `ws.py`) ya no se reformula. A cada turno se le pasa al LLM la pregunta del plan de forma literal |
+| El saludo inventaba nombre ("Carlos") y duración ("la próxima hora") | Texto libre del LLM | Saludo fijo `prompts.saludo()` |
+| Extracción del CV: 106 s y JSON inválido dos veces (perfil parcial) | El LLM copiaba la línea completa como "cita" de 28 habilidades y se acababa `num_predict` | Citas de 1 a 6 palabras, máximo 15 habilidades y descripciones de una oración: 26 s y JSON válido |
+| Extracción de la vacante: 47 s | `texto_original` con párrafos completos | Fragmento de hasta 12 palabras: 39 s |
+| Whisper transcribía "Sí" como "SIEM" | El prompt de términos domina en audios de medio segundo | Sin prompt de términos en audios de menos de 2 s (`stt.py`) |
+| Comunicación 52 contestando "Sí" a todo | Ritmo y muletillas puntuaban sin habla que medir | Solo cuentan si las respuestas tienen en promedio 20 palabras o más |
+| Compatibilidad 41 %: 8 de 17 requisitos eran habilidades blandas, que siempre salen no cumplidas | No se pueden comprobar en un CV | Lista `habilidades_blandas` en la base de conocimientos: no cuentan y se avisa cuáles en la pantalla Analizar. Resultado: 77 % |
+| La vacante no reconocía MISP, SOAR, CSIRT, Caldera, protección perimetral ni Wireshark | Faltaban alias | Alias nuevos en `siem`, `pentesting`, `firewalls` y `tcp_ip` |
+| El CV no tenía proyectos detectados | "PROYECTOS TÉCNICOS" no era encabezado conocido y el PDF pierde las viñetas | Encabezados nuevos y `_parece_titulo()` en `perfil.py` |
+
+Pruebas: `make test` 137/137 y `astro check` 0 errores. Tests nuevos para respuesta vacía, reformulación, muchos "sí", habilidades blandas, proyectos sin viñetas, vacante SOC y comunicación sin habla.
+
+### Pendiente
+
+- **Commit:** los cambios están en la copia de trabajo de `main`, sin commit; falta pasarlos a `mvp`.
+- **Micrófono:** prueba con voz real en el navegador. La entrada Mic1 de la laptop da señal plana; usar otro micrófono.
+- **R06 y R07:** el diagnóstico da 77 % "Alta" para una vacante que pide 3 años liderando un SOC, porque los proyectos cuentan como experiencia parcial. Decidir si se endurece cuando la vacante pide años específicos.
+- **Segunda pregunta:** de vez en cuando el LLM agrega otra pregunta antes de la del plan (1 de 8 turnos en una corrida).
+
 ## Siguientes pasos
 
 1. Al terminar los agentes:
@@ -188,3 +215,42 @@ El código difiere de las tablas de `docs/01_ARQUITECTURA_SE.md` §3.5 en tres d
 1. R04: una carrera "cercana" se queda en 0.6 aunque la vacante acepte pasantes (la tabla dice 1.0).
 2. R10: Alta con 1 obligatorio faltante da "Apta" (la tabla solo define Alta con 0).
 3. "Cubierto": R04 y R05 también cuentan como evidencia directa, no solo R01.
+
+### Correcciones de extracción y catálogo ampliado (2026-11-26)
+
+Origen: un análisis real con el CV del usuario y una vacante de Head of Engineering.
+
+- **Habilidades inventadas.** El alias `cms` hacía que "prescindiendo de CMS" contara como WordPress. Se quitaron los alias genéricos que nombraban a otra cosa (Tableau ya no cuenta como Power BI, una VPN no cuenta como firewall, "pruebas unitarias" no cuenta como pytest, etc.). Además, la coincidencia difusa ya no acepta palabras que contienen al alias o están contenidas en él ("acentos" ≠ CentOS, "elemento" ≠ Elementor, "Studio" ≠ RStudio) y exige alias de 7 letras o más.
+- **Vacante lenta (más de 2 min).** La salida del LLM pasaba de `num_predict` y el JSON quedaba truncado; el reintento se truncaba igual. Ahora se conservan los requisitos completos (`_cerrar_truncado`). Vacante de 4 000 caracteres: unos 55 s en un intento.
+- **Obligatorio marcado como deseable.** Al fusionar, gana obligatorio; la sección de requisitos o deseables manda sobre la introducción del puesto; solo es "formación" lo que nombra licenciatura, ingeniería o carrera.
+- **Habilidades descartadas fuera del catálogo** (Kali Linux, SSH): si la cita del LLM no es literal, vale el término escrito tal cual en el CV.
+- **Catálogo:** de 108 a 162 competencias y nueva área "Arquitectura y gestión". Entre otras: DevSecOps, VPN, Zero Trust, respaldos y recuperación, SRE, IaC, serverless, desarrollo asistido por IA, web scraping, SIG, NoSQL, data warehouse, BI, NLP, visión por computadora, MLOps, protección de datos, criptografía, forense, Microsoft 365, Windows, arquitectura de software, gestión de proyectos, RPA, low-code, n8n/Zapier, Salesforce, Ruby/Rails, R, Scala, COBOL, NestJS, Svelte, Unreal, Godot, ROS y JUnit.
+- **Cambio de cifra:** el par de ejemplo pasa de 74 % "Alta, Apta" a **67 % "Moderada, Apta con brechas"**: la vacante de ejemplo pide pruebas unitarias y pytest, y el CV de ejemplo no menciona ninguna de las dos.
+- `make test`: 145 pruebas. `make e2e`: 5 pasan, 1 omitida.
+
+### Correcciones de la entrevista a partir de un reporte real (2026-11-26)
+
+Reporte revisado: vacante Desarrollador de Software Jr, 8 preguntas, 14/100.
+
+- **El entrevistador cambiaba de tema** (preguntó por "IA agéntica" cuando el plan decía C#, y por Docker Compose cuando decía Python) y luego se calificaba contra la rúbrica del plan. Ahora, en preguntas nuevas, el LLM solo escribe una oración de reacción y el sistema dice la pregunta del plan textual (`ws.py`, `sin_pregunta`). Las repreguntas siguen siendo del LLM, limitadas a la competencia.
+- **Pregunta repetida** (async/await salió dos veces): el plan nunca repite una semilla; completa con habilidades del CV y, si no alcanza, queda más corto. Las semillas de entrevistas anteriores solo se evitan si hay alternativa.
+- **Calificación injusta:** cada pregunta se califica con los conceptos que toca su semilla (`conceptos_de_pregunta`), no con los 5 de la competencia. Cualquier concepto correcto de la misma competencia también suma, con tope de 100 %. La respuesta de requirements.txt y entorno virtual pasa de "Insuficiente" a 75, "Sólida".
+- **Títulos** desde el plan, no del LLM (salía "decisiones técnicas y 轧"); se limpian caracteres CJK del texto del evaluador.
+- **Evaluador:** no inventa resultados del candidato, el código debe ser ejecutable (adiós `cat requirements.txt | xargs pip install`) y no reclama temas que la pregunta no pidió.
+- **Rúbrica del proyecto** con alias del habla real ("lo que resolvía", "desarrollé", "para evitar", "aprendí").
+- `make test`: 155 pruebas. `make e2e`: 5 pasan, 1 omitida.
+
+### Instalación en otras máquinas: teléfono, Windows y equipos sin GPU (2026-11-26)
+
+Origen: probar la app desde un teléfono en la misma red e instalarla en las laptops de dos compañeros (una con Windows y GPU, otra AMD sin tarjeta gráfica).
+
+- **`make lan`** (commit `d7c66ca`): sirve la app en `https://<IP-local>:8000` con un certificado autofirmado (en `~/.local/share/simulador-certs/`, fuera del repo). El micrófono del navegador solo funciona en HTTPS o en `localhost`, y el backend solo aceptaba `localhost` en `ALLOWED_HOSTS` y en el origen del WebSocket. La IP se detecta sola; no hace falta editar `.env`. Probado por IP en el puerto 8443: 200.
+- **Windows sin WSL** (commits `d7c66ca`, `1077fd6`, `8bea778`): `setup.cmd` y `dev.cmd` en la raíz llaman a `scripts/setup.ps1` y `scripts/dev.ps1` con `-ExecutionPolicy Bypass`, así que funcionan con doble clic. `.gitattributes` fija CRLF para `.cmd` y `.ps1`. Fallos encontrados y corregidos:
+  - PowerShell bloqueaba los `.ps1` por la política de ejecución.
+  - `npm.ps1` lanzaba `IndexOutOfRangeException` al llamarse desde una función; ahora los scripts usan `npm.cmd`.
+  - `dev.ps1` podía lanzar error al cerrarse en PowerShell 5.1 (stderr de `taskkill`).
+- **`npm install` limpio fallaba con ERESOLVE** (commit `c94868d`): `openapi-typescript` 7 exige TypeScript 5 y el proyecto usa TypeScript 6. Se quitó de `devDependencies`; `npm run tipos` lo baja con `npx` cuando hace falta. Verificado con instalación limpia, con y sin `package-lock.json`, y `make test` en verde.
+- **El backend se reiniciaba en bucle en Windows** (commit `957f62e`): `--reload` vigilaba todo `backend/`, incluido `.venv`, y el antivirus tocaba esos archivos; cada reinicio recargaba Whisper y Kokoro. Ahora `dev.ps1` y `dev.sh` usan `--reload-dir app`. `dev.ps1` avisa que la página está en `:4321` (el 8000 es solo la API, y daba 404 en `/`).
+- **Equipo sin GPU:** `qwen2.5:7b` en CPU va a unos 3–8 tokens/s y se agotan los tiempos de espera (extracción: 90 s). Perfil recomendado en `.env`: `qwen2.5:3b`, `OLLAMA_NUM_CTX=4096`, Whisper `base`, Piper y tiempos de espera de 300/120/240 s. El compañero sin GPU ya lo resolvió.
+- **README** (commits `4bd8762`, `e47dead`): pasos de instalación separados para Linux y Windows (clonar desde la carpeta del usuario, no desde `System32`), sección "Equipo sin tarjeta gráfica" y problemas frecuentes: el 404 en `:8000` en modo desarrollo, `/api/salud` para ver la configuración activa, `.env` que no se lee en Windows (`.env.txt`, UTF-16, variables del sistema), `ollama ps` para confirmar la GPU y el aviso de `HF_TOKEN`.
+- **Pendiente:** los scripts de Windows no se probaron en esta máquina; los confirmó el compañero (setup completo y arranque). Falta confirmar con `ollama ps` que en su laptop el modelo cargue al 100 % en GPU (la primera carga tardó 1 min 40 s).

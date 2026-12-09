@@ -142,6 +142,10 @@ def necesita_repregunta(respuesta: str, pregunta: PreguntaPlan) -> bool:
     return len(respuesta.split()) < 20 or not conceptos_por_alias(respuesta, pregunta)
 
 
+def es_respuesta_vacia(respuesta: str) -> bool:
+    return len(normalizar(respuesta).split()) <= 3
+
+
 def conceptos_por_alias(texto: str, pregunta: PreguntaPlan) -> list[str]:
     t = normalizar(texto)
     return [c.id for c in pregunta.conceptos if any(a in t for a in _ALIAS_CONCEPTOS.get(c.id, []))]

@@ -19,11 +19,14 @@ from .normalizador import (coincidencias_por_fragmento, fragmento_con, indice, m
 SECCIONES = {
     "perfil": {"perfil", "perfil profesional", "resumen", "resumen profesional", "sobre mi",
                "acerca de mi", "objetivo", "objetivo profesional"},
-    "formacion": {"formacion", "formacion academica", "educacion", "estudios", "escolaridad"},
+    "formacion": {"formacion", "formacion academica", "educacion", "estudios", "escolaridad",
+                  "educacion certificaciones", "educacion y certificaciones", "formacion y certificaciones"},
     "habilidades": {"habilidades", "habilidades tecnicas", "conocimientos", "conocimientos tecnicos",
                     "competencias", "tecnologias", "aptitudes", "stack"},
-    "proyectos": {"proyectos", "proyectos academicos", "proyectos personales", "proyectos destacados"},
-    "experiencia": {"experiencia", "experiencia laboral", "experiencia profesional"},
+    "proyectos": {"proyectos", "proyectos academicos", "proyectos personales", "proyectos destacados",
+                  "proyectos tecnicos", "proyectos relevantes"},
+    "experiencia": {"experiencia", "experiencia laboral", "experiencia profesional",
+                    "experiencia practica"},
     "idiomas": {"idiomas", "lenguas"},
     "otros": {"certificaciones", "cursos", "logros", "intereses", "referencias", "contacto",
               "premios", "reconocimientos", "datos personales"},
@@ -95,11 +98,19 @@ def formacion_heuristica(texto: str, secs: dict[str, list[str]]) -> Formacion:
                      estatus=_estatus(bloque) or _estatus(texto), anio_egreso=anio)
 
 
+def _parece_titulo(linea: str) -> bool:
+    """Sin viñetas (PDF que las pierde), el título es corto o "Nombre — algo", sin punto final,
+    sin la lista de tecnologías con "·" y sin empezar en minúscula (continuación de línea)."""
+    s = linea.strip()
+    return (bool(s) and not s.endswith((".", ",")) and "·" not in s and not s[0].islower()
+            and (len(s) <= 60 or bool(_SEPARADOR.search(s))))
+
+
 def _bloques(lineas: list[str]) -> list[tuple[str, list[str]]]:
-    """Agrupa una sección en entradas: una línea sin viñeta abre entrada; las viñetas la detallan."""
+    """Agrupa una sección en entradas: un título abre entrada; viñetas y líneas de detalle la completan."""
     bloques: list[tuple[str, list[str]]] = []
     for linea in lineas:
-        if _VINETA.match(linea) and bloques:
+        if bloques and (_VINETA.match(linea) or not _parece_titulo(linea)):
             bloques[-1][1].append(_VINETA.sub("", linea).strip())
         else:
             bloques.append((_VINETA.sub("", linea).strip(), []))

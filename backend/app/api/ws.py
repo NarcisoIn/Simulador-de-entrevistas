@@ -12,6 +12,7 @@ import contextlib
 import json
 import logging
 import random
+import re
 import time
 
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
@@ -46,6 +47,24 @@ MENSAJES = {
     "interno": "Ocurrió un error interno en el turno. Intenta de nuevo.",
 }
 REPREGUNTA_RESPALDO = "¿Me puedes dar un ejemplo concreto de algo que hayas hecho relacionado con esto?"
+# Respuestas vacías ("sí", "ok") seguidas a partir de las cuales ya no se reformula: con 4, las dos
+# primeras preguntas contestadas con "sí" se reformulan una vez y las siguientes solo cierran el tema.
+MAX_VACIAS_SEGUIDAS = 4
+
+
+_PETICION = re.compile(r"\b(?:cu[eé]ntame|expl[ií]came|dime|plat[ií]came|descr[ií]beme|h[aá]blame|podr[ií]as|me gustar[ií]a que)\b",
+                       re.IGNORECASE)
+
+
+def sin_pregunta(oracion: str) -> str:
+    """Quita la pregunta de una reacción del LLM y conserva lo previo: «Interesante, ¿puedes…?» → «Interesante.»
+    Si no queda nada antes de la pregunta, devuelve "" (solo se dirá la pregunta del plan)."""
+    m = _PETICION.search(oracion)  # «cuéntame más…» también es pedir, aunque no lleve signos
+    i = min((k for k in (oracion.find("¿"), oracion.find("?"), m.start() if m else -1) if k >= 0), default=-1)
+    if i < 0:
+        return oracion
+    previo = oracion[:i].rstrip(" ,;:.¡!")
+    return previo + "." if previo else ""
 
 
 class Entrevista:
@@ -59,6 +78,8 @@ class Entrevista:
         self.cerrada = False
         self.indice = 0
         self.es_repregunta = False
+        self.vacia = False
+        self.vacias_seguidas = 0
         self.dicho_turno: list[str] = []
         self.whisper_prompt: str | None = None
 
@@ -235,7 +256,7 @@ class Entrevista:
         s = self.s
         historial = s.historial[-self.v.s.historial_turnos:]
         instruccion = prompts.instruccion_turno(p, es_repregunta=self.es_repregunta, primera=primera,
-                                                total=len(self.plan))
+                                                total=len(self.plan), vacia=self.vacia)
         return [{"role": "system", "content": prompts.sistema_entrevistador(s.perfil, s.vacante, p)},
                 *historial, {"role": "user", "content": instruccion}]
 
@@ -247,11 +268,19 @@ class Entrevista:
             await self.enviar(WsPregunta(indice=p.indice, total=len(self.plan), id=p.id, competencia=p.competencia,
                                          guia=p.guia, pregunta_semilla=p.pregunta_semilla, es_repregunta=es_rep))
             await self.set_estado("pensando")
+            if primera:
+                await self.hablar(prompts.saludo(len(self.plan)))
+            # Pregunta nueva: el LLM solo reacciona y la pregunta del plan se dice textual al final (así no
+            # cambia de tema y lo que se califica es lo que se preguntó). Repregunta: la redacta el LLM.
+            fija = not es_rep
             cola: asyncio.Queue[str | None] = asyncio.Queue()
             t0 = time.perf_counter()
 
             async def productor() -> None:
                 buffer = ""
+                if primera and fija:  # aún no hay respuesta a la cual reaccionar
+                    await cola.put(None)
+                    return
                 try:
                     async for pieza in self.v.llm.stream_turno(self._mensajes(p, primera), p,
                                                                es_repregunta=es_rep, primera=primera):
@@ -270,6 +299,8 @@ class Entrevista:
             try:
                 while (oracion := await cola.get()) is not None:
                     texto = clean_for_tts(oracion)
+                    if fija:
+                        texto = sin_pregunta(texto)  # si el LLM coló una pregunta, se quita: la del plan va después
                     if not texto:
                         continue
                     if llm_s is None:
@@ -280,14 +311,18 @@ class Entrevista:
                     await tarea
                 except (LlmNoDisponible, Exception) as exc:  # noqa: BLE001
                     log.warning("LLM falló en el turno (%s); se usa la pregunta semilla", type(exc).__name__)
-                    if not self.dicho_turno:
+                    if llm_s is None and es_rep:  # el LLM no alcanzó a decir nada (el saludo fijo no cuenta)
                         llm_s = time.perf_counter() - t0
-                        tts_s = await self.hablar(REPREGUNTA_RESPALDO if es_rep else p.pregunta_semilla)
+                        tts_s = await self.hablar(REPREGUNTA_RESPALDO)
             finally:
                 if not tarea.done():
                     tarea.cancel()
                     with contextlib.suppress(asyncio.CancelledError, Exception):
                         await tarea
+            if fija:
+                llm_s = llm_s if llm_s is not None else time.perf_counter() - t0
+                d = await self.hablar(p.pregunta_semilla)
+                tts_s = d if tts_s is None else tts_s
             await self.enviar(WsLatencias(stt_s=stt_s, llm_primera_oracion_s=round(llm_s or 0.0, 2),
                                           tts_s=round(tts_s or 0.0, 2)))
             log.info("Turno %s%s: LLM 1.ª oración %.2f s, TTS %.2f s, STT %s", p.id, " (repregunta)" if es_rep else "",
@@ -337,7 +372,14 @@ class Entrevista:
             s.historial.append({"role": "user", "content": prompts.respuesta_candidato(texto, v.s.max_texto)})
             s.duracion_s = self.t()
             await self.set_estado("pensando")
-            if not es_rep and p.id not in s.repreguntadas and se.necesita_repregunta(texto, p):
+            self.vacia = se.es_respuesta_vacia(texto)
+            self.vacias_seguidas = self.vacias_seguidas + 1 if self.vacia else 0
+            # Un "sí" se reformula una vez; si el candidato ya encadena varios, solo se cierra el tema y se avanza.
+            if self.vacia:
+                repreguntar = self.vacias_seguidas < MAX_VACIAS_SEGUIDAS
+            else:
+                repreguntar = se.necesita_repregunta(texto, p)
+            if not es_rep and p.id not in s.repreguntadas and repreguntar:
                 s.repreguntadas.add(p.id)
                 self.es_repregunta = True
             else:

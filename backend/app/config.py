@@ -107,7 +107,9 @@ class Settings:
 
     @property
     def origenes_ws(self) -> set[str]:
-        return {f"http://localhost:{self.port}", f"http://127.0.0.1:{self.port}", *self.cors_origins}
+        # localhost y 127.0.0.1 son el mismo origen para el usuario; el navegador los distingue.
+        cors = {*self.cors_origins, *(o.replace("localhost", "127.0.0.1") for o in self.cors_origins)}
+        return {f"http://localhost:{self.port}", f"http://127.0.0.1:{self.port}", *cors}
 
 
 @lru_cache

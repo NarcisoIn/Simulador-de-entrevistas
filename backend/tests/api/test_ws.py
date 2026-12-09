@@ -89,40 +89,46 @@ def test_flujo_ws_completo_y_evaluacion(client):
             assert next(m for m in ms if m["type"] == "latencias")["stt_s"] is None
             return next(m for m in ms if m["type"] == "pregunta")
 
+        vaga = "Creo que lo usé alguna vez en la escuela, pero no recuerdo bien."  # corta con contenido
         if sig["es_repregunta"]:
             assert sig["indice"] == 1 and sig["id"] == p1_id
-            p2 = corta("No estoy seguro.")  # ya hubo repregunta: avanza
+            p2 = corta(vaga)  # ya hubo repregunta: avanza
             assert p2["es_repregunta"] is False and p2["indice"] == 2
-            rep2 = corta("Tampoco lo sé.")  # respuesta corta a pregunta nueva: repregunta
+            rep2 = corta(vaga)  # respuesta vaga a pregunta nueva: repregunta
             assert rep2["es_repregunta"] is True and rep2["indice"] == 2 and rep2["id"] == p2["id"]
+            p3 = corta(vaga)
         else:
             assert sig["indice"] == 2
-            rep2 = corta("No estoy seguro.")
+            rep2 = corta(vaga)
             assert rep2["es_repregunta"] is True and rep2["indice"] == 2 and rep2["id"] == sig["id"]
-            p3 = corta("Tampoco lo sé.")
-            assert p3["es_repregunta"] is False and p3["indice"] == 3
+            p3 = corta(vaga)
+        assert p3["es_repregunta"] is False and p3["indice"] == 3
+        rep3 = corta("Sí.")  # "sí" a pregunta nueva: se reformula una vez
+        assert rep3["es_repregunta"] is True and rep3["indice"] == 3
+        p4 = corta("Sí.")  # otro "sí": se cierra el tema y se avanza
+        assert p4["es_repregunta"] is False and p4["indice"] == 4
 
         ws.send_json({"type": "end"})
         msgs = recibir_hasta(ws, "fin_entrevista")
         fin = msgs[-1]
-        assert fin["motivo"] == "terminada_por_usuario" and fin["respondidas"] == 2
+        assert fin["motivo"] == "terminada_por_usuario" and fin["respondidas"] == 3
         with pytest.raises(WebSocketDisconnect) as exc:
             ws.receive_text()
         assert exc.value.code == 1000
 
     e = client.get(f"/api/sesiones/{sid}").json()
-    assert e["entrevista"] == "terminada" and e["respondidas"] == 2 and not e["resultados_listos"]
+    assert e["entrevista"] == "terminada" and e["respondidas"] == 3 and not e["resultados_listos"]
 
     # Evaluación NDJSON
     r = client.post(f"/api/sesiones/{sid}/evaluacion")
     assert r.status_code == 200 and r.headers["content-type"].startswith("application/x-ndjson")
     lineas = [json.loads(x) for x in r.text.strip().splitlines()]
-    assert [x["tipo"] for x in lineas] == ["progreso", "progreso", "resultado"]
-    assert lineas[0] == {"tipo": "progreso", "actual": 1, "total": 2}
+    assert [x["tipo"] for x in lineas] == ["progreso", "progreso", "progreso", "resultado"]
+    assert lineas[0] == {"tipo": "progreso", "actual": 1, "total": 3}
     res = lineas[-1]["datos"]
     assert len(res["preguntas"]) == total
     origenes = [p["evaluacion_origen"] for p in res["preguntas"]]
-    assert origenes.count("simulada") == 2 and origenes.count("ninguna") == total - 2
+    assert origenes.count("simulada") == 3 and origenes.count("ninguna") == total - 3
     assert res["habla"] is not None and res["habla"]["respuestas_texto_n"] >= 1
     assert res["aviso_ia"]
     # Caché
@@ -266,7 +272,7 @@ def test_ws_llm_falla_usa_pregunta_semilla(monkeypatch, client):
         assert "error" not in tipos(msgs)
         habla = [m["texto"] for m in msgs if m["type"] == "texto_reclutador"]
         p = next(m for m in msgs if m["type"] == "pregunta")
-        assert habla == [p["pregunta_semilla"]]
+        assert habla[-1] == p["pregunta_semilla"] and habla[0].startswith("Hola")
 
 
 def test_evaluacion_error_ndjson(monkeypatch, client):
@@ -342,13 +348,14 @@ def test_ws_adelantarse_corta_al_reclutador(monkeypatch, client):
     sid, _ = sesion_con_diagnostico(client)
     with conectar(client, sid) as ws:
         ws.send_json({"type": "start"})
-        recibir_hasta(ws, "texto_reclutador")  # primera oración (y su WAV)
-        ws.send_json({"type": "text_answer", "text": RESPUESTA_LARGA})
+        recibir_hasta(ws, "texto_reclutador")  # saludo fijo (y su WAV)
+        ws.send_json({"type": "text_answer", "text": RESPUESTA_LARGA})  # contesta antes de la pregunta 1
         msgs = recibir_hasta(ws, "transcripcion")
-        assert all(m["type"] != "texto_reclutador" for m in msgs)
         assert all(m["type"] != "fin_turno" for m in msgs)
     sesion = srv.sesiones.obtener(sid)
-    assert sesion.respuestas[0].texto_reclutador == "Primera oración del reclutador, bastante larga."
+    dicho = sesion.respuestas[0].texto_reclutador
+    assert dicho.startswith("Hola")
+    assert "Segunda oración" not in dicho and "Tercera pregunta" not in dicho
     assert not srv.llm.lock.locked()
 
 
@@ -371,3 +378,67 @@ def test_logs_sin_datos_personales(client, caplog):
     for secreto in ("Ana Prueba", "inscripciones", "Empresa Ficticia", "Pydantic", "cliente de pruebas"):
         assert secreto not in texto, secreto
     assert repr(client.app.state.srv.sesiones.obtener(sid)).startswith("Sesion(id=")
+
+
+def test_ws_muchos_si_dejan_de_reformularse(client):
+    """Q1 y Q2: "sí" → reformulación → "sí" → avanza. Desde la 4.ª vacía seguida ya no se reformula."""
+    sid, diag = sesion_con_diagnostico(client)
+    total = diag["plan"]["total"]
+    assert total >= 4
+    with conectar(client, sid) as ws:
+        ws.send_json({"type": "start", "modo": "nueva"})
+        recibir_hasta(ws, "fin_turno")
+        vistos = []
+        while True:
+            ws.send_json({"type": "text_answer", "text": "Sí."})
+            ms = recibir_hasta(ws, "fin_turno") if len(vistos) < total + 1 else []
+            fin = [m for m in ms if m["type"] == "fin_entrevista"]
+            p = next((m for m in ms if m["type"] == "pregunta"), None)
+            if p is None or fin:
+                break
+            vistos.append((p["indice"], p["es_repregunta"]))
+            if p["indice"] == total and not p["es_repregunta"] and len(vistos) >= 4:
+                ws.send_json({"type": "end"})
+                break
+    assert vistos[:5] == [(1, True), (2, False), (2, True), (3, False), (4, False)]
+
+
+def test_pregunta_del_plan_textual_aunque_el_llm_cambie_de_tema(monkeypatch, client):
+    """Regresión: el LLM preguntaba de «IA agéntica» cuando el plan decía C#, y se calificaba contra C#."""
+    srv = client.app.state.srv
+
+    async def stream_desviado(*a, **k):
+        yield "Muy interesante lo que cuentas. "
+        yield "¿Y qué opinas de Kubernetes en producción?"
+
+    monkeypatch.setattr(srv.llm, "stream_turno", stream_desviado)
+    from app.api import ws as ws_mod
+    monkeypatch.setattr(ws_mod.se, "necesita_repregunta", lambda *a: False)  # va directo a la pregunta 2
+    sid, _ = sesion_con_diagnostico(client)
+    with conectar(client, sid) as ws:
+        ws.send_json({"type": "start", "modo": "nueva"})
+        msgs = recibir_hasta(ws, "fin_turno")
+        anunciada = next(m for m in msgs if m["type"] == "pregunta")
+        assert [m["texto"] for m in msgs if m["type"] == "texto_reclutador"][-1] == anunciada["pregunta_semilla"]
+        msgs = recibir_hasta_tras(ws, {"type": "text_answer", "text": RESPUESTA_LARGA})
+    anunciada = next(m for m in msgs if m["type"] == "pregunta")
+    dichos = [m["texto"] for m in msgs if m["type"] == "texto_reclutador"]
+    assert not anunciada["es_repregunta"]
+    assert dichos == ["Muy interesante lo que cuentas.", anunciada["pregunta_semilla"]]
+
+
+@pytest.mark.parametrize("entrada,salida", [
+    ("Interesante, ¿puedes darme un ejemplo?", "Interesante."),
+    ("Muy bien. ¿Y Kubernetes?", "Muy bien."),
+    ("¿Qué opinas?", ""),
+    ("Gracias, entiendo que usas un entorno virtual.", "Gracias, entiendo que usas un entorno virtual."),
+])
+def test_sin_pregunta(entrada, salida):
+    from app.api.ws import sin_pregunta
+    assert sin_pregunta(entrada) == salida
+
+
+def test_sin_pregunta_quita_peticiones_sin_signos():
+    from app.api.ws import sin_pregunta
+    assert sin_pregunta("Interesante, cuéntame más sobre cómo manejas las dependencias.") == "Interesante."
+    assert sin_pregunta("Me gustaría que me expliques más.") == ""

@@ -164,13 +164,13 @@ def test_vacante_por_familia(familia, perfil_ejemplo):
     assert vac.suficiente
     assert esperadas <= {r.competencia_id for r in vac.requisitos}
     d = diagnosticar(perfil_ejemplo, vac, fecha="2026-11-18", archivo_cv="cv_ejemplo.pdf", n_preguntas=5)
-    # El CV de ejemplo es de backend: la compatibilidad baja y cambia con cada familia (≠ 74 %)
+    # El CV de ejemplo es de backend: la compatibilidad baja y cambia con cada familia (≠ 67 %)
     assert d.porcentaje == pct
     assert any(q.competencia_id in esperadas for q in d.plan.preguntas)
 
 
 def test_porcentajes_por_familia_son_distintos():
-    assert len({pct for _, _, pct in VACANTES.values()} | {74}) == len(VACANTES) + 1
+    assert len({pct for _, _, pct in VACANTES.values()} | {67}) == len(VACANTES) + 1
 
 
 # ---- requisitos no catalogados (modo heurístico) ------------------------------------------------
@@ -185,8 +185,8 @@ Responsabilidades:
 - Documentar los cambios realizados.
 
 Requisitos:
-- Experiencia con Salesforce, COBOL y Mainframe.
-- Conocimientos de JCL.
+- Experiencia con Guidewire, Pega y Siebel.
+- Conocimientos de Tandem.
 - Capacidad para trabajar en equipo y bajo presión.
 
 Deseable:
@@ -198,31 +198,31 @@ Deseable:
 def test_requisitos_fuera_del_catalogo_se_vuelven_no_catalogados():
     vac = resumir_vacante(VACANTE_LEGADO, None, None)
     nc = {r.termino: r.tipo for r in vac.requisitos if r.competencia_id is None and r.categoria == "tecnico"}
-    assert nc == {"Salesforce": "obligatorio", "COBOL": "obligatorio", "Mainframe": "obligatorio",
-                  "JCL": "obligatorio", "Apex": "deseable"}
+    assert nc == {"Guidewire": "obligatorio", "Pega": "obligatorio", "Siebel": "obligatorio",
+                  "Tandem": "obligatorio", "Apex": "deseable"}
     assert vac.suficiente  # antes se rechazaba por tener menos de 3 requisitos
 
 
 def test_r05_evalua_no_catalogados_con_evidencia_literal():
     cv = ("Ana Ficticia\nIngeniería en Sistemas Computacionales\n"
-          "- Mantenimiento de programas en COBOL para nómina.\n- Python y Git.\n")
+          "- Mantenimiento de programas en Pega para nómina.\n- Python y Git.\n")
     perfil = construir_perfil(cv, None)
     d = diagnosticar(perfil, resumir_vacante(VACANTE_LEGADO, None, perfil), fecha="2026-11-18",
                      archivo_cv="cv.pdf", n_preguntas=5)
     todas = {c.titulo: c for c in d.cumplidos + d.faltantes}
-    cobol = todas["COBOL"]
+    cobol = todas["Pega"]
     assert (cobol.estado, cobol.fc, cobol.reglas[0]) == ("cubierto", 0.8, "R05")
-    assert cobol.evidencia == "Mantenimiento de programas en COBOL para nómina."
+    assert cobol.evidencia == "Mantenimiento de programas en Pega para nómina."
     assert cobol.evidencia in cv  # literal del CV, nunca inventada
-    assert todas["Salesforce"].estado == "omision" and todas["Salesforce"].evidencia is None
+    assert todas["Guidewire"].estado == "omision" and todas["Guidewire"].evidencia is None
 
 
 @pytest.mark.parametrize("linea,terminos", [
-    ("- Experiencia con Salesforce, COBOL y Mainframe.", ["Salesforce", "COBOL", "Mainframe"]),
-    ("- 2 años de experiencia con SAP y Salesforce", ["Salesforce"]),  # SAP está en el catálogo
-    ("- Conocimiento de Mainframe z/OS", ["Mainframe z/OS"]),
+    ("- Experiencia con Guidewire, Pega y Siebel.", ["Guidewire", "Pega", "Siebel"]),
+    ("- 2 años de experiencia con SAP y Guidewire", ["Guidewire"]),  # SAP está en el catálogo
+    ("- Conocimiento de Siebel CRM", ["Siebel CRM"]),
     ("- Publicación en Google Play", ["Google Play"]),
-    ("- Salesforce.", ["Salesforce"]),
+    ("- Guidewire.", ["Guidewire"]),
     ("- Pasión por la tecnología.", []),
     ("- Trabajo en equipo y bajo presión", []),
     ("- Residir en CDMX", []),

@@ -2,7 +2,7 @@
 import pytest
 import yaml
 
-from app.modelos import Conclusion, Palabra, PerfilCV, Proyecto, RespuestaRegistrada
+from app.modelos import Conclusion, Habilidad, Palabra, PerfilCV, Proyecto, RespuestaRegistrada
 from app.se import ErrorBaseConocimiento, kb, metricas_habla, necesita_repregunta, planificar
 from app.se.base_conocimiento import RUTA_YAML, cargar_texto
 from app.se.difuso import etiqueta_compatibilidad, grados_compatibilidad, nivel_area, nivel_pregunta
@@ -32,7 +32,7 @@ def _yaml_modificado(cambio) -> str:
 
 @pytest.mark.parametrize("cambio,mensaje", [
     (lambda c, d: c["javascript"].update(implica=["typescript"]), "ciclo"),  # typescript ⇒ javascript
-    (lambda c, d: c["python"].update(implica=["cobol"]), "inexistente"),
+    (lambda c, d: c["python"].update(implica=["fortran_inexistente"]), "inexistente"),
     (lambda c, d: d["competencias"].append(dict(c["python"])), "repetido"),
     (lambda c, d: c["python"].update(conceptos_clave=c["python"]["conceptos_clave"][:2]), "conceptos_clave"),
 ])
@@ -129,14 +129,34 @@ def test_planificador_orden_y_pregunta_de_proyecto():
     assert plan.preguntas[-1].area_id is None and "Gestor" in plan.preguntas[-1].pregunta_semilla
 
 
-def test_planificador_sin_proyecto_si_n_menor_a_5_y_repite_si_faltan():
+def test_planificador_sin_proyecto_si_n_menor_a_5_y_nunca_repite_pregunta():
     perfil = PerfilCV(texto="")
     assert [q.competencia_id for q in planificar(CONCLUSIONES, perfil, 3).preguntas] == \
         ["python", "docker", "sql"]
     plan = planificar(CONCLUSIONES[:2], perfil, 5)  # solo 2 candidatas para 4 técnicas
-    assert [q.competencia_id for q in plan.preguntas] == ["aws", "git", "aws", "git", "proyecto"]
-    semillas = kb().competencias["aws"].preguntas_semilla
-    assert plan.preguntas[2].pregunta_semilla == semillas[1 % len(semillas)]  # siguiente semilla
+    semillas = [q.pregunta_semilla for q in plan.preguntas]
+    assert len(semillas) == len(set(semillas))  # regresión: la pregunta de JavaScript salía dos veces
+    esperadas = len(kb().competencias["aws"].preguntas_semilla) + len(kb().competencias["git"].preguntas_semilla)
+    assert [q.competencia_id for q in plan.preguntas][-1] == "proyecto"
+    assert len(plan.preguntas) == min(4, esperadas) + 1  # el plan se acorta en vez de repetir
+
+
+def test_planificador_completa_con_habilidades_del_cv():
+    perfil = PerfilCV(texto="", habilidades=[
+        Habilidad(termino="Docker", competencia_id="docker", evidencia="Docker", origen="alias")])
+    plan = planificar(CONCLUSIONES[:2], perfil, 8)
+    assert "docker" in [q.competencia_id for q in plan.preguntas]  # la vacante no alcanzaba para 7
+    semillas = [q.pregunta_semilla for q in plan.preguntas]
+    assert len(semillas) == len(set(semillas))
+
+
+def test_cada_pregunta_se_califica_con_sus_conceptos():
+    from app.se.planificador import conceptos_de_pregunta
+    py = kb().competencias["python"]
+    dep = next(x for x in py.preguntas_semilla if "dependencias" in x)
+    assert [c.id for c in conceptos_de_pregunta(py, dep)] == ["entornos"]
+    js = kb().competencias["javascript"]
+    assert {c.id for c in conceptos_de_pregunta(js, js.preguntas_semilla[0])} == {"asincronia", "event_loop"}
 
 
 def test_necesita_repregunta():
@@ -180,3 +200,24 @@ def test_metricas_habla():
     assert h.muletillas_total == 3  # "o sea", "eh", "bueno" al inicio de oración
     assert (h.respuestas_voz_n, h.respuestas_texto_n) == (1, 1)
     assert metricas_habla([texto], plan) is None
+
+
+def test_es_respuesta_vacia():
+    from app.se import es_respuesta_vacia
+    assert all(es_respuesta_vacia(t) for t in ("Sí", "si.", "Sí, claro", "ok"))
+    assert not es_respuesta_vacia("Sí, usé Docker en mi proyecto de servicios")
+
+
+def test_proyectos_sin_vinetas():
+    from app.se.perfil import proyectos_heuristica, secciones
+    cv = ("PROYECTOS TÉCNICOS\nHomelab de seguridad\nFedora · Docker\n"
+          "Implementación de un servidor personal con reglas de firewall y auditorías,\n"
+          "validado con Lynis.\nInPrint - Servidor de impresión\nPython · Docker\n")
+    assert [p.nombre for p in proyectos_heuristica(secciones(cv))] == ["Homelab de seguridad", "InPrint"]
+
+
+def test_vacante_soc_reconoce_herramientas():
+    from app.se import resumir_vacante
+    v = resumir_vacante("Requisitos:\nMISP y SOAR\nSimulación de amenazas con Caldera\n"
+                        "Dispositivos de protección perimetral\nAnálisis de tráfico de red\n", None, None)
+    assert {"siem", "pentesting", "firewalls", "tcp_ip"} <= {r.competencia_id for r in v.requisitos}

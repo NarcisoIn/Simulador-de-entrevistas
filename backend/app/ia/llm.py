@@ -7,6 +7,7 @@ un reintento con el error de validación y después degradación. Ollama caído 
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import time
 from collections.abc import AsyncIterator
@@ -27,6 +28,27 @@ from app.modelos import (
 log = logging.getLogger("simulador.llm")
 M = TypeVar("M", bound=BaseModel)
 OrigenEval = Literal["llm", "simulada"]
+
+
+def _cerrar_truncado(contenido: str) -> str:
+    """Si la salida se cortó por `num_predict` dentro de la última lista (requisitos, habilidades…),
+    la cierra tras el último objeto completo. Reintentar no sirve: el límite de tokens es el mismo.
+    ponytail: solo cubre el corte dentro de la última lista del esquema, que es donde ocurre."""
+    try:
+        json.loads(contenido)
+        return contenido
+    except ValueError:
+        pass
+    i = contenido.rfind("}")
+    while i > 0:
+        candidato = contenido[:i + 1] + "]}"
+        try:
+            json.loads(candidato)
+            log.warning("Salida JSON truncada: se conservan los elementos completos")
+            return candidato
+        except ValueError:
+            i = contenido.rfind("}", 0, i)
+    return contenido
 
 
 class LlmNoDisponible(Exception):
@@ -124,7 +146,7 @@ class OllamaLLM(ServicioLLM):
             contenido = await self._chat(msgs, schema=schema, temperatura=0, timeout=timeout,
                                          num_predict=num_predict)
             try:
-                obj = _vacios_a_none(modelo.model_validate_json(contenido))
+                obj = _vacios_a_none(modelo.model_validate_json(_cerrar_truncado(contenido)))
                 log.info("%s OK en %.2f s (intento %d, %d caracteres)", etiqueta, time.perf_counter() - t0,
                          intento, len(contenido))
                 return obj
@@ -275,8 +297,7 @@ class FakeLLM(ServicioLLM):
             texto = (f"Entiendo, gracias. ¿Me puedes dar un ejemplo concreto de algo que hayas hecho "
                      f"relacionado con {p.competencia}?")
         elif primera:
-            texto = (f"Hola, soy el entrevistador de esta vacante y hoy platicaremos de tu perfil técnico. "
-                     f"{p.pregunta_semilla}")
+            texto = f"Empecemos. {p.pregunta_semilla}"
         else:
             texto = f"Gracias por tu respuesta, pasemos a otro tema. {p.pregunta_semilla}"
         async with self.lock:

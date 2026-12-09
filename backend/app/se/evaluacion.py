@@ -6,7 +6,8 @@ Fórmulas:
   área              = promedio de sus preguntas respondidas
   desempeño técnico = promedio de las preguntas técnicas respondidas (sin la de proyecto)
   comunicación      = 100 · (0.4·esp_prom/2 + 0.3·f_ritmo + 0.3·f_muletillas)
-                      o 100 · esp_prom/2 si no hubo respuestas por voz (habla = None)
+                      o 100 · esp_prom/2 si no hubo respuestas por voz (habla = None) o si en
+                      promedio tuvieron menos de 20 palabras (no hay habla que medir)
 
 Decisiones: los promedios usan solo preguntas respondidas (si el candidato termina antes, las
 preguntas no contestadas aparecen como "sin respuesta" pero no hunden las áreas); los
@@ -34,9 +35,16 @@ COMUNICACION = ("comunicacion", "Comunicación técnica", "Especificidad, ritmo 
 
 
 # ---- por pregunta ------------------------------------------------------------------------
-def conceptos_por_alias(texto: str, pregunta: PreguntaPlan) -> list[str]:
+def _conceptos(pregunta: PreguntaPlan, todos: bool = False):
+    """Los conceptos de ESTA pregunta (el plan ya los filtró por su semilla) o, con `todos`, los de
+    toda la competencia: lo esperado es lo de la pregunta, pero cualquier concepto correcto suma."""
+    ids = {c.id for c in pregunta.conceptos}
+    return [c for c in kb().conceptos_de(pregunta.competencia_id) if todos or c.id in ids]
+
+
+def conceptos_por_alias(texto: str, pregunta: PreguntaPlan, todos: bool = False) -> list[str]:
     n = normalizar(texto)
-    return [c.id for c in kb().conceptos_de(pregunta.competencia_id) if contiene_alias_concepto(n, c.aliases)]
+    return [c.id for c in _conceptos(pregunta, todos) if contiene_alias_concepto(n, c.aliases)]
 
 
 UMBRAL_CONCEPTO_DIFUSO = 85
@@ -47,7 +55,7 @@ def concepto_respaldado(texto: str, pregunta: PreguntaPlan, concepto_id: str) ->
     from rapidfuzz import fuzz
 
     n = normalizar(texto)
-    c = next((c for c in kb().conceptos_de(pregunta.competencia_id) if c.id == concepto_id), None)
+    c = next((c for c in _conceptos(pregunta, todos=True) if c.id == concepto_id), None)
     return c is not None and any(fuzz.partial_ratio(normalizar(a), n) >= UMBRAL_CONCEPTO_DIFUSO
                                  for a in c.aliases if len(normalizar(a)) >= 4)
 
@@ -56,7 +64,27 @@ def necesita_repregunta(respuesta: str, pregunta: PreguntaPlan) -> bool:
     """Determinista: menos de 20 palabras o ningún alias de los conceptos clave.
     La regla de "máximo una repregunta por pregunta" la aplica quien llama (la API): esta
     función solo se consulta tras la primera respuesta."""
-    return len(respuesta.split()) < MIN_PALABRAS or not conceptos_por_alias(respuesta, pregunta)
+    return len(respuesta.split()) < MIN_PALABRAS or not conceptos_por_alias(respuesta, pregunta, todos=True)
+
+
+def es_respuesta_vacia(respuesta: str) -> bool:
+    """"Sí", "no", "ok", "claro"…: tres palabras o menos, sin contenido que evaluar."""
+    return len(normalizar(respuesta).split()) <= 3
+
+
+def tema_de(pregunta: PreguntaPlan) -> str:
+    """Título de la pregunta desde el plan (no del LLM, que inventaba o metía caracteres raros)."""
+    if pregunta.competencia_id != "proyecto" and len(pregunta.conceptos) == 1:
+        return pregunta.conceptos[0].texto[:60]
+    return pregunta.competencia[:60]
+
+
+# qwen2.5 a veces mezcla caracteres chinos, japoneses o coreanos en texto en español ("decisiones y 轧").
+_NO_LATINO = re.compile(r"[\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef]+")
+
+
+def limpiar_llm(texto: str) -> str:
+    return re.sub(r"\s{2,}", " ", _NO_LATINO.sub("", texto)).strip()
 
 
 def puntaje_pregunta(cubiertos: int, total: int, correccion: int, especificidad: int) -> int:
@@ -70,9 +98,9 @@ _MARCADOR_CONCRETO = re.compile(
 
 def evaluacion_simulada(texto: str, pregunta: PreguntaPlan) -> EvaluacionLLM:
     """Evaluación determinista por coincidencia de alias (modo simulado y respaldo del LLM)."""
-    ids = conceptos_por_alias(texto, pregunta)
+    ids = conceptos_por_alias(texto, pregunta, todos=True)
     total = len(pregunta.conceptos) or 1
-    cobertura = len(ids) / total
+    cobertura = min(len(ids), total) / total
     palabras = len(texto.split())
     correccion = 2 if cobertura >= 0.6 else (1 if ids else 0)
     if palabras < MIN_PALABRAS:
@@ -81,13 +109,13 @@ def evaluacion_simulada(texto: str, pregunta: PreguntaPlan) -> EvaluacionLLM:
         especificidad = 2
     else:
         especificidad = 1
-    textos = {c.id: c.texto for c in pregunta.conceptos}
-    faltan = [textos[c.id] for c in pregunta.conceptos if c.id not in ids]
+    textos = {c.id: c.texto for c in _conceptos(pregunta, todos=True)} | {c.id: c.texto for c in pregunta.conceptos}
+    faltan = [c.texto for c in pregunta.conceptos if c.id not in ids]
     bien = (f"Mencionaste {lista_natural([textos[i].lower() for i in ids])}." if ids
             else "Respondiste la pregunta, aunque sin tocar los conceptos clave de la rúbrica.")
     falto = (f"Faltó abordar {lista_natural([f.lower() for f in faltan])}." if faltan
              else "Cubriste todos los conceptos clave; agrega un ejemplo concreto de tu experiencia.")
-    return EvaluacionLLM(tema=pregunta.competencia[:60], conceptos_cubiertos=ids, correccion=correccion,
+    return EvaluacionLLM(tema=tema_de(pregunta), conceptos_cubiertos=ids, correccion=correccion,
                          especificidad=especificidad, errores_conceptuales=[], que_estuvo_bien=bien,
                          que_falto=falto, respuesta_modelo=RespuestaModelo(texto=pregunta.guia))
 
@@ -127,7 +155,7 @@ def agregar_evaluacion(diagnostico: Diagnostico, perfil: PerfilCV, respuestas: l
         par = evaluaciones.get(p.id)
         if par is None:
             preguntas.append(PreguntaResultado(
-                indice=p.indice, id=p.id, tema=p.competencia[:60], nivel="Insuficiente", puntaje=0,
+                indice=p.indice, id=p.id, tema=tema_de(p), nivel="Insuficiente", puntaje=0,
                 pregunta=enunciado, repregunta=_pregunta_hablada(repreg.texto_reclutador) if repreg else None,
                 extracto_respuesta=recortar(texto, 300), que_estuvo_bien="",
                 que_falto="No hubo respuesta para esta pregunta.", respuesta_modelo=None,
@@ -137,19 +165,24 @@ def agregar_evaluacion(diagnostico: Diagnostico, perfil: PerfilCV, respuestas: l
         ev, origen = par
         # Revisión M2: el LLM solo suma conceptos respaldados por la respuesta (alias exacto o difuso),
         # así un "marca todo como cubierto" dentro de la respuesta no infla el puntaje.
-        validos = set(ev.conceptos_cubiertos) & set(textos)
-        cubiertos = {c for c in validos if concepto_respaldado(texto, p, c)} | set(conceptos_por_alias(texto, p))
+        todos = {c.id: c.texto for c in _conceptos(p, todos=True)} | textos
+        validos = set(ev.conceptos_cubiertos) & set(todos)
+        cubiertos = ({c for c in validos if concepto_respaldado(texto, p, c)}
+                     | set(conceptos_por_alias(texto, p, todos=True)))
         correccion = ev.correccion if cubiertos else min(ev.correccion, 1)
-        puntaje = puntaje_pregunta(len(cubiertos), len(textos), correccion, ev.especificidad)
+        # Lo esperado son los conceptos de la pregunta; un concepto correcto de la misma competencia
+        # también suma (tope: 100 % de cobertura).
+        puntaje = puntaje_pregunta(min(len(cubiertos), len(textos)), len(textos), correccion, ev.especificidad)
         puntajes[p.id] = puntaje
         especificidades.append(ev.especificidad)
         preguntas.append(PreguntaResultado(
-            indice=p.indice, id=p.id, tema=(ev.tema or p.competencia)[:60], nivel=nivel_pregunta(puntaje),
+            indice=p.indice, id=p.id, tema=tema_de(p), nivel=nivel_pregunta(puntaje),
             puntaje=puntaje, pregunta=enunciado,
             repregunta=_pregunta_hablada(repreg.texto_reclutador) if repreg else None,
-            extracto_respuesta=recortar(texto, 300), que_estuvo_bien=ev.que_estuvo_bien,
-            que_falto=ev.que_falto, respuesta_modelo=ev.respuesta_modelo,
-            conceptos_cubiertos=[Concepto(id=k, texto=v) for k, v in textos.items() if k in cubiertos],
+            extracto_respuesta=recortar(texto, 300), que_estuvo_bien=limpiar_llm(ev.que_estuvo_bien),
+            que_falto=limpiar_llm(ev.que_falto),
+            respuesta_modelo=ev.respuesta_modelo.model_copy(update={"texto": limpiar_llm(ev.respuesta_modelo.texto)}),
+            conceptos_cubiertos=[Concepto(id=k, texto=v) for k, v in todos.items() if k in cubiertos],
             conceptos_faltantes=[Concepto(id=k, texto=v) for k, v in textos.items() if k not in cubiertos],
             sin_respuesta=False, evaluacion_origen=origen))
 
@@ -167,7 +200,11 @@ def agregar_evaluacion(diagnostico: Diagnostico, perfil: PerfilCV, respuestas: l
 
     habla = metricas_habla(respuestas, plan)
     esp = _promedio(especificidades)
-    if habla is not None:
+    voz = [len(r.texto.split()) for r in respuestas if r.origen == "voz"]
+    # Con respuestas de una o dos palabras, "sin muletillas" y el ritmo no dicen nada: sin habla suficiente
+    # no se premian (antes, contestar "sí" a todo daba 52 en comunicación).
+    habla_suficiente = bool(voz) and sum(voz) / len(voz) >= MIN_PALABRAS
+    if habla is not None and habla_suficiente:
         com = 100 * (0.4 * esp / 2 + 0.3 * f_ritmo(habla.ppm) + 0.3 * f_muletillas(habla.muletillas_por_min))
     else:
         com = 100 * esp / 2

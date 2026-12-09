@@ -189,12 +189,17 @@ def requisitos_heuristica(texto: str) -> list[RequisitoVacante]:
     base = kb()
     acumulados: dict[str, dict] = {}  # clave → datos; el orden de inserción es el de aparición
 
-    def agregar(clave: str, termino: str, cid: str | None, categoria: str, tipo: str, linea: str) -> None:
-        if clave not in acumulados:
+    def agregar(clave: str, termino: str, cid: str | None, categoria: str, tipo: str, linea: str,
+                en_req: bool = True) -> None:
+        texto = recortar(_VINETA.sub("", linea).strip(), 300)
+        previo = acumulados.get(clave)
+        if previo is None or (en_req and not previo["en_req"]):
+            # La sección de requisitos/deseables manda sobre la descripción del puesto: "equipo de
+            # geomática" en la introducción no vuelve obligatorio lo que la vacante pone como deseable.
             acumulados[clave] = {"termino": termino, "cid": cid, "categoria": categoria, "tipo": tipo,
-                                 "texto": recortar(_VINETA.sub("", linea).strip(), 300)}
-        elif tipo == "deseable":
-            acumulados[clave]["tipo"] = "deseable"
+                                 "texto": texto, "en_req": en_req}
+        elif tipo == "obligatorio" and en_req == previo["en_req"]:
+            previo["tipo"] = "obligatorio"
 
     no_catalogados = 0
     for linea, tipo, en_req in lineas_con_seccion(texto):
@@ -203,13 +208,13 @@ def requisitos_heuristica(texto: str) -> list[RequisitoVacante]:
         n = normalizar(linea)
         if _FORMACION.search(n):
             cid = ID_FORMACION if ID_FORMACION in base.competencias else None
-            agregar("formacion", "Formación afín", cid, "formacion", tipo, linea)
+            agregar("formacion", "Formación afín", cid, "formacion", tipo, linea, en_req)
             continue
         if _EXPERIENCIA.search(n):
-            agregar("experiencia", "Experiencia previa", None, "experiencia", tipo, linea)
+            agregar("experiencia", "Experiencia previa", None, "experiencia", tipo, linea, en_req)
         for cid in indice().buscar(linea):
             c = base.competencias[cid]
-            agregar(cid, c.nombre_corto, cid, c.categoria, tipo, linea)
+            agregar(cid, c.nombre_corto, cid, c.categoria, tipo, linea, en_req)
         if en_req and no_catalogados < MAX_NO_CATALOGADOS:
             for termino in terminos_no_catalogados(linea):
                 clave = "nc:" + normalizar(termino)
@@ -217,20 +222,46 @@ def requisitos_heuristica(texto: str) -> list[RequisitoVacante]:
                     if no_catalogados >= MAX_NO_CATALOGADOS:
                         break
                     no_catalogados += 1
-                agregar(clave, termino, None, "tecnico", tipo, linea)
+                agregar(clave, termino, None, "tecnico", tipo, linea, en_req)
     return [RequisitoVacante(id=f"REQ{i:02d}", termino=d["termino"], competencia_id=d["cid"],
                              tipo=d["tipo"], categoria=d["categoria"], texto_original=d["texto"])
             for i, d in enumerate(acumulados.values(), start=1)]
 
 
+# Palabras sueltas que el LLM corta de una frase blanda ("Capacidad de análisis" → "análisis"). Van por
+# igualdad, no por subcadena: "análisis de malware" sí es técnico.
+_BLANDAS_SUELTAS = {"analisis", "aprendizaje", "comunicacion", "actitud", "compromiso", "interes"}
+
+
+def es_habilidad_blanda(termino: str) -> bool:
+    n = normalizar(termino)
+    return bool(n) and (n in _BLANDAS_SUELTAS or any(b in n for b in kb().habilidades_blandas))
+
+
+def blandas_excluidas(ext: ExtraccionVacante | None) -> list[str]:
+    """Términos del LLM que son habilidades blandas sin competencia en el catálogo (no cuentan)."""
+    if ext is None:
+        return []
+    return list(dict.fromkeys(r.termino.strip() for r in ext.requisitos
+                              if mapear_termino(r.termino) is None and es_habilidad_blanda(r.termino)))
+
+
 def requisitos_llm(ext: ExtraccionVacante, texto: str) -> list[RequisitoVacante]:
     """Requisitos del LLM normalizados a competencias, unidos con los del barrido por alias
-    (los que el LLM no vio). Deseable gana si la competencia aparece con ambos tipos."""
+    (los que el LLM no vio). Obligatorio gana si la competencia aparece con ambos tipos
+    ("AWS" en requisitos y "Certificación AWS" en deseables sigue siendo obligatorio)."""
     base = kb()
     acumulados: dict[str, dict] = {}
     for r in ext.requisitos:
-        cid = ID_FORMACION if r.categoria == "formacion" and ID_FORMACION in base.competencias \
+        # El LLM marca como "formacion" líneas técnicas ("Infraestructura en AWS…"); solo es formación
+        # si nombra licenciatura, ingeniería, carrera, etc.
+        es_formacion = r.categoria == "formacion" and bool(_FORMACION.search(normalizar(r.termino)))
+        cid = ID_FORMACION if es_formacion and ID_FORMACION in base.competencias \
             else mapear_termino(r.termino)
+        if cid is None and es_habilidad_blanda(r.termino):
+            continue  # no comprobable en un CV: se avisa aparte (blandas_excluidas)
+        if cid is None and r.categoria == "tecnico" and indice().buscar(r.texto_original):
+            continue  # "lenguajes como JavaScript, Python, C": cuentan las tecnologías (barrido), no la frase
         # Antialucinación (revisión M1): la cita debe existir en la vacante y, si es técnica, nombrar
         # el término. Un requisito inventado o inyectado no llega al motor ni cambia el porcentaje.
         if not cita_en_texto(r.texto_original, texto) or (
@@ -240,11 +271,11 @@ def requisitos_llm(ext: ExtraccionVacante, texto: str) -> list[RequisitoVacante]
         if not clave:
             continue
         if clave in acumulados:
-            if r.tipo == "deseable":
-                acumulados[clave]["tipo"] = "deseable"
+            if r.tipo == "obligatorio":
+                acumulados[clave]["tipo"] = "obligatorio"
             continue
         termino = base.competencias[cid].nombre_corto if cid and cid != ID_FORMACION else r.termino.strip()
-        categoria = base.competencias[cid].categoria if cid and r.categoria in ("tecnico", "otro") \
+        categoria = base.competencias[cid].categoria if cid and cid != ID_FORMACION \
             else r.categoria
         acumulados[clave] = {"termino": recortar(termino, 80), "cid": cid, "categoria": categoria,
                              "tipo": r.tipo, "texto": recortar(r.texto_original, 300)}
@@ -290,8 +321,12 @@ def resumir_vacante(texto: str, ext: ExtraccionVacante | None, perfil: PerfilCV 
         suficiente=len(texto) >= MIN_CARACTERES and len(reqs) >= MIN_REQUISITOS,
         acepta_pasantes=acepta, requisitos=reqs,
     )
+    blandas = blandas_excluidas(ext)
+    aviso_blandas = ([f"No se cuentan en la compatibilidad las habilidades blandas que pide la vacante "
+                      f"({lista_natural([b.lower() for b in blandas], 'y')}) porque no se pueden comprobar en un CV"]
+                     if blandas else [])
     if perfil is None:
-        return vac
+        return vac.model_copy(update={"avisos": aviso_blandas}) if aviso_blandas else vac
     from .inferencia import con_vista_previa, inferir
     mem, _ = inferir(perfil, vac)
-    return con_vista_previa(vac, mem).model_copy(update={"avisos": avisos_cv_vacante(mem)})
+    return con_vista_previa(vac, mem).model_copy(update={"avisos": aviso_blandas + avisos_cv_vacante(mem)})
